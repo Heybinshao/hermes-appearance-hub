@@ -43,6 +43,7 @@ export const LOCALES = {
     density: { title: 'Session List Density', desc: 'Choose how much context appears beneath session titles in the sidebar.', compact: 'Compact', comfortable: 'Comfortable', detailed: 'Detailed' },
     bubble: { title: 'Message Bubbles', desc: 'How transparent your own messages are. 0 is solid, 100 keeps only the outline.' },
     backdrop: { title: 'Chat Backdrop', desc: 'The faint statue image behind the conversation.', off: 'Off', on: 'On' },
+    portal: { title: 'New Desktop', desc: 'Switches to the redesigned desktop: new navigation, sidebar and conversation layout. Off returns to the classic desktop.', off: 'Off', on: 'On', unavailable: 'Needs a newer Hermes Desktop — nothing is broken' },
     translucency: {
       title: 'Window Translucency', desc: 'See your desktop through the whole window, text and all. Tuned separately for light and dark.',
       clear: 'Clear', glass: 'Glass',
@@ -91,6 +92,7 @@ export const LOCALES = {
     density: { title: '会话列表密度', desc: '选择侧边栏会话标题下方显示的信息量。', compact: '紧凑', comfortable: '舒适', detailed: '详细' },
     bubble: { title: '消息气泡', desc: '你自己的消息有多透明。0 为不透明，100 时只保留边框。' },
     backdrop: { title: '聊天背景', desc: '对话后方那张淡淡的雕像图片', off: '关', on: '开' },
+    portal: { title: '全新桌面', desc: '切到新版桌面的导航、侧边栏和对话布局；关掉回到经典桌面。', off: '关', on: '开', unavailable: '需搭载新版桌面端 — 非故障' },
     translucency: {
       title: '窗口透明', desc: '让整个窗口（包括文字）透出桌面。明暗模式分别调节。',
       clear: '透明', glass: '玻璃',
@@ -139,6 +141,7 @@ export const LOCALES = {
     density: { title: '工作階段列表密度', desc: '選擇側邊欄工作階段標題下方顯示的資訊量。', compact: '緊湊', comfortable: '舒適', detailed: '詳細' },
     bubble: { title: '訊息氣泡', desc: '你自己的訊息有多透明。0 為不透明，100 時只保留邊框。' },
     backdrop: { title: '聊天背景', desc: '對話後方那張淡淡的雕像圖片。', off: '關閉', on: '開啟' },
+    portal: { title: '全新桌面', desc: '切到新版桌面的導覽、側邊欄與對話版面；關閉後回到經典桌面。', off: '關閉', on: '開啟', unavailable: '需搭載新版桌面端 — 非故障' },
     translucency: {
       title: '視窗透明', desc: '讓整個視窗（包括文字）透出桌面。明暗模式分別調節。',
       clear: '透明', glass: '玻璃',
@@ -251,6 +254,9 @@ const TABSTRIP_OPTIONS = [
   { id: 'never', labelKey: 'tabstrip.never' }
 ]
 const BACKDROP_KEY = 'hermes.desktop.backdrop.v1'
+// 全新桌面：官方 portal 新壳的持久档（宿主 store/shell-variant.ts 的 $shellChoice）。
+// 语义与官方设置页「全新界面」开关同一份：缺省(null) / 'true' = 新壳，'false' = 经典壳。
+const SHELL_KEY = 'hermes.desktop.agentShell.v1'
 // 消息气泡：官方 store/user-bubble-transparency.ts 的 subscribe 副作用等价实现——
 // 根节点 CSS 变量 + 同键持久化。0=不透明(默认，移除变量)，v>0 保留 (100-v)% 填充。
 const USER_BUBBLE_KEY = 'hermes.desktop.user-bubble-transparency.v1'
@@ -417,7 +423,7 @@ const ControlRow = ({ label, children }) =>
 // 无图标无简介——单行标题 + 右侧定宽控件；stacked=en 纵向通栏。
 // onEnter 由面板注入（hover→底部说明带联动）。
 // 必须模块级定义——放组件体内每次渲染新引用，React 卸载重挂子树。
-const BehaviorRow = ({ title, options, value, onChange, stacked, onEnter }) =>
+const BehaviorRow = ({ title, options, value, onChange, stacked, onEnter, disabled }) =>
   jsxs('div', {
     onMouseEnter: onEnter,
     className: stacked
@@ -432,6 +438,7 @@ const BehaviorRow = ({ title, options, value, onChange, stacked, onEnter }) =>
         options,
         value,
         onChange,
+        disabled: Boolean(disabled),
         className: stacked ? 'w-full' : 'ml-auto',
         style: stacked ? undefined : { width: '150px', flexShrink: 0 }
       })
@@ -1223,6 +1230,40 @@ function writeBackdrop(on) {
   } catch {}
 }
 
+// ── 全新桌面（官方 portal 新壳）────────────────────────────────────
+// 官方没给插件设置门（host.settings 白名单不含 agentShell），写入口破例走
+// preload 的机器级偏好桥：它落本机共享存储 + 通知主进程（标题栏高度/交通灯跟随），
+// 再广播给各窗口，由官方 shell atom 自己切壳——不是只管本窗口的 localStorage 假写。
+// 桥缺席（浏览器版 / 旧桌面端）时行置灰，不偷跑降级写。
+function shellBridge() {
+  const b = typeof window !== 'undefined' && window.hermesDesktop && window.hermesDesktop.uiPreferences
+  return b && typeof b.write === 'function' ? b : null
+}
+
+function shellGateOk() {
+  return shellBridge() !== null
+}
+
+// 读侧以本窗口共享偏好缓存为准（同步层在 app 启动前已从机器存储灌满）
+function readShellPortal() {
+  try { return localStorage.getItem(SHELL_KEY) !== 'false' } catch { return true }
+}
+
+// true = 已进共享存储（跨窗口、跨重启保留）；false = 桥缺席，仅写了本窗口缓存
+async function writeShellPortal(on) {
+  const value = String(on)
+  const bridge = shellBridge()
+  if (bridge) {
+    try { await bridge.write({ values: { [SHELL_KEY]: value } }); return true } catch {}
+  }
+  try {
+    const prev = localStorage.getItem(SHELL_KEY)
+    localStorage.setItem(SHELL_KEY, value)
+    window.dispatchEvent(new StorageEvent('storage', { key: SHELL_KEY, newValue: value, oldValue: prev }))
+  } catch {}
+  return false
+}
+
 function readTranslucencyBook() {
   try {
     const raw = JSON.parse(localStorage.getItem(TRANSLUCENCY_KEY) || 'null')
@@ -1627,6 +1668,8 @@ function AppearancePanel() {
   const [tabStrip, setTabStripState] = useState(() =>
     readSimpleKey(TABSTRIP_KEY, 'auto', ['auto', 'always', 'never']))
   const [backdrop, setBackdropState] = useState(() => readBackdrop())
+  // 全新桌面：缺省即开（官方 null = 新壳），只有显式 'false' 才是经典壳
+  const [shellPortal, setShellPortalState] = useState(() => readShellPortal())
   // ── 对话行为五件套：状态读官方键；写入 atom 优先、localStorage 直写兜底 ──
   const [toolViewMode, setToolViewModeState] = useState(() =>
     readBoolKey(TOOL_VIEW_KEY, false) ? 'technical' : 'product')
@@ -1739,6 +1782,15 @@ function AppearancePanel() {
     return typeof off === 'function' ? off : undefined
   }, [])
 
+  // 全新桌面订阅：官方设置页 / 另一个窗口改壳 → 面板高亮跟平。
+  // 共享偏好同步层落盘后会补发 storage 事件，官方 shell atom 也吃同一条，
+  // 所以这里只听 storage，不另建通道。
+  useEffect(() => {
+    const onStorage = (e) => { if (e.key === SHELL_KEY) setShellPortalState(readShellPortal()) }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
+
   // 开场标识档位订阅：设置页切开关时，浮窗高亮即时跟平（推送模型，与 zoom 同款）
   useEffect(() => {
     const off = subscribeIntroMode((mode) => {
@@ -1803,6 +1855,13 @@ function AppearancePanel() {
   const toggleBackdrop = (on) => {
     setBackdropState(on)
     writeBackdrop(on)
+    haptic('tap')
+  }
+
+  // 全新桌面：乐观置位；写失败（桥缺席）时行本身已置灰，不会走到这里
+  const toggleShellPortal = (on) => {
+    setShellPortalState(on)
+    void writeShellPortal(on)
     haptic('tap')
   }
 
@@ -2429,6 +2488,22 @@ function AppearancePanel() {
          secTranslucency, secIntro, secToolView, secReasoning, secEmbeds, secPopout,
          secAppActions, secScale, secFooter] = secChildren
 
+  // 全新桌面（官方 portal 新壳）——官方「全新界面」开关的镜像。
+  // 独立常量、不进 secChildren 的位置解构：往那个数组追加会让后续索引整体位移。
+  // 门：无 preload 偏好桥（浏览器版 / 旧桌面端）= 置灰禁点，不偷跑降级写。
+  const secShell = jsx(BehaviorRow, {
+    title: t('portal.title'),
+    options: [
+      { id: 'off', label: t('portal.off') },
+      { id: 'on', label: t('portal.on') }
+    ],
+    value: shellPortal ? 'on' : 'off',
+    onChange: (id) => toggleShellPortal(id === 'on'),
+    disabled: !shellGateOk(),
+    stacked: stackedLayout,
+    onEnter: () => hover(shellGateOk() ? 'portal.desc' : 'portal.unavailable')
+  })
+
   // 双栏（唯一布局）：标题通栏 + 左右两列 + 底部提示
   return jsxs('div', {
     className: 'flex flex-col p-3',
@@ -2438,11 +2513,11 @@ function AppearancePanel() {
       jsxs('div', {
         className: 'flex flex-row',
         children: [
-          // 左列：主题 → 聊天背景 → 悬浮输入框 → 折叠推理 → 应用操作 → 工具调用 → 内嵌预览 → 标签栏 → 密度
+          // 左列：主题 → 全新桌面 → 聊天背景 → 悬浮输入框 → 折叠推理 → 应用操作 → 工具调用 → 内嵌预览 → 标签栏 → 密度
           jsxs('div', {
             className: 'flex min-w-0 flex-1 flex-col',
             style: { paddingRight: '12px' },
-            children: [secTheme, secBackdrop, secPopout, secReasoning, secAppActions,
+            children: [secTheme, secShell, secBackdrop, secPopout, secReasoning, secAppActions,
                       secToolView, secEmbeds, secTabStrip, secDensity]
           }),
           // 右列：消息气泡 → 窗口透明 → 霞鹜文楷 → 纸纹模拟 → 开场标识 → 缩放（pl 内联，与左列对称）
