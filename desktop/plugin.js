@@ -45,6 +45,7 @@ export const LOCALES = {
     backdrop: { title: 'Chat Backdrop', desc: 'The faint statue image behind the conversation.', off: 'Off', on: 'On' },
     portal: { title: 'New Desktop', desc: 'Switches to the redesigned desktop: new navigation, sidebar and conversation layout. Off returns to the classic desktop.', off: 'Off', on: 'On', unavailable: 'Needs a newer Hermes Desktop — nothing is broken' },
     polish: { title: 'Composer Polish', desc: 'Drops the line along the bottom of the new desktop composer and rounds its bottom corners. Off leaves the stock look untouched.', off: 'Off', on: 'On' },
+    logo: { title: 'Logo Swap', desc: 'Replaces the wing badge at the top-left with the Hermes app icon (the girl mark). Off leaves the stock badge untouched.', off: 'Off', on: 'On' },
     translucency: {
       title: 'Window Translucency', desc: 'See your desktop through the whole window, text and all. Tuned separately for light and dark.',
       clear: 'Clear', glass: 'Glass',
@@ -95,6 +96,7 @@ export const LOCALES = {
     backdrop: { title: '聊天背景', desc: '对话后方那张淡淡的雕像图片', off: '关', on: '开' },
     portal: { title: '全新桌面', desc: '切到新版桌面的导航、侧边栏和对话布局；关掉回到经典桌面。', off: '关', on: '开', unavailable: '需搭载新版桌面端 — 非故障' },
     polish: { title: '输入框优化', desc: '收掉新桌面输入框底部的横线、把底部改成圆角；关掉即完全回到官方原样。', off: '关', on: '开' },
+    logo: { title: 'Logo 替换', desc: '把左上角那个蓝底翅膀徽标换成 Hermes 的应用图标（女孩头像）；关掉即官方原样。', off: '关', on: '开' },
     translucency: {
       title: '窗口透明', desc: '让整个窗口（包括文字）透出桌面。明暗模式分别调节。',
       clear: '透明', glass: '玻璃',
@@ -145,6 +147,7 @@ export const LOCALES = {
     backdrop: { title: '聊天背景', desc: '對話後方那張淡淡的雕像圖片。', off: '關閉', on: '開啟' },
     portal: { title: '全新桌面', desc: '切到新版桌面的導覽、側邊欄與對話版面；關閉後回到經典桌面。', off: '關閉', on: '開啟', unavailable: '需搭載新版桌面端 — 非故障' },
     polish: { title: '輸入框優化', desc: '收掉新桌面輸入框底部的橫線、把底部改成圓角；關閉即完全回到官方原樣。', off: '關閉', on: '開啟' },
+    logo: { title: 'Logo 替換', desc: '把左上角那個藍底翅膀徽標換成 Hermes 的應用程式圖示（女孩頭像）；關閉即官方原樣。', off: '關閉', on: '開啟' },
     translucency: {
       title: '視窗透明', desc: '讓整個視窗（包括文字）透出桌面。明暗模式分別調節。',
       clear: '透明', glass: '玻璃',
@@ -651,6 +654,34 @@ function injectComposerPolish() {
 
 function removeComposerPolish() {
   const el = document.getElementById(POLISH_STYLE_ID)
+  if (el) el.remove()
+}
+
+// ── Logo 替换（自建功能，默认关）────────────────────────────────────
+// 左上角那颗蓝底翅膀徽标 → Hermes 应用图标（app 自己的 BrandMark 资源 nous-girl，
+// 明/暗两版；原图 256×256 缩到 64×64 内嵌，徽标显示 20px，够 3 倍屏）。
+// 关 = 不注入任何样式，官方蓝底翅膀原样。
+const LOGO_KEY = 'logoSwap.enabled'
+const LOGO_STYLE_ID = ID + '-logo-swap'
+const LOGO_LIGHT_B64 = "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAQKADAAQAAAABAAAAQAAAAABGUUKwAAAPoUlEQVR4Ad2bd/AURRbHG8QIghkzmMUIKoiWShBjlQJycIIBC9AylqHMOf5jKC21TAWcUAoKGDAnJJgxoaiY/WHGTDJL3/fzjh57Zmd3ZhesO+9V9U5PT8fXr1/sbebqAO99e1XvqNRbqbtSO6VmSv9N8Bp8ttIUpYlKM5o1a9akZykonLwW3Uo99VcapNRFqbXS/zLM0+SmK41RGidkLGx4slr8AKWZSn9XYO5sXn2gRm2URvxdV50zb9bSJg8LFUdAFduq4lilHnkN/sZlkzX3gToSc+I1pBCwGEswkm5xpf+j/FStpbeQMDesKUGAFk9+uNKQ8PGvei5atMgtXLjQ/fDDD+7XX391zZs3d23atHGrrLKK5f+qcRf3O1LPYUIC0uNPESYE/EPv4ylc2jB//nw3Z84cN2vWLPfyyy+7F1980b3++uvuq6++cssss4xr0aKFa9mypdtggw3cdttt57p16+b22GMP165du6U9ldBffyFgAi9GAVo8og7R0YHCpQG//fab+/jjj22RGsytueaarnXr1rbD8+bNM2Tcf//9bvz48e7bb7+tGBJq6N69uxsyZIjbf//9DVEVlRovmKWmnTWv/4hIIWCw0lKBL7/80l9xxRV+zz339FtuuaXfcMMN/frrr+87duzoBw4c6MeOHet//PHHZKyPPvrIDx48GHKsmoQI/8wzzyRtllJmsOFPnTVXmrSknX7zzTf+sssus8XWWgzfROb+3nvvTQ159dVXex2HqkhYYYUV/MUXX+x///33VLsleGHNzZ1+2ivNX4KO/B133OE333zzqpPPQ4gYnz/77LNTC7rhhhs85Xn1Q9lhhx2WoqAlmDdrbg8C+jTaiZhYIfmGiVd7Hn300SkknHnmmTURQD+0+emnnxqddtyuDwgYFZeUzYub+2222aZwstUWvtJKK1lbSPuMM85Ihv3555/9brvtltuvmKhfY401fPv27f3DDz/s//jjj6Rdg5lRIKCp3sZPPPGEX2eddVKThHSXXXbZVFl28bQRd7ez3rt3b3/ttdf65557zu+www7+7rvvTqbx/PPPexATt19++eU9SDvwwAN9nz59DAEzZsxI2jSYaQIBi+ppPHXqVN+5c2e/1lprpZhW165d/corr+xRMKoxM3bukksu8euuu65///33bdhXX33VH3XUUYYEKUbJVDjrIABJIj3B8tINPOMjaUDckUce6aGYJYBFLTRIog0qXxOQ67fccotr1aqV0yIc8v2XX35xG2+8sdPuOu2cW3XVVZ0m7T7//HNTfuhQk7R+adO/f3+31VZbuU022cTKPvjgAydydkOHDnXvvfee22mnnaz8pJNOcnzbe++9re+JEyeaPoCCBEybNs2NGjXKykQRVtbATzMQUApQX1944QUnrDvtmtNOOIk+U1+PPfZY9/bbb7utt97aVNyDDz7Y7bLLLoYMNL9LL73UMUnSFltsYUpNv379TDFCO/zss89MMUL5kb5gmuH222/v9tprL6vTq1cvp2PnVlxxRXfWWWdZ3xMmTHDLLbecbQiKEvmGoCz5vPvuu54zF0juqaee8hdccIG/+eab/UsvvWTdSL/31IOsb7rpJi/113/44YcpJUYaonFwLSo540H0aRH+zTffTKYEj9Ci/KBBg7wow/IcL44HDJgjJWr02pikTb2ZZjQog7krr7zSdenSxWlQJ2ZkKq20MyekuHfeecdJ43NSUoxKVlttNTd9+nQnUeVWX311owSogzpilE4Mzo0ePdrNnDmzYmgt2p1wwglWDmVAMRhOO+64o1GJtEjXoUMHJ35j486dO9eddtpp7vLLL6/oq1RBGYw1NTV5mBy7IEPFSz83+S/93hhflmNrYC9ekOww7yEhBWiX14Y6AwYM8F9//bWfPHmyF5mb1kg54k/IsH6QCNtuu62XAWXv4ilePKfMUirqIAUKYeTIkTY4cljMywYNZBsWln2i+4cJZr/VekdNPv74420M7brHDqA+0gXpEyQMEifkkRJ33nln4TryKjRX54UwZcoUs+ykeDjtjtWHKdYCIchJPa5VJfcbTBGpgWnMkZHIs3qavMOKXHvtte0dE5v5ABy9Rx991PL1/hQigM6x3TnPnD8mUQY+/fRTs+nL1I3rgDhZiGYiP/7444YI7bzxnC+++MLe4/ohD8/57rvvwmvpZyECYEA4MwB2IQ+YdBZwdrBbMKx6AMfIW2+9Zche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"
+const LOGO_DARK_B64 = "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"
+const LOGO_CSS =
+  ":root[data-shell='portal'] [data-slot='global-nav-badge']{background-color:transparent !important;background-image:url(data:image/png;base64," + LOGO_LIGHT_B64 + ") !important;background-size:contain !important;background-position:center !important;background-repeat:no-repeat !important}" +
+  ":root[data-shell='portal'] [data-slot='global-nav-badge'] .portal-nav-wing-glyph{display:none !important}" +
+  ":root.dark[data-shell='portal'] [data-slot='global-nav-badge']{background-image:url(data:image/png;base64," + LOGO_DARK_B64 + ") !important}"
+
+function injectLogoSwap() {
+  let el = document.getElementById(LOGO_STYLE_ID)
+  if (!el) {
+    el = document.createElement('style')
+    el.id = LOGO_STYLE_ID
+    document.head.appendChild(el)
+  }
+  el.textContent = LOGO_CSS
+}
+
+function removeLogoSwap() {
+  const el = document.getElementById(LOGO_STYLE_ID)
   if (el) el.remove()
 }
 
@@ -1767,6 +1798,8 @@ function AppearancePanel() {
   const [font, setFont] = useState(() => ctxRef.storage.get(FONT_KEY, false))
   // 输入框优化：自建功能开关，默认关；关着时页面里没有任何插件样式
   const [composerPolish, setComposerPolishState] = useState(() => ctxRef.storage.get(POLISH_KEY, false))
+  // Logo 替换：自建功能开关，默认关
+  const [logoSwap, setLogoSwapState] = useState(() => ctxRef.storage.get(LOGO_KEY, false))
   const [zoom, setZoomState] = useState(() => '90')
   const [chatScale, setChatScaleState] = useState(() => String(readOfficial(CHAT_SCALE_KEY, 110)))
   const [introOn, setIntroOn] = useState(() => {
@@ -1896,6 +1929,15 @@ function AppearancePanel() {
     ctxRef.storage.set(POLISH_KEY, on)
     if (on) injectComposerPolish()
     else removeComposerPolish()
+    haptic('tap')
+  }
+
+  // Logo 替换：同上，开关即时换标
+  const toggleLogoSwap = (on) => {
+    setLogoSwapState(on)
+    ctxRef.storage.set(LOGO_KEY, on)
+    if (on) injectLogoSwap()
+    else removeLogoSwap()
     haptic('tap')
   }
 
@@ -2558,6 +2600,19 @@ function AppearancePanel() {
     onEnter: () => hover('polish.desc')
   })
 
+  // Logo 替换（自建功能）：把左上角翅膀徽标换成 app 图标，默认关。
+  const secLogo = jsx(BehaviorRow, {
+    title: t('logo.title'),
+    options: [
+      { id: 'off', label: t('logo.off') },
+      { id: 'on', label: t('logo.on') }
+    ],
+    value: logoSwap ? 'on' : 'off',
+    onChange: (id) => toggleLogoSwap(id === 'on'),
+    stacked: stackedLayout,
+    onEnter: () => hover('logo.desc')
+  })
+
   // 双栏（唯一布局）：标题通栏 + 左右两列 + 底部提示
   return jsxs('div', {
     className: 'flex flex-col p-3',
@@ -2567,11 +2622,11 @@ function AppearancePanel() {
       jsxs('div', {
         className: 'flex flex-row',
         children: [
-          // 左列：主题 → 全新桌面 → 聊天背景 → 悬浮输入框 → 输入框优化 → 折叠推理 → 应用操作 → 工具调用 → 内嵌预览 → 标签栏 → 密度
+          // 左列：主题 → 全新桌面 → 聊天背景 → 悬浮输入框 → 输入框优化 → Logo 替换 → 折叠推理 → 应用操作 → 工具调用 → 内嵌预览 → 标签栏 → 密度
           jsxs('div', {
             className: 'flex min-w-0 flex-1 flex-col',
             style: { paddingRight: '12px' },
-            children: [secTheme, secShell, secBackdrop, secPopout, secPolish, secReasoning, secAppActions,
+            children: [secTheme, secShell, secBackdrop, secPopout, secPolish, secLogo, secReasoning, secAppActions,
                       secToolView, secEmbeds, secTabStrip, secDensity]
           }),
           // 右列：消息气泡 → 窗口透明 → 霞鹜文楷 → 纸纹模拟 → 开场标识 → 缩放（pl 内联，与左列对称）
@@ -2619,6 +2674,8 @@ export default {
       if (ctx.storage.get(FONT_KEY, false)) applyFont()
       // 输入框优化：默认关；开着才挂样式，关着不往页面写任何东西
       if (ctx.storage.get(POLISH_KEY, false)) injectComposerPolish()
+      // Logo 替换：默认关；开着才挂样式
+      if (ctx.storage.get(LOGO_KEY, false)) injectLogoSwap()
       // 官方聊天字体编辑监听常驻：开关开着时官方 inline 变化 → applyFont 让位/恢复
       watchOfficialChatFont()
       // 消息气泡：兜插件重载场景，按官方键恢复 CSS 变量（官方 app 启动已自恢复，幂等）
@@ -2674,6 +2731,7 @@ export default {
         removePaper()
         removeFont()
         removeComposerPolish()
+        removeLogoSwap()
         unwatchOfficialChatFont()
         resetIntroOnDispose()
         if (typeof zoomUnsubscribeNative === 'function') zoomUnsubscribeNative()
