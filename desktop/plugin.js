@@ -44,6 +44,7 @@ export const LOCALES = {
     bubble: { title: 'Message Bubbles', desc: 'How transparent your own messages are. 0 is solid, 100 keeps only the outline.' },
     backdrop: { title: 'Chat Backdrop', desc: 'The faint statue image behind the conversation.', off: 'Off', on: 'On' },
     portal: { title: 'New Desktop', desc: 'Switches to the redesigned desktop: new navigation, sidebar and conversation layout. Off returns to the classic desktop.', off: 'Off', on: 'On', unavailable: 'Needs a newer Hermes Desktop — nothing is broken' },
+    polish: { title: 'Composer Polish', desc: 'Drops the line along the bottom of the new desktop composer and rounds its bottom corners. Off leaves the stock look untouched.', off: 'Off', on: 'On' },
     translucency: {
       title: 'Window Translucency', desc: 'See your desktop through the whole window, text and all. Tuned separately for light and dark.',
       clear: 'Clear', glass: 'Glass',
@@ -93,6 +94,7 @@ export const LOCALES = {
     bubble: { title: '消息气泡', desc: '你自己的消息有多透明。0 为不透明，100 时只保留边框。' },
     backdrop: { title: '聊天背景', desc: '对话后方那张淡淡的雕像图片', off: '关', on: '开' },
     portal: { title: '全新桌面', desc: '切到新版桌面的导航、侧边栏和对话布局；关掉回到经典桌面。', off: '关', on: '开', unavailable: '需搭载新版桌面端 — 非故障' },
+    polish: { title: '输入框优化', desc: '收掉新桌面输入框底部的横线、把底部改成圆角；关掉即完全回到官方原样。', off: '关', on: '开' },
     translucency: {
       title: '窗口透明', desc: '让整个窗口（包括文字）透出桌面。明暗模式分别调节。',
       clear: '透明', glass: '玻璃',
@@ -142,6 +144,7 @@ export const LOCALES = {
     bubble: { title: '訊息氣泡', desc: '你自己的訊息有多透明。0 為不透明，100 時只保留邊框。' },
     backdrop: { title: '聊天背景', desc: '對話後方那張淡淡的雕像圖片。', off: '關閉', on: '開啟' },
     portal: { title: '全新桌面', desc: '切到新版桌面的導覽、側邊欄與對話版面；關閉後回到經典桌面。', off: '關閉', on: '開啟', unavailable: '需搭載新版桌面端 — 非故障' },
+    polish: { title: '輸入框優化', desc: '收掉新桌面輸入框底部的橫線、把底部改成圓角；關閉即完全回到官方原樣。', off: '關閉', on: '開啟' },
     translucency: {
       title: '視窗透明', desc: '讓整個視窗（包括文字）透出桌面。明暗模式分別調節。',
       clear: '透明', glass: '玻璃',
@@ -622,6 +625,33 @@ function unwatchOfficialChatFont() {
 function removeFont() {
   const style = document.getElementById(FONT_STYLE_ID)
   if (style) style.remove()
+}
+
+// ── 输入框优化（自建功能，默认关）──────────────────────────────────
+// 官方 portal 输入框：卡片底边一条 2px 光谱横线（.portal-composer-edge），底角直角。
+// 开 = 藏掉横线、底角恢复 --portal-radius-panel；关 = 整段样式摘除，回到官方原样。
+// 只作用聊天主区的输入框（[data-chat-surface]）；HUD 那条本来就是圆角，不碰。
+const POLISH_KEY = 'composerPolish.enabled'
+const POLISH_STYLE_ID = ID + '-composer-polish'
+const POLISH_CSS =
+  ":root[data-shell='portal'] [data-chat-surface] [data-slot='composer-surface']:has(> .portal-composer-edge){padding-bottom:0 !important}" +
+  ":root[data-shell='portal'] [data-chat-surface] [data-slot='composer-surface']{border-radius:var(--portal-radius-panel,9px) !important}" +
+  ":root[data-shell='portal'] [data-chat-surface] .portal-composer-edge{display:none !important}" +
+  ":root[data-shell='portal'] [data-chat-surface] .portal-composer-edge + [aria-hidden]{bottom:0 !important}"
+
+function injectComposerPolish() {
+  let el = document.getElementById(POLISH_STYLE_ID)
+  if (!el) {
+    el = document.createElement('style')
+    el.id = POLISH_STYLE_ID
+    document.head.appendChild(el)
+  }
+  el.textContent = POLISH_CSS
+}
+
+function removeComposerPolish() {
+  const el = document.getElementById(POLISH_STYLE_ID)
+  if (el) el.remove()
 }
 
 // ── 开场标识：DOM 文本替换层（即时生效）+ 原生键落盘（重启后一致）──────────
@@ -1735,6 +1765,8 @@ function AppearancePanel() {
     } catch { return 'window' }
   })
   const [font, setFont] = useState(() => ctxRef.storage.get(FONT_KEY, false))
+  // 输入框优化：自建功能开关，默认关；关着时页面里没有任何插件样式
+  const [composerPolish, setComposerPolishState] = useState(() => ctxRef.storage.get(POLISH_KEY, false))
   const [zoom, setZoomState] = useState(() => '90')
   const [chatScale, setChatScaleState] = useState(() => String(readOfficial(CHAT_SCALE_KEY, 110)))
   const [introOn, setIntroOn] = useState(() => {
@@ -1855,6 +1887,15 @@ function AppearancePanel() {
   const toggleBackdrop = (on) => {
     setBackdropState(on)
     writeBackdrop(on)
+    haptic('tap')
+  }
+
+  // 输入框优化：开=挂样式（即时可见），关=摘掉整段样式（回到官方原样）
+  const toggleComposerPolish = (on) => {
+    setComposerPolishState(on)
+    ctxRef.storage.set(POLISH_KEY, on)
+    if (on) injectComposerPolish()
+    else removeComposerPolish()
     haptic('tap')
   }
 
@@ -2504,6 +2545,19 @@ function AppearancePanel() {
     onEnter: () => hover(shellGateOk() ? 'portal.desc' : 'portal.unavailable')
   })
 
+  // 输入框优化（自建功能）：官方没有这个开关，样式全在插件侧，默认关。
+  const secPolish = jsx(BehaviorRow, {
+    title: t('polish.title'),
+    options: [
+      { id: 'off', label: t('polish.off') },
+      { id: 'on', label: t('polish.on') }
+    ],
+    value: composerPolish ? 'on' : 'off',
+    onChange: (id) => toggleComposerPolish(id === 'on'),
+    stacked: stackedLayout,
+    onEnter: () => hover('polish.desc')
+  })
+
   // 双栏（唯一布局）：标题通栏 + 左右两列 + 底部提示
   return jsxs('div', {
     className: 'flex flex-col p-3',
@@ -2513,11 +2567,11 @@ function AppearancePanel() {
       jsxs('div', {
         className: 'flex flex-row',
         children: [
-          // 左列：主题 → 全新桌面 → 聊天背景 → 悬浮输入框 → 折叠推理 → 应用操作 → 工具调用 → 内嵌预览 → 标签栏 → 密度
+          // 左列：主题 → 全新桌面 → 聊天背景 → 悬浮输入框 → 输入框优化 → 折叠推理 → 应用操作 → 工具调用 → 内嵌预览 → 标签栏 → 密度
           jsxs('div', {
             className: 'flex min-w-0 flex-1 flex-col',
             style: { paddingRight: '12px' },
-            children: [secTheme, secShell, secBackdrop, secPopout, secReasoning, secAppActions,
+            children: [secTheme, secShell, secBackdrop, secPopout, secPolish, secReasoning, secAppActions,
                       secToolView, secEmbeds, secTabStrip, secDensity]
           }),
           // 右列：消息气泡 → 窗口透明 → 霞鹜文楷 → 纸纹模拟 → 开场标识 → 缩放（pl 内联，与左列对称）
@@ -2563,6 +2617,8 @@ export default {
       // 聊天字体自定义，一键策展不默认劫持；老用户存档不受影响，仅新装机默认翻转）
       if (ctx.storage.get(PAPER_KEY, true)) injectPaper()
       if (ctx.storage.get(FONT_KEY, false)) applyFont()
+      // 输入框优化：默认关；开着才挂样式，关着不往页面写任何东西
+      if (ctx.storage.get(POLISH_KEY, false)) injectComposerPolish()
       // 官方聊天字体编辑监听常驻：开关开着时官方 inline 变化 → applyFont 让位/恢复
       watchOfficialChatFont()
       // 消息气泡：兜插件重载场景，按官方键恢复 CSS 变量（官方 app 启动已自恢复，幂等）
@@ -2617,6 +2673,7 @@ export default {
         langObserver.disconnect()
         removePaper()
         removeFont()
+        removeComposerPolish()
         unwatchOfficialChatFont()
         resetIntroOnDispose()
         if (typeof zoomUnsubscribeNative === 'function') zoomUnsubscribeNative()
