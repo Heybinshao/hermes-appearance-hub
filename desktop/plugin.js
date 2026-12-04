@@ -34,7 +34,7 @@ export const LOCALES = {
     },
     font: { title: 'LXGW Fonts', desc: 'UI font · latest action wins vs official chat font', yieldNote: 'LXGW takes over; edit the chat font in Settings to hand control back.' },
     paper: {
-      title: 'Paper Texture', desc: 'Rice-paper grain layer · follows light/dark (active row highlighted)',
+      title: 'Paper Texture', desc: 'Fine paper grain · stays neutral in light and dark (active row highlighted)',
       recipeLight: 'Light', recipeDark: 'Dark',
       tiers: { faint: 'Faint', soft: 'Light', medium: 'Medium', rich: 'Rich' }
     },
@@ -121,7 +121,7 @@ export const LOCALES = {
     },
     font: { title: '霞鹜文楷', desc: '界面字体 · 与官方聊天字体按最后操作优先', yieldNote: '霞鹜文楷已接管界面字体；在官方设置页改聊天字体即可切回。' },
     paper: {
-      title: '纸纹模拟', desc: '宣纸纤维层 · 浅不发灰、暗不泛白 · 高亮行为当前生效模式',
+      title: '纸纹模拟', desc: '细颗粒纸纹 · 浅不发灰、暗不泛白 · 高亮行为当前生效模式',
       recipeLight: '明亮质感', recipeDark: '暗色质感',
       tiers: { faint: '极轻', soft: '轻柔', medium: '适中', rich: '浓郁' }
     },
@@ -214,7 +214,7 @@ export const LOCALES = {
     },
     font: { title: '霞鶩文楷', desc: '介面字型 · 與官方聊天字型按最後操作優先', yieldNote: '霞鶩文楷已接管介面字型；在官方設定頁改聊天字型即可切回。' },
     paper: {
-      title: '紙紋模擬', desc: '宣紙纖維層 · 淺不發灰、暗不泛白 · 高亮列為目前生效模式',
+      title: '紙紋模擬', desc: '細顆粒紙紋 · 淺不發灰、暗不泛白 · 高亮列為目前生效模式',
       recipeLight: '明亮質感', recipeDark: '暗色質感',
       tiers: { faint: '極輕', soft: '輕柔', medium: '適中', rich: '濃郁' }
     },
@@ -341,32 +341,29 @@ const INTRO_TAGLINE_KEY = 'intro.tagline'      // 自定义提示语（空 = 跟
 const INTRO_STYLE_ID = ID + '-intro-style'
 const INTRO_NATIVE_KEY = 'hermes.desktop.intro-splash.v1'  // 只写不改名，与原生设置页保持一致
 
-// ── 纸纹配方（四档直观递增：极轻 → 轻柔 → 适中 → 浓郁）──────────────
-// 纹理由 alpha 承载：RGB 恒定（浅色=黑走 multiply / 暗色=白走 screen），
-// alpha = gain × luma + offset。这样纹理强度只由 alpha 曲线决定，可精确控制，
-// 且天然无色相（实测 chroma ≤1，即亚像素抗锯齿噪声）。
-//   gain  = alpha 曲线的斜率（纤维锐度）
-//   offset = 暗部截断位置（越负 → 可见像素越少越细）
-//   opacity = 覆盖强度（决定档位深浅，主旋钮）
-// 实测（浅色 ink on #fcfcfd / 暗色 white on #1c1e21）：
-//   浅色四档 Δ亮度 0.9% / 1.5% / 2.3% / 3.5%，sd 3.0 / 4.9 / 7.5 / 11.3
-//   暗色四档 提亮 1.0% / 2.0% / 2.9% / 3.7%，sd 2.6 / 5.9 / 8.5 / 11.2
+// ── 纸纹配方（四档平滑递增：极轻 → 轻柔 → 适中 → 浓郁）──────────────
+// 均匀细噪点方案（各向同性单层 fractalNoise，无云斑、无拉丝），纹理由 alpha 承载：
+//   RGB 恒定（浅色=黑走 multiply / 暗色=白走 screen），chroma 恒为 0，浅不发灰、暗不泛白。
+//   baseFreq = 均匀细颗粒密度（配合 1:1 256px 平铺，避免缩放锯齿）
+//   gain / offset = 温和 alpha 曲线（替代旧版 2.5/-1.2 硬截断，消除尖锐盐椒噪点）
+//   blur     = 微量柔化（0.3 刚好磨平 1px 生硬毛刺，同时保持颗粒细腻均匀）
+//   opacity  = 克制的非线性四档（暗色对暗底亮点敏感度做衰减补偿）
 const PAPER_RECIPE_MIGRATE = { light: 'faint', subtle: 'soft', classic: 'medium', top: 'rich', ground: 'rich' }
 const normalizePaperRecipe = (v, table) => {
   const mapped = PAPER_RECIPE_MIGRATE[v] || v
   return table[mapped] ? mapped : 'faint'
 }
 const DARK_RECIPES = {
-  faint:  { labelKey: 'paper.tiers.faint',  baseFreq: 0.70, octaves: 3, gain: 2.5, offset: -1.2, blur: null, opacity: 0.08 },
-  soft:   { labelKey: 'paper.tiers.soft',   baseFreq: 0.70, octaves: 3, gain: 2.5, offset: -1.2, blur: null, opacity: 0.18 },
-  medium: { labelKey: 'paper.tiers.medium', baseFreq: 0.70, octaves: 3, gain: 2.5, offset: -1.2, blur: null, opacity: 0.26 },
-  rich:   { labelKey: 'paper.tiers.rich',   baseFreq: 0.70, octaves: 3, gain: 2.5, offset: -1.2, blur: null, opacity: 0.34 }
+  faint:  { labelKey: 'paper.tiers.faint',  baseFreq: 0.65, octaves: 3, gain: 1.45, offset: -0.58, blur: 0.3, opacity: 0.025 },
+  soft:   { labelKey: 'paper.tiers.soft',   baseFreq: 0.65, octaves: 3, gain: 1.45, offset: -0.58, blur: 0.3, opacity: 0.05 },
+  medium: { labelKey: 'paper.tiers.medium', baseFreq: 0.65, octaves: 3, gain: 1.45, offset: -0.58, blur: 0.3, opacity: 0.085 },
+  rich:   { labelKey: 'paper.tiers.rich',   baseFreq: 0.65, octaves: 3, gain: 1.45, offset: -0.58, blur: 0.3, opacity: 0.13 }
 }
 const LIGHT_RECIPES = {
-  faint:  { labelKey: 'paper.tiers.faint',  baseFreq: 0.70, octaves: 4, gain: 2.5, offset: -1.2, blur: null, opacity: 0.08 },
-  soft:   { labelKey: 'paper.tiers.soft',   baseFreq: 0.70, octaves: 4, gain: 2.5, offset: -1.2, blur: null, opacity: 0.13 },
-  medium: { labelKey: 'paper.tiers.medium', baseFreq: 0.70, octaves: 4, gain: 2.5, offset: -1.2, blur: null, opacity: 0.20 },
-  rich:   { labelKey: 'paper.tiers.rich',   baseFreq: 0.70, octaves: 4, gain: 2.5, offset: -1.2, blur: null, opacity: 0.30 }
+  faint:  { labelKey: 'paper.tiers.faint',  baseFreq: 0.65, octaves: 4, gain: 1.45, offset: -0.58, blur: 0.3, opacity: 0.035 },
+  soft:   { labelKey: 'paper.tiers.soft',   baseFreq: 0.65, octaves: 4, gain: 1.45, offset: -0.58, blur: 0.3, opacity: 0.065 },
+  medium: { labelKey: 'paper.tiers.medium', baseFreq: 0.65, octaves: 4, gain: 1.45, offset: -0.58, blur: 0.3, opacity: 0.11 },
+  rich:   { labelKey: 'paper.tiers.rich',   baseFreq: 0.65, octaves: 4, gain: 1.45, offset: -0.58, blur: 0.3, opacity: 0.17 }
 }
 const DARK_RECIPE_KEY = 'paper.darkRecipe'
 const LIGHT_RECIPE_KEY = 'paper.lightRecipe'
@@ -720,20 +717,20 @@ let paperObserver = null
 // 可以精确调到目标强度，不会出现「改完几乎看不见」。
 const LUMA = [0.2126, 0.7152, 0.0722]
 
-function makeTexture(baseFreq, octaves, gain, offset, blur, inkMode) {
-  // inkMode=true（浅色）→ 黑纤维；false（暗色）→ 白纤维
+function makeTexture(r, inkMode) {
+  // inkMode=true（浅色）→ 黑颗粒；false（暗色）→ 白颗粒
   const rgb = inkMode ? 0 : 1
-  const [wr, wg, wb] = LUMA.map((w) => (gain * w).toFixed(5))
+  const [wr, wg, wb] = LUMA.map((w) => (r.gain * w).toFixed(5))
   // 前三行：R'=G'=B'=rgb（恒定，无色相）；第四行：A'=gain*luma+offset
   const colorMatrix =
-    `<feColorMatrix type='matrix' values='0 0 0 0 ${rgb} 0 0 0 0 ${rgb} 0 0 0 0 ${rgb} ${wr} ${wg} ${wb} 0 ${offset}'/>`
+    `<feColorMatrix type='matrix' values='0 0 0 0 ${rgb} 0 0 0 0 ${rgb} 0 0 0 0 ${rgb} ${wr} ${wg} ${wb} 0 ${r.offset}'/>`
   const blurFilter =
-    blur != null ? "<feGaussianBlur stdDeviation='" + blur + "'/>" : ''
+    r.blur != null ? "<feGaussianBlur stdDeviation='" + r.blur + "' edgeMode='duplicate'/>" : ''
   const svg =
     "<svg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'>" +
-    "<filter id='n'>" +
-    "<feTurbulence type='fractalNoise' baseFrequency='" + baseFreq +
-    "' numOctaves='" + octaves + "' stitchTiles='stitch'/>" +
+    "<filter id='n' x='0%' y='0%' width='100%' height='100%'>" +
+    "<feTurbulence type='fractalNoise' baseFrequency='" + r.baseFreq +
+    "' numOctaves='" + r.octaves + "' stitchTiles='stitch'/>" +
     colorMatrix + blurFilter +
     '</filter>' +
     "<rect width='100%' height='100%' filter='url(#n)'/>" +
@@ -752,14 +749,14 @@ function applyPaperMode() {
     const key = normalizePaperRecipe(ctxRef ? ctxRef.storage.get(DARK_RECIPE_KEY, 'faint') : 'faint', DARK_RECIPES)
     const r = DARK_RECIPES[key] || DARK_RECIPES.faint
     // 暗色：白色纤维 + screen（inkMode=false）
-    layer.style.backgroundImage = makeTexture(r.baseFreq, r.octaves, r.gain, r.offset, r.blur, false)
+    layer.style.backgroundImage = makeTexture(r, false)
     layer.style.opacity = String(r.opacity)
     layer.style.mixBlendMode = 'screen'
   } else {
     const key = normalizePaperRecipe(ctxRef ? ctxRef.storage.get(LIGHT_RECIPE_KEY, 'faint') : 'faint', LIGHT_RECIPES)
     const r = LIGHT_RECIPES[key] || LIGHT_RECIPES.faint
     // 浅色：黑色纤维 + multiply（inkMode=true）
-    layer.style.backgroundImage = makeTexture(r.baseFreq, r.octaves, r.gain, r.offset, r.blur, true)
+    layer.style.backgroundImage = makeTexture(r, true)
     layer.style.opacity = String(r.opacity)
     layer.style.mixBlendMode = 'multiply'
   }
@@ -783,7 +780,7 @@ function injectPaper() {
     'inset:0',
     'z-index:2147483647',
     'pointer-events:none',
-    'background-size:205px 205px'
+    'background-size:256px 256px'
   ].join(';')
 
   applyPaperMode()
