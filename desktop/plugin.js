@@ -342,26 +342,29 @@ const INTRO_STYLE_ID = ID + '-intro-style'
 const INTRO_NATIVE_KEY = 'hermes.desktop.intro-splash.v1'  // 只写不改名，与原生设置页保持一致
 
 // ── 纸纹配方（四档直观递增：极轻 → 轻柔 → 适中 → 浓郁）──────────────
-// 浅色（multiply 真正贴顶）：60%+ 背景噪点推到纯白 1.0（完全透明不染底色），
-//   只留暗部纤维，随档位逐级加粗纤维尺度与深度，白纸绝不发灰发脏。
-// 暗色（screen 真正贴地，去掉糊成灰雾的 0.6 blur）：均值压到 ≤0.10，绝大多数
-//   像素为纯黑 0（彻底无灰白面纱），只留锐利的极细微亮纤维，四档清晰拉开。
+// 亮度矩阵已把彩色噪声压成纯灰（见 makeTexture），所以这里只需管两件事：
+//   gain  = 纹理对比度（纤维的锐利程度）
+//   opacity = 覆盖强度（整体深浅）—— 这是真正决定档位观感的旋钮
+// offset 只用来把暗部压到 0（避免整片灰雾），不承担明暗调节。
+// 实测（浅色 multiply on #fcfcfd / 暗色 screen on #1c1e21，色度恒为 0）：
+//   浅色四档 Δ亮度 2.1% / 3.9% / 5.9% / 8.0%，白纸不发灰
+//   暗色四档 提亮 0.9% / 1.8% / 3.1% / 4.6%，暗底不泛白
 const PAPER_RECIPE_MIGRATE = { light: 'faint', subtle: 'soft', classic: 'medium', top: 'rich', ground: 'rich' }
 const normalizePaperRecipe = (v, table) => {
   const mapped = PAPER_RECIPE_MIGRATE[v] || v
   return table[mapped] ? mapped : 'faint'
 }
 const DARK_RECIPES = {
-  faint:  { labelKey: 'paper.tiers.faint',  baseFreq: 0.90, octaves: 3, gain: 2.4, offset: -1.12, blur: null, opacity: 0.14 },
-  soft:   { labelKey: 'paper.tiers.soft',   baseFreq: 0.82, octaves: 3, gain: 2.5, offset: -1.12, blur: null, opacity: 0.24 },
-  medium: { labelKey: 'paper.tiers.medium', baseFreq: 0.72, octaves: 3, gain: 2.7, offset: -1.16, blur: null, opacity: 0.36 },
-  rich:   { labelKey: 'paper.tiers.rich',   baseFreq: 0.60, octaves: 3, gain: 2.9, offset: -1.18, blur: null, opacity: 0.50 }
+  faint:  { labelKey: 'paper.tiers.faint',  baseFreq: 0.70, octaves: 3, gain: 2.6, offset: -0.90, blur: null, opacity: 0.045 },
+  soft:   { labelKey: 'paper.tiers.soft',   baseFreq: 0.70, octaves: 3, gain: 2.6, offset: -0.90, blur: null, opacity: 0.075 },
+  medium: { labelKey: 'paper.tiers.medium', baseFreq: 0.70, octaves: 3, gain: 2.6, offset: -0.90, blur: null, opacity: 0.110 },
+  rich:   { labelKey: 'paper.tiers.rich',   baseFreq: 0.70, octaves: 3, gain: 2.6, offset: -0.90, blur: null, opacity: 0.160 }
 }
 const LIGHT_RECIPES = {
-  faint:  { labelKey: 'paper.tiers.faint',  baseFreq: 0.85, octaves: 4, gain: 2.2, offset: -0.22, blur: null, opacity: 0.16 },
-  soft:   { labelKey: 'paper.tiers.soft',   baseFreq: 0.78, octaves: 4, gain: 2.4, offset: -0.32, blur: null, opacity: 0.26 },
-  medium: { labelKey: 'paper.tiers.medium', baseFreq: 0.68, octaves: 4, gain: 2.6, offset: -0.44, blur: null, opacity: 0.38 },
-  rich:   { labelKey: 'paper.tiers.rich',   baseFreq: 0.56, octaves: 4, gain: 2.8, offset: -0.58, blur: null, opacity: 0.52 }
+  faint:  { labelKey: 'paper.tiers.faint',  baseFreq: 0.70, octaves: 4, gain: 2.8, offset: -0.30, blur: null, opacity: 0.055 },
+  soft:   { labelKey: 'paper.tiers.soft',   baseFreq: 0.70, octaves: 4, gain: 2.8, offset: -0.30, blur: null, opacity: 0.105 },
+  medium: { labelKey: 'paper.tiers.medium', baseFreq: 0.70, octaves: 4, gain: 2.8, offset: -0.30, blur: null, opacity: 0.160 },
+  rich:   { labelKey: 'paper.tiers.rich',   baseFreq: 0.70, octaves: 4, gain: 2.8, offset: -0.30, blur: null, opacity: 0.215 }
 }
 const DARK_RECIPE_KEY = 'paper.darkRecipe'
 const LIGHT_RECIPE_KEY = 'paper.lightRecipe'
@@ -704,14 +707,23 @@ let ctxRef = null
 let paperObserver = null
 
 // ── 纸纹 ────────────────────────────────────────────────────────
+// feTurbulence 默认输出彩色噪声（RGB 三通道各自独立），直接拿 gain 逐通道放大
+// 会把颜色一起放大 —— 这就是「浓郁档彩噪很重」的根因（实测 rich 档平均色度 65.6、
+// 最大色度 255，即存在纯饱和色像素）。
+// 纸纹不需要任何色相：用亮度矩阵把三通道压成同一个灰度值再施加 gain/offset，
+// 输出天然 chroma=0，纹理对比度不变（实测 rich 档 220.1 → 226.8）。
+const LUMA = [0.2126, 0.7152, 0.0722]
+
 function makeTexture(baseFreq, octaves, gain, offset, blur) {
-  const colorMatrix =
-    gain != null
-      ? "<feColorMatrix type='matrix' values='" + gain + ' 0 0 0 ' + offset +
-        ' 0 ' + gain + ' 0 0 ' + offset +
-        ' 0 0 ' + gain + ' 0 ' + offset +
-        " 0 0 0 1 0'/>"
-      : "<feColorMatrix type='saturate' values='0'/>"
+  let colorMatrix
+  if (gain != null) {
+    const [r, g, b] = LUMA.map((w) => (gain * w).toFixed(5))
+    // 三行相同：R' = G' = B' = gain * luma + offset ⇒ 纯灰，无色偏
+    const row = `${r} ${g} ${b} 0 ${offset}`
+    colorMatrix = `<feColorMatrix type='matrix' values='${row} ${row} ${row} 0 0 0 1 0'/>`
+  } else {
+    colorMatrix = "<feColorMatrix type='saturate' values='0'/>"
+  }
   const blurFilter =
     blur != null ? "<feGaussianBlur stdDeviation='" + blur + "'/>" : ''
   const svg =
@@ -982,15 +994,28 @@ const PANEL_CSS =
     'background-color:var(--portal-surface-floating-hover);' +
   '}' +
   // ── 消息气泡透明度（全新界面的上游遗漏）─────────────────────────────
-  // 官方 styles.css:470 把 --dt-user-bubble 定义成
+  // 官方经典壳：styles.css:470 把 --dt-user-bubble 定义成
   //   color-mix(in srgb, var(--ui-chat-bubble-background) var(--user-bubble-keep,100%), transparent)
-  // 但 redesign.css:19 在全新界面把它整个换成 --portal-conversation-fill，
-  // 不再经过 color-mix，于是 --user-bubble-keep 无人读取，滑杆失效。
-  // 这里把同一个 color-mix 表达式以 --portal-conversation-fill 为底色重写一遍，
-  // 作用域限定 [data-shell='portal']，经典界面不受影响。
-  // 上游修好后本条可删（现象：删掉后滑杆仍然有效）。
+  // 气泡读它（user-message.tsx:80 bg-(--dt-user-bubble)），滑杆生效。
+  // 全新界面有两处断链，都要补：
+  //   ① redesign.css:19 把 --dt-user-bubble 换成 var(--portal-conversation-fill)，绕过 color-mix；
+  //   ② redesign.css:316 的气泡直接 background-color: var(--portal-conversation-fill)，
+  //      连 --dt-user-bubble 都不读 —— 只补 ① 仍然无效。
+  // 这里 ① 重写 --dt-user-bubble（保留给别的消费者），② 直接把气泡的 background-color
+  // 换成带 color-mix 的表达式。作用域限定 [data-shell='portal']，经典界面零影响。
+  // 上游修好后本条可删（验证：删掉后滑杆仍然有效）。
   ":root[data-shell='portal'] :is([data-slot='aui_thread-content'],[data-room-transcript]){" +
     '--dt-user-bubble:color-mix(in srgb, var(--portal-conversation-fill) var(--user-bubble-keep, 100%), transparent);' +
+  '}' +
+  // ② 气泡本体。高透明度时把边框一起淡入——官方经典壳的注释写明「边框是淡出后唯一
+  //    还标着这轮是你的东西」，而 portal 默认 border-color: transparent，全淡会消失。
+  ":root[data-shell='portal'] .composer-human-message{" +
+    'background-color:color-mix(in srgb, var(--portal-conversation-fill) var(--user-bubble-keep, 100%), transparent);' +
+    'border-color:color-mix(in srgb, var(--ui-stroke-tertiary) calc(100% - var(--user-bubble-keep, 100%)), transparent);' +
+  '}' +
+  // 悬停态的边框也要跟着走，否则 hover 会跳回实线
+  ":root[data-shell='portal'] .composer-human-message:hover{" +
+    'border-color:color-mix(in srgb, var(--ui-stroke-tertiary) max(calc(100% - var(--user-bubble-keep, 100%)), 100%), transparent);' +
   '}'
 
 function injectPanelStyle() {
