@@ -34,16 +34,26 @@ export const LOCALES = {
     },
     font: { title: 'LXGW Fonts', desc: 'UI font · latest action wins vs official chat font', yieldNote: 'LXGW takes over; edit the chat font in Settings to hand control back.' },
     paper: {
-      title: 'Paper Texture', desc: 'Rice-paper grain layer · follows light/dark',
-      recipeLight: 'Light recipe', recipeDark: 'Dark recipe',
-      recipeLightSet: { light: 'Light', subtle: 'Subtle', classic: 'Classic', top: 'Topped' },
-      recipeDarkSet: { light: 'Light', subtle: 'Subtle', classic: 'Classic', ground: 'Grounded' }
+      title: 'Paper Texture', desc: 'Rice-paper grain layer · follows light/dark (active row highlighted)',
+      recipeLight: 'Light', recipeDark: 'Dark',
+      tiers: { faint: 'Faint', soft: 'Light', medium: 'Medium', rich: 'Rich' }
     },
     tabstrip: { title: 'Tab Strip', desc: 'Show tabs above a zone. Auto hides them when a zone holds a single pane.', auto: 'Auto', always: 'Always', never: 'Never' },
     density: { title: 'Session List Density', desc: 'Choose how much context appears beneath session titles in the sidebar.', compact: 'Compact', comfortable: 'Comfortable', detailed: 'Detailed' },
     bubble: { title: 'Message Bubbles', desc: 'How transparent your own messages are. 0 is solid, 100 keeps only the outline.' },
     backdrop: { title: 'Chat Backdrop', desc: 'The faint statue image behind the conversation.', off: 'Off', on: 'On' },
-    portal: { title: 'New Desktop', desc: 'Switches to the redesigned desktop: new navigation, sidebar and conversation layout. Off returns to the classic desktop.', off: 'Off', on: 'On', unavailable: 'Needs a newer Hermes Desktop — nothing is broken' },
+    artwork: {
+      title: 'Backdrop Art', desc: 'Theme artwork behind the redesigned desktop (Hermes Portal theme).', off: 'Off', on: 'On',
+      rotate: 'Rotate'
+    },
+    portal: { title: 'Interface', desc: 'Switch between the redesigned Portal desktop and the classic desktop.', classic: 'Classic', portal: 'New', unavailable: 'Needs a newer Hermes Desktop — nothing is broken' },
+    accent: {
+      title: 'Accent', desc: 'Brand accent colour for the redesigned desktop.',
+      colors: { blue: 'Blue', violet: 'Violet', pink: 'Pink', red: 'Red', orange: 'Orange', yellow: 'Yellow', green: 'Green', cyan: 'Cyan' }
+    },
+    spacing: { title: 'Spacing', desc: 'How much room rows take in lists and the sidebar.', comfortable: 'Comfortable', compact: 'Compact' },
+    readingWidth: { title: 'Reading Width', desc: 'How wide chat messages and the composer stretch on large monitors.', comfortable: 'Normal', wide: 'Wide', full: 'Full' },
+    interfaceMode: { title: 'Interface Mode', desc: 'Simple keeps only the conversation; Developer shows full panels and tools.', simple: 'Simple', advanced: 'Developer' },
     polish: { title: 'Composer Polish', desc: 'Drops the line along the bottom of the new desktop composer and rounds its bottom corners. Off leaves the stock look untouched.', off: 'Off', on: 'On' },
     logo: { title: 'Logo Swap', desc: 'Replaces the wing badge at the top-left with the Hermes app icon (the girl mark). Off leaves the stock badge untouched.', off: 'Off', on: 'On' },
     translucency: {
@@ -57,16 +67,29 @@ export const LOCALES = {
     },
     intro: {
       title: 'Intro Splash', desc: 'The wordmark and prompt shown on an empty chat.', off: 'Off', on: 'On',
-      native: 'Native copy', custom: 'Custom',
+      native: 'Native', classic: 'Classic', custom: 'Custom',
+      classicDesc: 'The original splash: "HERMES AGENT" set in the Collapse Bold display face (font embedded in this plugin).',
       headlinePlaceholder: 'Wordmark, e.g. BINSHAO', taglinePlaceholder: 'Prompt (leave empty to follow native random copy)'
     },
     behavior: {
       title: 'Chat Behavior',
       toolView: 'Tool Call Display', toolViewDesc: 'Product hides raw tool payloads; Technical shows full input/output.', product: 'Product', technical: 'Technical',
+      hideDiffs: 'Hide Code Diffs', hideDiffsDesc: 'Show file edits as a one-line summary of lines added and removed.',
       reasoning: 'Collapse Thinking by Default', reasoningDesc: 'Keep streamed reasoning available without expanding it until you open it.',
+      timeline: 'Thread Timeline', timelineDesc: 'Navigation bars along the right edge of a conversation.',
       embeds: 'Inline Embeds', embedsDesc: 'Rich previews from third-party sites (YouTube, X, …). Ask shows a placeholder; Always auto-loads; Off keeps plain links.', ask: 'Ask', always: 'Always', offEmbed: 'Off',
+      reactions: 'Message Reactions', reactionsDesc: 'Emoji tapbacks on messages, both ways.',
+      vibeHearts: 'Vibe Hearts', vibeHeartsDesc: 'Floating hearts when you say thanks.',
       popout: 'Floating Composer', popoutDesc: 'Allow dragging the composer out of its dock. Off locks it at the bottom.',
       appActions: 'App Actions', appActionsDesc: 'Where Settings, Layout, and HUD sit in the titlebar. Right leaves room for tabs.', left: 'Left', right: 'Right'
+    },
+    textDirection: { title: 'Text Direction', desc: 'Auto follows each paragraph’s first letter. Code stays left-to-right.', auto: 'Auto', ltr: 'LTR', rtl: 'RTL' },
+    desktop: {
+      pet: 'Desktop Pet', petDesc: 'Show or hide your floating mascot on screen.', petUnavailable: 'Gateway not connected — open a session first.', petNone: 'No pet installed yet — adopt one in Settings → Appearance → Desktop Pet.',
+      pricing: 'Model Pricing', pricingDesc: 'Show per-million-token prices in the model picker.',
+      tips: 'Tips & Tours', tipsDesc: 'In-app tips and guided feature tours.',
+      keepAwake: 'Keep Awake', keepAwakeDesc: 'Stop the computer from sleeping during long runs.', keepAwakeOff: 'Off', keepAwakeWorking: 'Working', keepAwakeAlways: 'Always',
+      tray: 'Minimize to Tray', trayDesc: 'Keep Hermes running in the system tray when closing the window.'
     },
     zoom: { title: 'UI Scale', desc: 'Native scaling · synced with Settings/View menu' },
     chatScale: { title: 'Chat Text Size', desc: 'Adjusts chat text and composer font size relative to UI scale. Sidebar and controls keep their size.' },
@@ -85,16 +108,26 @@ export const LOCALES = {
     },
     font: { title: '霞鹜文楷', desc: '界面字体 · 与官方聊天字体按最后操作优先', yieldNote: '霞鹜文楷已接管界面字体；在官方设置页改聊天字体即可切回。' },
     paper: {
-      title: '纸纹模拟', desc: '宣纸噪点层 · 随明暗自动切换',
-      recipeLight: '明亮配方', recipeDark: '暗色配方',
-      recipeLightSet: { light: '极轻', subtle: '微调', classic: '经典', top: '贴顶' },
-      recipeDarkSet: { light: '极轻', subtle: '微调', classic: '经典', ground: '贴地' }
+      title: '纸纹模拟', desc: '宣纸纤维层 · 浅不发灰、暗不泛白 · 高亮行为当前生效模式',
+      recipeLight: '明亮质感', recipeDark: '暗色质感',
+      tiers: { faint: '极轻', soft: '轻柔', medium: '适中', rich: '浓郁' }
     },
     tabstrip: { title: '标签栏', desc: '在分区上方显示标签。自动模式会在分区只有一个面板时隐藏标签。', auto: '自动', always: '始终', never: '从不' },
     density: { title: '会话列表密度', desc: '选择侧边栏会话标题下方显示的信息量。', compact: '紧凑', comfortable: '舒适', detailed: '详细' },
     bubble: { title: '消息气泡', desc: '你自己的消息有多透明。0 为不透明，100 时只保留边框。' },
     backdrop: { title: '聊天背景', desc: '对话后方那张淡淡的雕像图片', off: '关', on: '开' },
-    portal: { title: '全新桌面', desc: '切到新版桌面的导航、侧边栏和对话布局；关掉回到经典桌面。', off: '关', on: '开', unavailable: '需搭载新版桌面端 — 非故障' },
+    artwork: {
+      title: '背景画', desc: '全新界面默认主题背后的艺术插画；开启后可轮换或指定单幅画面。', off: '关', on: '开',
+      rotate: '轮换'
+    },
+    portal: { title: '界面切换', desc: '在全新界面（Portal 新导航、侧边栏和对话布局）与经典界面之间切换。', classic: '经典', portal: '全新', unavailable: '需搭载新版桌面端 — 非故障' },
+    accent: {
+      title: '强调色', desc: '全新界面的品牌强调色（8 色可选，即时生效）。',
+      colors: { blue: '蓝', violet: '紫', pink: '粉', red: '红', orange: '橙', yellow: '黄', green: '绿', cyan: '青' }
+    },
+    spacing: { title: '间距', desc: '列表和侧边栏中每行占用的空间。', comfortable: '舒适', compact: '紧凑' },
+    readingWidth: { title: '阅读宽度', desc: '在大屏幕上对话消息与输入框可展开的宽度。', comfortable: '舒适', wide: '宽屏', full: '全宽' },
+    interfaceMode: { title: '界面模式', desc: '简洁模式专注对话，隐藏状态栏与开发工具；开发者模式保留全部面板与控制。', simple: '简洁', advanced: '开发者' },
     polish: { title: '输入框优化', desc: '收掉新桌面输入框底部的横线、把底部改成圆角；关掉即完全回到官方原样。', off: '关', on: '开' },
     logo: { title: 'Logo 替换', desc: '把左上角那个蓝底翅膀徽标换成 Hermes 的应用图标（女孩头像）；关掉即官方原样。', off: '关', on: '开' },
     translucency: {
@@ -108,16 +141,29 @@ export const LOCALES = {
     },
     intro: {
       title: '开场标识', desc: '空白对话中显示的字标和提示语', off: '关', on: '开',
-      native: '原生文案', custom: '自定义',
+      native: '原生文案', classic: '经典字标', custom: '自定义',
+      classicDesc: '官方旧版样式：「HERMES AGENT」以 Collapse Bold 显示字体呈现（字体文件已内嵌本插件，离线可用）。',
       headlinePlaceholder: '字标，如 BINSHAO', taglinePlaceholder: '提示语（留空跟随原生随机文案）'
     },
     behavior: {
       title: '对话行为',
       toolView: '工具调用显示', toolViewDesc: '产品模式隐藏原始工具数据；技术模式显示完整输入/输出。', product: '产品', technical: '技术',
+      hideDiffs: '隐藏代码差异', hideDiffsDesc: '将文件编辑显示为新增和删除行数的一行摘要。',
       reasoning: '默认折叠推理过程', reasoningDesc: '保留流式推理内容，但在你打开前保持折叠。',
+      timeline: '对话时间线', timelineDesc: '对话右侧边缘的导航条。',
       embeds: '内嵌预览', embedsDesc: '富预览会从第三方网站（YouTube、X 等）加载。询问显示占位符；总是自动加载；关闭保留纯链接。', ask: '询问', always: '总是', offEmbed: '关闭',
+      reactions: '消息回应', reactionsDesc: '双向的 iMessage 风格消息表情回应。',
+      vibeHearts: '爱心特效', vibeHeartsDesc: '对话中道谢时飘出浮空爱心。',
       popout: '悬浮输入框', popoutDesc: '允许将输入框拖出底部停靠区。关闭后，输入框会锁定在底部。',
       appActions: '应用操作', appActionsDesc: '设置、布局和 HUD 放在标题栏左侧还是右侧。选右侧可给标签留出左边空间。', left: '左侧', right: '右侧'
+    },
+    textDirection: { title: '文字方向', desc: '自动会依据每段的第一个字母；代码始终保持从左到右。', auto: '自动', ltr: '左到右', rtl: '右到左' },
+    desktop: {
+      pet: '桌面宠物', petDesc: '控制屏幕浮空小宠物的显示与隐藏（按当前 profile 生效）。', petUnavailable: '网关未就绪，暂不可切换宠物。', petNone: '尚未领养宠物，请先到「设置 → 外观 → 桌面宠物」挑选一只。',
+      pricing: '模型价格', pricingDesc: '在模型选择器中显示每百万 token 的参考价格。',
+      tips: '提示与引导', tipsDesc: '应用内小贴士与交互式功能引导。',
+      keepAwake: '保持电脑唤醒', keepAwakeDesc: '在长时间任务运行期间阻止电脑自动休眠。', keepAwakeOff: '关闭', keepAwakeWorking: '工作中', keepAwakeAlways: '始终',
+      tray: '最小化到托盘', trayDesc: '关闭窗口时让 Hermes 留在系统托盘继续运行。'
     },
     zoom: { title: '界面缩放', desc: '缩放整个应用的文字和界面，与系统设置/View 菜单同步。' },
     chatScale: { title: '聊天文字大小', desc: '相对于界面缩放调整对话文字和消息输入框的字号。侧边栏和控件大小保持不变。' },
@@ -136,16 +182,26 @@ export const LOCALES = {
     },
     font: { title: '霞鶩文楷', desc: '介面字型 · 與官方聊天字型按最後操作優先', yieldNote: '霞鶩文楷已接管介面字型；在官方設定頁改聊天字型即可切回。' },
     paper: {
-      title: '紙紋模擬', desc: '宣紙噪點層 · 隨明暗自動切換',
-      recipeLight: '明亮配方', recipeDark: '暗色配方',
-      recipeLightSet: { light: '極輕', subtle: '微調', classic: '經典', top: '貼頂' },
-      recipeDarkSet: { light: '極輕', subtle: '微調', classic: '經典', ground: '貼地' }
+      title: '紙紋模擬', desc: '宣紙纖維層 · 淺不發灰、暗不泛白 · 高亮列為目前生效模式',
+      recipeLight: '明亮質感', recipeDark: '暗色質感',
+      tiers: { faint: '極輕', soft: '輕柔', medium: '適中', rich: '濃郁' }
     },
     tabstrip: { title: '分頁列', desc: '在分區上方顯示分頁。自動模式會在分區只有一個面板時隱藏分頁。', auto: '自動', always: '一律', never: '永不' },
     density: { title: '工作階段列表密度', desc: '選擇側邊欄工作階段標題下方顯示的資訊量。', compact: '緊湊', comfortable: '舒適', detailed: '詳細' },
     bubble: { title: '訊息氣泡', desc: '你自己的訊息有多透明。0 為不透明，100 時只保留邊框。' },
     backdrop: { title: '聊天背景', desc: '對話後方那張淡淡的雕像圖片。', off: '關閉', on: '開啟' },
-    portal: { title: '全新桌面', desc: '切到新版桌面的導覽、側邊欄與對話版面；關閉後回到經典桌面。', off: '關閉', on: '開啟', unavailable: '需搭載新版桌面端 — 非故障' },
+    artwork: {
+      title: '背景畫', desc: '全新介面預設主題背後的藝術插畫；開啟後可輪換或指定單幅畫面。', off: '關閉', on: '開啟',
+      rotate: '輪換'
+    },
+    portal: { title: '介面切換', desc: '在全新介面（Portal 新導覽、側邊欄與對話版面）與經典介面之間切換。', classic: '經典', portal: '全新', unavailable: '需搭載新版桌面端 — 非故障' },
+    accent: {
+      title: '強調色', desc: '全新介面的品牌強調色（8 色可選，即時生效）。',
+      colors: { blue: '藍', violet: '紫', pink: '粉', red: '紅', orange: '橙', yellow: '黃', green: '綠', cyan: '青' }
+    },
+    spacing: { title: '間距', desc: '清單和側邊欄中每列佔用的空間。', comfortable: '舒適', compact: '緊湊' },
+    readingWidth: { title: '閱讀寬度', desc: '在大螢幕上對話訊息與輸入框可展開的寬度。', comfortable: '舒適', wide: '寬螢幕', full: '全寬' },
+    interfaceMode: { title: '介面模式', desc: '簡潔模式專注對話，隱藏狀態列與開發工具；開發者模式保留全部面板與控制。', simple: '簡潔', advanced: '開發者' },
     polish: { title: '輸入框優化', desc: '收掉新桌面輸入框底部的橫線、把底部改成圓角；關閉即完全回到官方原樣。', off: '關閉', on: '開啟' },
     logo: { title: 'Logo 替換', desc: '把左上角那個藍底翅膀徽標換成 Hermes 的應用程式圖示（女孩頭像）；關閉即官方原樣。', off: '關閉', on: '開啟' },
     translucency: {
@@ -159,16 +215,29 @@ export const LOCALES = {
     },
     intro: {
       title: '開場標識', desc: '空白對話中顯示的字標和提示語。', off: '關閉', on: '開啟',
-      native: '原生文案', custom: '自訂',
+      native: '原生文案', classic: '經典字標', custom: '自訂',
+      classicDesc: '官方舊版樣式：「HERMES AGENT」以 Collapse Bold 顯示字體呈現（字體檔案已內嵌本外掛，離線可用）。',
       headlinePlaceholder: '字標，例如 BINSHAO', taglinePlaceholder: '提示語（留空跟隨原生隨機文案）'
     },
     behavior: {
       title: '對話行為',
       toolView: '工具呼叫顯示', toolViewDesc: '產品模式會隱藏原始工具 payload；技術模式會顯示完整輸入/輸出。', product: '產品', technical: '技術',
+      hideDiffs: '隱藏程式碼差異', hideDiffsDesc: '將檔案編輯顯示為新增與刪除行數的一行摘要。',
       reasoning: '預設摺疊推理過程', reasoningDesc: '保留串流推理內容，但在您開啟前維持摺疊。',
+      timeline: '對話時間軸', timelineDesc: '對話右側邊緣的導覽列。',
       embeds: '內嵌預覽', embedsDesc: '豐富預覽會從第三方網站（YouTube、X 等）載入。詢問會在你允許前顯示佔位符；一律會自動載入；關閉則保留純連結。', ask: '詢問', always: '一律', offEmbed: '關閉',
+      reactions: '訊息回應', reactionsDesc: '雙向的訊息表情回應。',
+      vibeHearts: '愛心特效', vibeHeartsDesc: '道謝時飄出浮空愛心。',
       popout: '懸浮輸入框', popoutDesc: '允許將輸入框拖出底部停靠區。關閉後，輸入框會鎖定在底部。',
       appActions: '應用操作', appActionsDesc: '設定、版面與 HUD 放在標題列左側或右側。選右側可把左側留給分頁。', left: '左側', right: '右側'
+    },
+    textDirection: { title: '文字方向', desc: '自動會依據每段的第一個字母；程式碼一律由左至右。', auto: '自動', ltr: '左到右', rtl: '右到左' },
+    desktop: {
+      pet: '桌面寵物', petDesc: '控制螢幕浮空小寵物的顯示與隱藏（依目前 profile 生效）。', petUnavailable: '閘道未就緒，暫不可切換寵物。', petNone: '尚未領養寵物，請先至「設定 → 外觀 → 桌面寵物」挑選一隻。',
+      pricing: '模型價格', pricingDesc: '在模型選擇器中顯示每百萬 token 的參考價格。',
+      tips: '提示與導覽', tipsDesc: '應用程式內小提示與互動式功能導覽。',
+      keepAwake: '保持電腦喚醒', keepAwakeDesc: '在長時間任務執行期間阻止電腦自動休眠。', keepAwakeOff: '關閉', keepAwakeWorking: '工作中', keepAwakeAlways: '一律',
+      tray: '最小化至系統列', trayDesc: '關閉視窗時讓 Hermes 留在系統列繼續執行。'
     },
     zoom: { title: '介面縮放', desc: '縮放整個應用程式的文字與介面，與設定/檢視選單同步。' },
     chatScale: { title: '聊天文字大小', desc: '相對於介面縮放調整對話文字和訊息輸入框的字級。側邊欄與控制項大小保持不變。' },
@@ -226,22 +295,27 @@ const INTRO_TAGLINE_KEY = 'intro.tagline'      // 自定义提示语（空 = 跟
 const INTRO_STYLE_ID = ID + '-intro-style'
 const INTRO_NATIVE_KEY = 'hermes.desktop.intro-splash.v1'  // 只写不改名，与原生设置页保持一致
 
-// ── 纸纹试验配方（暗色治泛白 / 浅色治发灰）──────────────────────────
-// 暗色 screen 泛白根因：fractalNoise 均值~50% 灰 + screen（只提亮）→ 整屏抬向灰白。
-//   思路：噪点分布「贴地」——大部分像素近黑（screen 下不影响底色），少数颗粒微亮。
-// 浅色 multiply 发灰同理反向：噪点应「贴顶」——大部分近白（multiply 不影响底色），少数纤维压暗。
-// 档位从左到右由轻到重；默认「极轻」。
+// ── 纸纹配方（四档直观递增：极轻 → 轻柔 → 适中 → 浓郁）──────────────
+// 浅色（multiply 真正贴顶）：60%+ 背景噪点推到纯白 1.0（完全透明不染底色），
+//   只留暗部纤维，随档位逐级加粗纤维尺度与深度，白纸绝不发灰发脏。
+// 暗色（screen 真正贴地，去掉糊成灰雾的 0.6 blur）：均值压到 ≤0.10，绝大多数
+//   像素为纯黑 0（彻底无灰白面纱），只留锐利的极细微亮纤维，四档清晰拉开。
+const PAPER_RECIPE_MIGRATE = { light: 'faint', subtle: 'soft', classic: 'medium', top: 'rich', ground: 'rich' }
+const normalizePaperRecipe = (v, table) => {
+  const mapped = PAPER_RECIPE_MIGRATE[v] || v
+  return table[mapped] ? mapped : 'faint'
+}
 const DARK_RECIPES = {
-  light: { labelKey: 'paper.recipeDarkSet.light', baseFreq: 0.9, octaves: 3, gain: 1.3, offset: -0.15, blur: 0.6, opacity: 0.12 },
-  subtle: { labelKey: 'paper.recipeDarkSet.subtle', baseFreq: 0.9, octaves: 3, gain: 1.3, offset: -0.35, blur: 0.6, opacity: 0.2 },
-  classic: { labelKey: 'paper.recipeDarkSet.classic', baseFreq: 0.9, octaves: 3, gain: 1.3, offset: -0.15, blur: 0.6, opacity: 0.2 },
-  ground: { labelKey: 'paper.recipeDarkSet.ground', baseFreq: 0.9, octaves: 3, gain: 2.2, offset: -0.55, blur: 0.6, opacity: 0.2 }
+  faint:  { labelKey: 'paper.tiers.faint',  baseFreq: 0.90, octaves: 3, gain: 2.4, offset: -1.12, blur: null, opacity: 0.14 },
+  soft:   { labelKey: 'paper.tiers.soft',   baseFreq: 0.82, octaves: 3, gain: 2.5, offset: -1.12, blur: null, opacity: 0.24 },
+  medium: { labelKey: 'paper.tiers.medium', baseFreq: 0.72, octaves: 3, gain: 2.7, offset: -1.16, blur: null, opacity: 0.36 },
+  rich:   { labelKey: 'paper.tiers.rich',   baseFreq: 0.60, octaves: 3, gain: 2.9, offset: -1.18, blur: null, opacity: 0.50 }
 }
 const LIGHT_RECIPES = {
-  light: { labelKey: 'paper.recipeLightSet.light', baseFreq: 0.72, octaves: 4, gain: 1.3, offset: 0.3, blur: null, opacity: 0.18 },
-  subtle: { labelKey: 'paper.recipeLightSet.subtle', baseFreq: 0.72, octaves: 4, gain: 1.15, offset: 0.25, blur: null, opacity: 0.28 },
-  classic: { labelKey: 'paper.recipeLightSet.classic', baseFreq: 0.72, octaves: 4, gain: null, offset: null, blur: null, opacity: 0.3 },
-  top: { labelKey: 'paper.recipeLightSet.top', baseFreq: 0.72, octaves: 4, gain: 1.2, offset: 0.05, blur: null, opacity: 0.35 }
+  faint:  { labelKey: 'paper.tiers.faint',  baseFreq: 0.85, octaves: 4, gain: 2.2, offset: -0.22, blur: null, opacity: 0.16 },
+  soft:   { labelKey: 'paper.tiers.soft',   baseFreq: 0.78, octaves: 4, gain: 2.4, offset: -0.32, blur: null, opacity: 0.26 },
+  medium: { labelKey: 'paper.tiers.medium', baseFreq: 0.68, octaves: 4, gain: 2.6, offset: -0.44, blur: null, opacity: 0.38 },
+  rich:   { labelKey: 'paper.tiers.rich',   baseFreq: 0.56, octaves: 4, gain: 2.8, offset: -0.58, blur: null, opacity: 0.52 }
 }
 const DARK_RECIPE_KEY = 'paper.darkRecipe'
 const LIGHT_RECIPE_KEY = 'paper.lightRecipe'
@@ -260,19 +334,86 @@ const TABSTRIP_OPTIONS = [
   { id: 'never', labelKey: 'tabstrip.never' }
 ]
 const BACKDROP_KEY = 'hermes.desktop.backdrop.v1'
-// 全新桌面：官方 portal 新壳的持久档（宿主 store/shell-variant.ts 的 $shellChoice）。
+// 全新界面：官方 portal 新壳的持久档（宿主 store/shell-variant.ts 的 $shellChoice）。
 // 语义与官方设置页「全新界面」开关同一份：缺省(null) / 'true' = 新壳，'false' = 经典壳。
 const SHELL_KEY = 'hermes.desktop.agentShell.v1'
+// Portal 新壳专属外观键（官方均用 persistentAtom + SHARED_KEYS，走 uiPreferences 桥即实时+跨窗口）
+const PORTAL_ACCENT_KEY = 'hermes.desktop.portalAccent.v1'
+const PORTAL_ACCENTS = [
+  { id: 'blue',   color: 'var(--portal-raw-blue, #0000f2)' },
+  { id: 'violet', color: 'var(--portal-raw-violet, #6d28d9)' },
+  { id: 'pink',   color: 'var(--portal-raw-pink, #b0124f)' },
+  { id: 'red',    color: 'var(--portal-raw-red, #c40d0d)' },
+  { id: 'orange', color: 'var(--portal-raw-orange-deep, #a33f00)' },
+  { id: 'yellow', color: 'var(--portal-raw-yellow, #f2f200)' },
+  { id: 'green',  color: 'var(--portal-raw-green, #00f279)' },
+  { id: 'cyan',   color: 'var(--portal-raw-cyan, #00f2f2)' }
+]
+const PORTAL_DENSITY_KEY = 'hermes.desktop.portalDensity.v1'
+const PORTAL_DENSITY_OPTIONS = [
+  { id: 'comfortable', labelKey: 'spacing.comfortable' },
+  { id: 'compact', labelKey: 'spacing.compact' }
+]
+const PORTAL_WIDTH_KEY = 'hermes.desktop.portalReadingWidth.v1'
+const PORTAL_WIDTH_OPTIONS = [
+  { id: 'comfortable', labelKey: 'readingWidth.comfortable' },
+  { id: 'wide', labelKey: 'readingWidth.wide' },
+  { id: 'full', labelKey: 'readingWidth.full' }
+]
+const PORTAL_ARTWORK_KEY = 'hermes.desktop.portalArtwork.v1'
+const PORTAL_ARTWORK_LAST_KEY = 'portalArtwork.last'
+const PORTAL_ARTWORKS_DARK = [
+  { id: 'ascend', label: 'Ascend' },
+  { id: 'cathedral', label: 'Cathedral' },
+  { id: 'forest', label: 'Forest' },
+  { id: 'angel', label: 'Angel' },
+  { id: 'sword', label: 'Sword' },
+  { id: 'throne', label: 'Throne' },
+  { id: 'lattice', label: 'Lattice' },
+  { id: 'wing', label: 'Wing' },
+  { id: 'karborn', label: 'Karborn' },
+  { id: 'vanilla', label: 'Vanilla' }
+]
+const PORTAL_ARTWORKS_LIGHT = [
+  { id: 'vanilla', label: 'Vanilla' },
+  { id: 'ascend', label: 'Ascend' }
+]
+const INTERFACE_MODE_KEY = 'hermes.desktop.interfaceMode.v1'
+const INTERFACE_MODE_OPTIONS = [
+  { id: 'simple', labelKey: 'interfaceMode.simple' },
+  { id: 'advanced', labelKey: 'interfaceMode.advanced' }
+]
+const TEXT_DIR_KEY = 'hermes.desktop.textDirection'
+const TEXT_DIR_OPTIONS = [
+  { id: 'auto', labelKey: 'textDirection.auto' },
+  { id: 'ltr', labelKey: 'textDirection.ltr' },
+  { id: 'rtl', labelKey: 'textDirection.rtl' }
+]
+const TIPS_KEY = 'hermes.desktop.tips.rotation.v1'
+const TOURS_KEY = 'hermes.desktop.tours.v1'
+const REACTIONS_KEY = 'hermes.desktop.reactions.v1'
+const VIBE_HEARTS_KEY = 'hermes.desktop.vibeHearts.v1'
+const MODEL_PRICING_KEY = 'hermes.desktop.model-pricing.v1'
+const KEEP_AWAKE_KEY = 'hermes.desktop.keepAwakeMode.v1'
+const KEEP_AWAKE_LEGACY_KEY = 'hermes.desktop.keepAwake.v1'
+const KEEP_AWAKE_OPTIONS = [
+  { id: 'off', labelKey: 'desktop.keepAwakeOff' },
+  { id: 'while-working', labelKey: 'desktop.keepAwakeWorking' },
+  { id: 'always', labelKey: 'desktop.keepAwakeAlways' }
+]
+const PET_LAST_SLUG_KEY = 'pet.lastSlug'
 // 消息气泡：官方 store/user-bubble-transparency.ts 的 subscribe 副作用等价实现——
 // 根节点 CSS 变量 + 同键持久化。0=不透明(默认，移除变量)，v>0 保留 (100-v)% 填充。
 const USER_BUBBLE_KEY = 'hermes.desktop.user-bubble-transparency.v1'
 
-// ── 对话行为五件套（官方存储键，语义以官方源码为准）────────────────
-// toolView.technical / reasoning.collapsedByDefault / composerPopout.gesturesEnabled
-//   = boolean 键（'true'/'false'）；embed-mode = 'ask'|'always'|'off'（默认 ask）；
-//   titlebarAppActions = 'left'|'right'（默认 right）。
+// ── 对话行为（官方存储键，语义以官方源码为准）────────────────────────
+// toolView.technical / toolView.hideCodeDiffs / reasoning.collapsedByDefault /
+// hideThreadTimeline / composerPopout.gesturesEnabled = boolean 键（'true'/'false'）；
+// embed-mode = 'ask'|'always'|'off'（默认 ask）；titlebarAppActions = 'left'|'right'（默认 right）。
 const TOOL_VIEW_KEY = 'hermes.desktop.toolView.technical'
+const HIDE_DIFFS_KEY = 'hermes.desktop.toolView.hideCodeDiffs'
 const REASONING_KEY = 'hermes.desktop.reasoning.collapsedByDefault'
+const HIDE_TIMELINE_KEY = 'hermes.desktop.hideThreadTimeline'
 const EMBED_MODE_KEY = 'hermes.desktop.embed-mode'
 const POPOUT_KEY = 'hermes.desktop.composerPopout.gesturesEnabled'
 const APP_ACTIONS_KEY = 'hermes.desktop.titlebarAppActions'
@@ -346,7 +487,7 @@ function writeOfficial(key, value) {
 }
 
 // 官方键的订阅：已开门 → 网关 subscribe（官方设置页改动实时推来）；
-// 否则反解 atom 的订阅；都不可用返回 noop disposer。
+// 否则反解 atom 的订阅（含冷启动 ensure 完成后的延迟补挂）；都不可用返回 noop。
 function subscribeOfficial(key, cb) {
   const name = gateName(key)
   if (name) {
@@ -355,7 +496,47 @@ function subscribeOfficial(key, cb) {
       if (typeof sg.subscribe === 'function') return sg.subscribe(name, cb)
     } catch {}
   }
-  return OFFICIAL_CHANNEL.subscribe(key, cb)
+  if (OFFICIAL_CHANNEL.has(key)) return OFFICIAL_CHANNEL.subscribe(key, cb)
+  let disposed = false
+  let innerOff = null
+  OFFICIAL_CHANNEL.ensure().then(() => {
+    if (disposed || !OFFICIAL_CHANNEL.has(key)) return
+    innerOff = OFFICIAL_CHANNEL.subscribe(key, cb)
+  }).catch(() => {})
+  return () => {
+    disposed = true
+    if (typeof innerOff === 'function') innerOff()
+  }
+}
+
+// 机器级共享偏好桥（官方 lib/ui-preferences/keys.ts 的 SHARED_KEYS）：
+// 写入后主进程落盘并广播全窗口 + 补发 storage 事件，官方所有 persistentAtom
+// （agentShell / portalAccent / portalDensity / portalReadingWidth / portalArtwork /
+//  interfaceMode / titlebarAppActions / translucency）都会即时响应、跨窗口同步、重启不丢。
+function sharedPrefBridge() {
+  const b = typeof window !== 'undefined' && window.hermesDesktop && window.hermesDesktop.uiPreferences
+  return b && typeof b.write === 'function' ? b : null
+}
+
+async function writeSharedPref(key, encodedValue) {
+  const bridge = sharedPrefBridge()
+  if (bridge) {
+    try {
+      await bridge.write({ values: { [key]: encodedValue } })
+      return true
+    } catch {}
+  }
+  try {
+    const prev = localStorage.getItem(key)
+    if (encodedValue === null || encodedValue === undefined) localStorage.removeItem(key)
+    else localStorage.setItem(key, String(encodedValue))
+    window.dispatchEvent(new StorageEvent('storage', {
+      key,
+      newValue: encodedValue === null || encodedValue === undefined ? null : String(encodedValue),
+      oldValue: prev
+    }))
+  } catch {}
+  return false
 }
 
 function readBoolKey(key, fallback) {
@@ -370,10 +551,22 @@ function readBoolKey(key, fallback) {
 function writeBoolKey(key, on) {
   // atom 已认领：写它即落盘并叫醒所有订阅者，不要再直写（重复写会双触发）
   if (writeOfficial(key, on)) return
-  try {
-    localStorage.setItem(key, String(on))
-    window.dispatchEvent(new StorageEvent('storage', { key }))
-  } catch {}
+  void writeSharedPref(key, String(on))
+}
+
+// 工具调用显示：官方 $toolViewMode 的值域是 'product' | 'technical'（不是 boolean），
+// localStorage/共享存储键 hermes.desktop.toolView.technical 才存 'true' | 'false'。
+function readToolViewMode() {
+  const v = readOfficial(TOOL_VIEW_KEY, undefined)
+  if (v === 'technical' || v === 'product') return v
+  if (typeof v === 'boolean') return v ? 'technical' : 'product'
+  try { return localStorage.getItem(TOOL_VIEW_KEY) === 'true' ? 'technical' : 'product' } catch { return 'product' }
+}
+
+function writeToolViewMode(mode) {
+  const normalized = mode === 'technical' ? 'technical' : 'product'
+  if (writeOfficial(TOOL_VIEW_KEY, normalized)) return
+  void writeSharedPref(TOOL_VIEW_KEY, String(normalized === 'technical'))
 }
 
 function clampBubble(value) {
@@ -389,12 +582,11 @@ function applyUserBubble(value) {
   try {
     if (v === 0) {
       document.documentElement.style.removeProperty('--user-bubble-keep')
-      localStorage.removeItem(USER_BUBBLE_KEY)
     } else {
       document.documentElement.style.setProperty('--user-bubble-keep', (100 - v) + '%')
-      localStorage.setItem(USER_BUBBLE_KEY, String(v))
     }
   } catch {}
+  void writeSharedPref(USER_BUBBLE_KEY, v === 0 ? null : String(v))
 }
 const TRANSLUCENCY_KEY = 'hermes.desktop.translucency.v2'
 const GLASS_MATERIALS = ['under-window', 'popover', 'titlebar', 'header']
@@ -412,13 +604,13 @@ const SLIDER_STYLE = {
 // 嵌套行：左标签定宽(内联样式，宿主CSS不编译插件的tailwind类) + 右控件吃满。
 // 必须定义在模块顶层——放组件函数体内会每帧产生新函数引用，React 视为不同组件类型
 // 而卸载重挂子树，拖动滑杆的原生手势会被打断（表现为拖不动）。
-const ControlRow = ({ label, children }) =>
+const ControlRow = ({ label, active, children }) =>
   jsxs('div', {
     className: 'flex items-center gap-2',
     children: [
       jsx('span', {
         style: { width: '52px', flexShrink: 0 },
-        className: 'text-[0.625rem] leading-tight text-(--ui-text-quaternary)',
+        className: 'text-[0.625rem] leading-tight ' + (active ? 'font-medium text-(--ui-text-secondary)' : 'text-(--ui-text-quaternary)'),
         children: label
       }),
       jsx('div', { className: 'min-w-0 flex-1', children })
@@ -433,8 +625,8 @@ const BehaviorRow = ({ title, options, value, onChange, stacked, onEnter, disabl
   jsxs('div', {
     onMouseEnter: onEnter,
     className: stacked
-      ? 'flex flex-col gap-1.5 rounded-md px-2 py-2 hover:bg-(--chrome-action-hover)'
-      : 'flex items-center gap-2.5 rounded-md px-2 py-2 hover:bg-(--chrome-action-hover)',
+      ? 'flex flex-col gap-1.5 rounded-md px-2 py-1.5 hover:bg-(--chrome-action-hover)'
+      : 'flex items-center gap-2.5 rounded-md px-2 py-1.5 hover:bg-(--chrome-action-hover)',
     children: [
       jsx('div', {
         className: 'flex min-w-0 flex-1 items-center gap-2.5',
@@ -446,13 +638,19 @@ const BehaviorRow = ({ title, options, value, onChange, stacked, onEnter, disabl
         onChange,
         disabled: Boolean(disabled),
         className: stacked ? 'w-full' : 'ml-auto',
-        style: stacked ? undefined : { width: '150px', flexShrink: 0 }
+        style: stacked ? undefined : { width: '160px', flexShrink: 0 }
       })
     ]
   })
 
+const SectionDivider = () =>
+  jsx('div', {
+    style: { margin: '3px 8px', borderTop: '1px solid var(--ui-stroke-secondary)', opacity: 0.7 }
+  })
+
 const INTRO_OPTIONS = [
   { id: 'native', labelKey: 'intro.native' },
+  { id: 'classic', labelKey: 'intro.classic' },
   { id: 'custom', labelKey: 'intro.custom' }
 ]
 
@@ -490,14 +688,14 @@ function applyPaperMode() {
     html.classList.contains('dark') || html.dataset.hermesMode === 'dark'
 
   if (dark) {
-    const key = ctxRef ? ctxRef.storage.get(DARK_RECIPE_KEY, 'light') : 'light'
-    const r = DARK_RECIPES[key] || DARK_RECIPES.light
+    const key = normalizePaperRecipe(ctxRef ? ctxRef.storage.get(DARK_RECIPE_KEY, 'faint') : 'faint', DARK_RECIPES)
+    const r = DARK_RECIPES[key] || DARK_RECIPES.faint
     layer.style.backgroundImage = makeTexture(r.baseFreq, r.octaves, r.gain, r.offset, r.blur)
     layer.style.opacity = String(r.opacity)
     layer.style.mixBlendMode = 'screen'
   } else {
-    const key = ctxRef ? ctxRef.storage.get(LIGHT_RECIPE_KEY, 'light') : 'light'
-    const r = LIGHT_RECIPES[key] || LIGHT_RECIPES.light
+    const key = normalizePaperRecipe(ctxRef ? ctxRef.storage.get(LIGHT_RECIPE_KEY, 'faint') : 'faint', LIGHT_RECIPES)
+    const r = LIGHT_RECIPES[key] || LIGHT_RECIPES.faint
     layer.style.backgroundImage = makeTexture(r.baseFreq, r.octaves, r.gain, r.offset, r.blur)
     layer.style.opacity = String(r.opacity)
     layer.style.mixBlendMode = 'multiply'
@@ -552,15 +750,14 @@ const FONT_MONO =
   '"LXGW WenKai Mono", Menlo, Monaco, "SF Mono", monospace, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", emoji'
 // 只用本机已装的 LXGW WenKai；未安装则 CSS 回退到后面的系统字体栈。不走 CDN。
 
-// 官方聊天字体的「用户字体段」提取：applyTheme 把 config desktop.font_family 经
-// quoteSingleFamily 写成 `'UserFont', <主题栈>` 注入 root.style inline（单引号开头）；
-// 未设置时 inline=主题栈（双引号 `"Segoe WPC"…` 起头，无单引号段）。
-// 只取单引号内那一段作为比对基准——主题切换会让主题栈部分变，但用户字体段不变，
-// 据此区分「用户编辑聊天字体」与「applyTheme 重绘」，避免误夺 hub 所有权。
-// 已知盲区：用户手填双引号完整 CSS stack 会读成空段（漏判为未设置）——power user
-// 行为且方向是 hub 赢，符合其装插件意图，接受。
+// 官方聊天字体的「用户字体段」提取：
+// 新版 Hermes Desktop 把用户设置的聊天字体直接写进 root.style inline 的 --dt-font-chosen
+// （空时移除），优先读它——精准无正则盲区、支持任意多字体 CSS 栈；
+// 旧版桌面端再回退到 --dt-font-sans 的单引号前缀提取（quoteSingleFamily 格式）。
 function officialUserFont() {
   try {
+    const chosen = document.documentElement.style.getPropertyValue('--dt-font-chosen').trim()
+    if (chosen) return chosen
     const v = document.documentElement.style.getPropertyValue('--dt-font-sans')
     const m = /^\s*'((?:[^'\\]|\\.)*)'/.exec(v)
     return m ? m[1] : ''
@@ -578,13 +775,14 @@ function applyFont() {
     document.head.appendChild(style)
   }
   // 字体归属=最后动作胜（font.winner）：
-  //   hub      → 注入 sans（哪怕官方有值；用户最后点的是这里）
-  //   official → 省略 sans，官方 inline 上屏；官方清空时 observer 会把 winner 拨回 hub
+  //   hub      → 注入 sans + --dt-font-chosen（打通 Classic 与 Portal 标题/正文，保留系统/Emoji 回退）
+  //   official → 省略 sans 与 --dt-font-chosen，让官方 inline 聊天字体接管；官方清空时自动交还 hub
   // 默认 hub：等价 v3.0.0 前行为，老用户零打扰。mono/kbd/tooltip 恒随开关（官方链不碰）。
   const winner = ctxRef ? ctxRef.storage.get(FONT_WINNER_KEY, 'hub') : 'hub'
   const sansDecl = winner === 'hub' ? '--dt-font-sans:' + FONT_SANS + ' !important;' : ''
+  const chosenDecl = winner === 'hub' ? '--dt-font-chosen:"LXGW WenKai" !important;' : ''
   style.textContent =
-    ':root{' + sansDecl +
+    ':root{' + sansDecl + chosenDecl +
     '--dt-font-mono:' + FONT_MONO + ' !important;' +
     '--dt-font-kbd:' + FONT_SANS + ' !important;' +
     '--hub-ui-font:' + FONT_SANS + '}' +
@@ -685,6 +883,97 @@ function removeLogoSwap() {
   if (el) el.remove()
 }
 
+// ── 经典字标：官方 2026-12-01 23d976f8a6e 把开场字标换成了翼标并删掉 Collapse
+// @font-face；本层把它接回来。字体源 @nous-research/ui dist/fonts/Collapse-Bold.woff2
+// （59KB），base64 内嵌——不依赖宿主 pnpm 哈希目录、离线可用、零网络请求。字体名用
+// 独立命名 'Collapse Hub'，避免与上游未来恢复的 'Collapse' 声明互相覆盖。
+// DOM 手法沿用本插件既有口径：翼标只隐藏（inline display:none）不摘除——React 仍持有
+// 它的引用，卸载/重渲染照常工作；换回原生档时恢复显示即可。.wordmark/.fit-text 规则
+// 官方仍在（bot 空会话继续使用），字号自适应照旧成立。
+const INTRO_CLASSIC_STYLE_ID = ID + '-classic-intro-style'
+const CLASSIC_WORDMARK = 'HERMES AGENT'
+const COLLAPSE_FONT_B64 = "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"
+const introClassicHiddenWings = new Set()
+
+function ensureCollapseFont() {
+  let el = document.getElementById(INTRO_CLASSIC_STYLE_ID)
+  if (!el) {
+    el = document.createElement('style')
+    el.id = INTRO_CLASSIC_STYLE_ID
+    el.textContent =
+      "@font-face{font-family:'Collapse Hub';font-style:normal;font-weight:700;font-display:swap;" +
+      'src:url(data:font/woff2;base64,' + COLLAPSE_FONT_B64 + ") format('woff2');}" +
+      "[data-hub-classic]{font-family:'Collapse Hub',var(--font-sans);font-weight:700;}"
+    document.head.appendChild(el)
+  }
+  return el
+}
+
+function removeCollapseFont() {
+  const el = document.getElementById(INTRO_CLASSIC_STYLE_ID)
+  if (el) el.remove()
+}
+
+// 旧版 Wordmark 的真实结构：p.wordmark.fit-text + 双 span 测量（aria-hidden 副本撑宽）。
+// 类名全部来自官方现有标记（bot 空会话在用，宿主 Tailwind 已编译），不自造 arbitrary 类。
+function introBuildClassicHeadline(text = CLASSIC_WORDMARK) {
+  const p = document.createElement('p')
+  p.className = 'wordmark fit-text mx-auto text-midground mix-blend-plus-lighter dark:text-foreground/90 mb-1'
+  p.setAttribute('aria-label', text)
+  p.dataset.hubClassic = 'classic'
+  p.style.setProperty('--fit-min', '2.75rem')
+  p.style.width = 'calc(100% - 1rem)'
+  const outer = document.createElement('span')
+  const inner = document.createElement('span')
+  inner.textContent = text
+  outer.appendChild(inner)
+  const twin = document.createElement('span')
+  twin.setAttribute('aria-hidden', 'true')
+  twin.textContent = text
+  p.appendChild(outer)
+  p.appendChild(twin)
+  return p
+}
+
+function introApplyClassic(headline) {
+  let touched = false
+  document.querySelectorAll(INTRO_SLOT).forEach((root) => {
+    const marked = root.querySelector('[data-hub-classic]')
+    const wing = root.querySelector('div.brand-wing')
+    if (marked) {
+      // 已注入：只需保证翼标保持隐藏（React 重渲染可能重置样式）
+      if (wing && wing.style.display !== 'none') {
+        wing.style.display = 'none'
+        introClassicHiddenWings.add(wing)
+      }
+      // custom 档复用注入层：headline 传入且文本不一致时直接改叶子 span
+      if (headline) {
+        for (const leaf of introLeafSpans(marked)) {
+          if (leaf.textContent !== headline) leaf.textContent = headline
+        }
+      }
+      touched = true
+      return
+    }
+    if (!wing) return
+    ensureCollapseFont()
+    wing.style.display = 'none'
+    introClassicHiddenWings.add(wing)
+    wing.parentNode.insertBefore(introBuildClassicHeadline(headline), wing)
+    touched = true
+  })
+  return touched
+}
+
+function introClearClassic() {
+  document.querySelectorAll('[data-hub-classic]').forEach((el) => el.remove())
+  for (const wing of introClassicHiddenWings) {
+    if (wing.isConnected) wing.style.removeProperty('display')
+  }
+  introClassicHiddenWings.clear()
+  removeCollapseFont()
+}
+
 // ── 开场标识：DOM 文本替换层（即时生效）+ 原生键落盘（重启后一致）──────────
 // 原生 Intro 结构：[data-slot="aui_intro"] 内
 //   字标 = p.fit-text（双 span 测量结构，叶子 span 持文字）
@@ -773,24 +1062,37 @@ function introLeafSpans(root) {
 
 function introWrite(headline, tagline) {
   const root = document.querySelector(INTRO_SLOT)
-  if (!root || (!headline && !tagline)) return
+  if (!root) return
+  // 上游 23d976f8a6e 翼标化后 p.fit-text 不存在：headline 借 classic 注入层写入
+  // （introApplyClassic 同帧完成注入+文本，随后下方既有叶子替换照常收尾，无闪烁）。
   if (headline) {
+    const wing = root.querySelector('div.brand-wing')
+    if (wing && (wing.style.display !== 'none' || !root.querySelector('p.fit-text'))) {
+      introApplyClassic(headline)
+    }
     for (const el of introLeafSpans(root)) {
       if (!introOriginalTexts.has(el)) introOriginalTexts.set(el, el.textContent)
       if (el.textContent !== headline) el.textContent = headline
     }
   }
-  if (tagline) {
-    const p = root.querySelector('p:not(.fit-text)')
-    if (p) {
+  const p = root.querySelector('p:not(.fit-text)')
+  if (p) {
+    if (tagline) {
       if (!introOriginalTexts.has(p)) introOriginalTexts.set(p, p.textContent)
       if (p.textContent !== tagline) p.textContent = tagline
+    } else if (introOriginalTexts.has(p)) {
+      // 清空自定义提示语 → 立即还原为原生随机提示语
+      const orig = introOriginalTexts.get(p)
+      if (p.textContent !== orig) p.textContent = orig
+      introOriginalTexts.delete(p)
     }
   }
 }
 
 function introRestore() {
   for (const [el, text] of introOriginalTexts) {
+    // classic 档的标记节点不是文本替换产物，不在恢复范围（由 introClearClassic 处置）
+    if (el.dataset && el.dataset.hubClassic) continue
     if (el.isConnected && el.textContent !== text) el.textContent = text
   }
   introOriginalTexts.clear()
@@ -804,11 +1106,16 @@ function startIntroObserver() {
     scheduled = true
     queueMicrotask(() => {
       scheduled = false
-      if (!ctxRef || ctxRef.storage.get(INTRO_MODE_KEY, 'native') !== 'custom') return
-      introWrite(
-        String(ctxRef.storage.get(INTRO_HEADLINE_KEY, '')).trim(),
-        String(ctxRef.storage.get(INTRO_TAGLINE_KEY, '')).trim()
-      )
+      if (!ctxRef) return
+      const mode = ctxRef.storage.get(INTRO_MODE_KEY, 'native')
+      if (mode === 'custom') {
+        introWrite(
+          String(ctxRef.storage.get(INTRO_HEADLINE_KEY, '')).trim(),
+          String(ctxRef.storage.get(INTRO_TAGLINE_KEY, '')).trim()
+        )
+      } else if (mode === 'classic') {
+        introApplyClassic()
+      }
     })
   })
   introObserver.observe(document.body, { childList: true, subtree: true, characterData: true })
@@ -837,6 +1144,7 @@ function applyIntroMode(mode) {
   }
 
   if (mode === 'custom') {
+    introClearClassic()             // 档位互斥：先摘 classic 注入层再进文本替换
     const headline = ctxRef ? String(ctxRef.storage.get(INTRO_HEADLINE_KEY, '')).trim() : ''
     const tagline = ctxRef ? String(ctxRef.storage.get(INTRO_TAGLINE_KEY, '')).trim() : ''
     introWrite(headline, tagline)   // 当前已在渲染的 intro 立即替换
@@ -844,24 +1152,28 @@ function applyIntroMode(mode) {
   } else {
     stopIntroObserver()
     introRestore()
+    if (mode === 'classic') {
+      introApplyClassic()           // 已渲染的翼标立即换成经典字标
+      startIntroObserver()          // React 重渲染重建翼标时由 observer 重新替换
+    } else {
+      introClearClassic()           // native/off：摘掉 classic 注入层，翼标回归
+    }
   }
 
-  // 原生键落盘：原生/自定义 = 开；关闭 = 关
+  // 原生键落盘：原生/经典/自定义 = 开；关闭 = 关
   writeIntroNative(mode === 'off' ? 'false' : 'true')
   // 设置页开关若正开着，程序化点击对齐（走原生 onCheckedChange，atom+滑块真实更新）
   syncIntroSettingSwitch(mode)
 }
 
 function resetIntroOnDispose() {
+  // 卸载/重载只清理本插件的 DOM/CSS 注入层，绝不覆写用户原本的原生 intro-splash 开关
   introModeSubscribers.clear()
   stopIntroObserver()
   introRestore()
+  introClearClassic()
   const style = document.getElementById(INTRO_STYLE_ID)
   if (style) style.remove()
-  // 禁用插件后恢复原生显示
-  try {
-    localStorage.setItem(INTRO_NATIVE_KEY, 'true')
-  } catch {}
 }
 
 // ── 界面缩放（直接驱动 Hermes 原生缩放，不另起 DOM 层）──────────────
@@ -952,12 +1264,9 @@ function readSimpleKey(key, fallback, valid) {
 }
 
 function writeSimpleKey(key, value) {
-  // atom 认领后写它即落盘 + 实时；未认领才直写（= 重启生效）
+  // atom 已认领后写它即落盘 + 实时；未认领回落共享偏好桥（对 persistentAtom 仍即时生效）
   if (writeOfficial(key, value)) return
-  try {
-    localStorage.setItem(key, value)
-    window.dispatchEvent(new StorageEvent('storage', { key }))
-  } catch {}
+  void writeSharedPref(key, value)
 }
 
 // ── 官方 atom 实时通道（静态指纹反解 · 名字无关 · 零翻转）────────────
@@ -989,12 +1298,14 @@ const OFFICIAL_CHANNEL = (() => {
   const ID = '[A-Za-z_$][\\w$]*'
   const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
-  // 要认领的官方持久化键。主题明暗模式/皮肤不在此列：官方 themes/context.tsx
-  // 自己注册了 storage 监听，直写 + 补发 storage 事件本来就是实时的。
+  // 要认领的官方持久化键。走 persistentAtom + SHARED_KEYS 的键（agentShell / portal* /
+  // interfaceMode / titlebarAppActions）通过 uiPreferences.write + storage 即可实时同步，
+  // 无需反解；这里覆盖未走 persistentAtom 的键以及旧桌面端兜底。
   const CLAIM_KEYS = [
-    DENSITY_KEY, TABSTRIP_KEY, TOOL_VIEW_KEY, EMBED_MODE_KEY, APP_ACTIONS_KEY,
-    USER_BUBBLE_KEY, BACKDROP_KEY, INTRO_NATIVE_KEY, REASONING_KEY, POPOUT_KEY,
-    CHAT_SCALE_KEY
+    DENSITY_KEY, TABSTRIP_KEY, TOOL_VIEW_KEY, HIDE_DIFFS_KEY, HIDE_TIMELINE_KEY,
+    EMBED_MODE_KEY, REACTIONS_KEY, VIBE_HEARTS_KEY, MODEL_PRICING_KEY, KEEP_AWAKE_KEY,
+    APP_ACTIONS_KEY, USER_BUBBLE_KEY, BACKDROP_KEY, INTRO_NATIVE_KEY,
+    REASONING_KEY, POPOUT_KEY, CHAT_SCALE_KEY
   ]
 
   let officialStores = null      // key -> {atom} | {setter}
@@ -1104,7 +1415,22 @@ const OFFICIAL_CHANNEL = (() => {
           if (argRefs(src, keyvar, d.argsStart, d.argsEnd).length) consumers.push(d)
           if (consumers.length >= 8) break
         }
-        if (!consumers.length) break
+        if (!consumers.length) {
+          // 兜底：部分 store 先把读键逻辑封在初始化 helper（如 function Bn(){...KEYVAR...}），
+          // 再由 VAR=atom(Bn()) 消费——把该 helper 名作为下一跳继续追。
+          let hm
+          VARDEF_RE.lastIndex = at
+          let helperName = null
+          while ((hm = VARDEF_RE.exec(src))) {
+            if (hm.index > winEnd) break
+            const body = functionBody(src, hm.index + hm[0].length - 1)
+            if (body && !body.includes('.set(') && new RegExp('(^|[^\\w$.])' + reEsc(keyvar) + '(?![\\w$])').test(body)) {
+              if (!visited.has(hm[1])) { helperName = hm[1]; break }
+            }
+          }
+          if (helperName) { keyvar = helperName; continue }
+          break
+        }
 
         const nexts = []
         for (const c of consumers) {
@@ -1199,43 +1525,50 @@ const OFFICIAL_CHANNEL = (() => {
 
     for (const key of CLAIM_KEYS) {
       if (officialStores[key]) continue
-      let hit = null
+      // 官方新增 lib/ui-preferences/keys.ts（SHARED_KEYS 清单）后，许多键会先出现在
+      // 无消费者的 storage chunk 里。这里遍历全部含该键的 chunk，跳过无消费者/多义项，
+      // 直到真正认领到导出的 atom 或官方 setter，绝不在清单 chunk 处过早放弃。
+      let claimed = false
+      let sawChunk = false
+      let lastReason = 'no chunk'
       for (const name of env.list) {
         const s = await readChunk(name)
-        if (s && s.includes(key)) { hit = { name, src: s }; break }
-      }
-      if (!hit) { console.error('[appearance-hub] claim fail (no chunk): ' + key); continue }
-      // 键字面量在 chunk 内必须唯一，否则无从判断哪个是它的 atom
-      if ([...hit.src.matchAll(new RegExp(reEsc(key), 'g'))].length !== 1) {
-        console.error('[appearance-hub] claim fail (key not unique): ' + key); continue
-      }
-      const at = hit.src.indexOf(key)
-      const cands = resolveFrom(hit.src, at, key)
-      if (!cands.length) { console.error('[appearance-hub] claim fail (no consumer): ' + key); continue }
-      cands.sort((a, b) => (b.persists ? 1 : 0) - (a.persists ? 1 : 0))
+        if (!s || !s.includes(key)) continue
+        sawChunk = true
+        // 键字面量在该 chunk 内必须唯一，否则无从判断哪个是它的 atom
+        if ([...s.matchAll(new RegExp(reEsc(key), 'g'))].length !== 1) {
+          lastReason = 'key not unique'; continue
+        }
+        const at = s.indexOf(key)
+        const cands = resolveFrom(s, at, key)
+        if (!cands.length) { lastReason = 'no consumer'; continue }
+        cands.sort((a, b) => (b.persists ? 1 : 0) - (a.persists ? 1 : 0))
 
-      let mod = null
-      try { mod = await import(/* @vite-ignore */ env.base + hit.name) } catch (e) {
-        console.error('[appearance-hub] claim fail (import): ' + key + ' ' + e.message); continue
+        let mod = null
+        try { mod = await import(/* @vite-ignore */ env.base + name) } catch (e) {
+          lastReason = 'import ' + e.message; continue
+        }
+        // 择优顺序（顺序本身就是语义，别随手调）：
+        //   ① 持持久化通道的 atom  ← 写它即落盘 + 叫醒订阅
+        //   ② 官方 setter 函数        ← atom 未导出时的唯一落盘通道
+        //   ③ 任意可写 atom          ← 兜底：可能只改内存态
+        const pick = (pred) => { for (const c of cands) { const v = mod[c.exportName]; if (pred(v, c)) return { c, v } } return null }
+        let got = pick((v, c) => c.persists && v && typeof v.get === 'function' && typeof v.set === 'function')
+          || pick((v, c) => c.via === 'setter-fn' && typeof v === 'function')
+          || pick((v) => v && typeof v.get === 'function' && typeof v.set === 'function')
+          || pick((v) => typeof v === 'function')
+        if (!got) { lastReason = 'no usable export'; continue }
+        // setter-fn 走函数通道，其余走 atom 通道
+        officialStores[key] = got.c.via === 'setter-fn' ? { setter: got.v } : { atom: got.v }
+        // 探针必须 error 级：renderer 只有 error 落盘，info/warn 事后 grep 不到
+        console.error('[appearance-hub] ✅ ' + key + ' ← ' + name + ' via ' + got.c.via +
+          ' export=' + got.c.exportName)
+        claimed = true
+        break
       }
-      // 择优顺序（顺序本身就是语义，别随手调）：
-      //   ① 持持久化通道的 atom  ← 写它即落盘 + 叫醒订阅
-      //   ② 官方 setter 函数        ← atom 未导出时的唯一落盘通道
-      //   ③ 任意可写 atom          ← 兜底：可能只改内存态
-      // ② 必须排在 ③ 之前：popout 的 gestures atom 未导出，候选里有个同 chunk
-      // 的浮窗状态 atom（derived）也能 get/set，先挑它就变成「界面动了但
-      // 重启丢」（已实证）。setter-fn 候选恒带 persists=true，不参与 ③。
-      const pick = (pred) => { for (const c of cands) { const v = mod[c.exportName]; if (pred(v, c)) return { c, v } } return null }
-      let got = pick((v, c) => c.persists && v && typeof v.get === 'function' && typeof v.set === 'function')
-        || pick((v, c) => c.via === 'setter-fn' && typeof v === 'function')
-        || pick((v) => v && typeof v.get === 'function' && typeof v.set === 'function')
-        || pick((v) => typeof v === 'function')
-      if (!got) { console.error('[appearance-hub] claim fail (no usable export): ' + key); continue }
-      // setter-fn 走函数通道，其余走 atom 通道
-      officialStores[key] = got.c.via === 'setter-fn' ? { setter: got.v } : { atom: got.v }
-      // 探针必须 error 级：renderer 只有 error 落盘，info/warn 事后 grep 不到
-      console.error('[appearance-hub] ✅ ' + key + ' ← ' + hit.name + ' via ' + got.c.via +
-        ' export=' + got.c.exportName)
+      if (!claimed) {
+        console.error('[appearance-hub] claim fail (' + (sawChunk ? lastReason : 'no chunk') + '): ' + key)
+      }
     }
     return officialStores
   }
@@ -1278,31 +1611,21 @@ const OFFICIAL_CHANNEL = (() => {
 })()
 
 function readBackdrop() {
-  const v = OFFICIAL_CHANNEL.read(BACKDROP_KEY, undefined)
+  const v = readOfficial(BACKDROP_KEY, undefined)
   if (typeof v === 'boolean') return v
   try { return localStorage.getItem(BACKDROP_KEY) === 'true' } catch { return false }
 }
 
 function writeBackdrop(on) {
   if (writeOfficial(BACKDROP_KEY, on)) return
-  try {
-    localStorage.setItem(BACKDROP_KEY, String(on))
-    window.dispatchEvent(new StorageEvent('storage', { key: BACKDROP_KEY }))
-  } catch {}
+  void writeSharedPref(BACKDROP_KEY, String(on))
 }
 
-// ── 全新桌面（官方 portal 新壳）────────────────────────────────────
-// 官方没给插件设置门（host.settings 白名单不含 agentShell），写入口破例走
-// preload 的机器级偏好桥：它落本机共享存储 + 通知主进程（标题栏高度/交通灯跟随），
-// 再广播给各窗口，由官方 shell atom 自己切壳——不是只管本窗口的 localStorage 假写。
-// 桥缺席（浏览器版 / 旧桌面端）时行置灰，不偷跑降级写。
-function shellBridge() {
-  const b = typeof window !== 'undefined' && window.hermesDesktop && window.hermesDesktop.uiPreferences
-  return b && typeof b.write === 'function' ? b : null
-}
-
+// ── 全新界面与 Portal 共享偏好（均走官方 preload uiPreferences 桥）────
+// 官方这些键全部是 persistentAtom + SHARED_KEYS：经 uiPreferences.write 落本机共享存储，
+// 同步层自动落盘、通知主进程并向各窗口广播 storage 事件，官方 atom 实时接管切态。
 function shellGateOk() {
-  return shellBridge() !== null
+  return sharedPrefBridge() !== null
 }
 
 // 读侧以本窗口共享偏好缓存为准（同步层在 app 启动前已从机器存储灌满）
@@ -1310,19 +1633,204 @@ function readShellPortal() {
   try { return localStorage.getItem(SHELL_KEY) !== 'false' } catch { return true }
 }
 
-// true = 已进共享存储（跨窗口、跨重启保留）；false = 桥缺席，仅写了本窗口缓存
-async function writeShellPortal(on) {
-  const value = String(on)
-  const bridge = shellBridge()
-  if (bridge) {
-    try { await bridge.write({ values: { [SHELL_KEY]: value } }); return true } catch {}
-  }
+function writeShellPortal(on) {
+  return writeSharedPref(SHELL_KEY, String(on))
+}
+
+function readPortalAccent() {
   try {
-    const prev = localStorage.getItem(SHELL_KEY)
-    localStorage.setItem(SHELL_KEY, value)
-    window.dispatchEvent(new StorageEvent('storage', { key: SHELL_KEY, newValue: value, oldValue: prev }))
+    const raw = localStorage.getItem(PORTAL_ACCENT_KEY)
+    return PORTAL_ACCENTS.some((a) => a.id === raw) ? raw : 'blue'
+  } catch { return 'blue' }
+}
+
+function writePortalAccent(accent) {
+  return writeSharedPref(PORTAL_ACCENT_KEY, accent === 'blue' ? null : accent)
+}
+
+function readPortalDensity() {
+  try { return localStorage.getItem(PORTAL_DENSITY_KEY) === 'compact' ? 'compact' : 'comfortable' } catch { return 'comfortable' }
+}
+
+function writePortalDensity(density) {
+  return writeSharedPref(PORTAL_DENSITY_KEY, density === 'comfortable' ? null : 'compact')
+}
+
+function readPortalWidth() {
+  try {
+    const raw = localStorage.getItem(PORTAL_WIDTH_KEY)
+    return raw === 'wide' || raw === 'full' ? raw : 'comfortable'
+  } catch { return 'comfortable' }
+}
+
+function writePortalWidth(width) {
+  return writeSharedPref(PORTAL_WIDTH_KEY, width === 'comfortable' ? null : width)
+}
+
+function readPortalArtworkChoice() {
+  try {
+    const raw = localStorage.getItem(PORTAL_ARTWORK_KEY)
+    return raw || 'none'
+  } catch { return 'none' }
+}
+
+function readPortalArtworkOn() {
+  const c = readPortalArtworkChoice()
+  return c !== 'none'
+}
+
+function writePortalArtworkChoice(choice) {
+  if (choice && choice !== 'none' && choice !== 'rotate' && ctxRef) {
+    ctxRef.storage.set(PORTAL_ARTWORK_LAST_KEY, choice)
+  }
+  return writeSharedPref(PORTAL_ARTWORK_KEY, choice || 'none')
+}
+
+function writePortalArtworkOn(on) {
+  if (!on) {
+    const cur = readPortalArtworkChoice()
+    if (cur && cur !== 'none' && cur !== 'rotate' && ctxRef) {
+      ctxRef.storage.set(PORTAL_ARTWORK_LAST_KEY, cur)
+    }
+    return writeSharedPref(PORTAL_ARTWORK_KEY, 'none')
+  }
+  const saved = ctxRef ? ctxRef.storage.get(PORTAL_ARTWORK_LAST_KEY, '') : ''
+  return writeSharedPref(PORTAL_ARTWORK_KEY, saved && saved !== 'none' ? saved : 'rotate')
+}
+
+function readInterfaceMode() {
+  try { return localStorage.getItem(INTERFACE_MODE_KEY) === 'simple' ? 'simple' : 'advanced' } catch { return 'advanced' }
+}
+
+function writeInterfaceMode(mode) {
+  return writeSharedPref(INTERFACE_MODE_KEY, mode === 'advanced' ? null : 'simple')
+}
+
+function readTextDirection() {
+  try {
+    const raw = localStorage.getItem(TEXT_DIR_KEY)
+    return raw === 'ltr' || raw === 'rtl' ? raw : 'auto'
+  } catch { return 'auto' }
+}
+
+function writeTextDirection(dir) {
+  return writeSharedPref(TEXT_DIR_KEY, dir === 'auto' ? null : dir)
+}
+
+function readTipsAndTours() {
+  try {
+    const tips = localStorage.getItem(TIPS_KEY) !== 'false'
+    const tours = localStorage.getItem(TOURS_KEY) !== 'false'
+    return tips || tours
+  } catch { return true }
+}
+
+function writeTipsAndTours(on) {
+  const val = String(on)
+  const bridge = sharedPrefBridge()
+  if (bridge) {
+    return bridge.write({ values: { [TIPS_KEY]: val, [TOURS_KEY]: val } }).then(() => true).catch(() => false)
+  }
+  void writeSharedPref(TIPS_KEY, val)
+  return writeSharedPref(TOURS_KEY, val)
+}
+
+// reactions / vibeHearts 在官方存储里用 'on'|'off'，atom 持有 boolean
+function readOnOffKey(key, fallback) {
+  const v = readOfficial(key, undefined)
+  if (typeof v === 'boolean') return v
+  try {
+    const raw = localStorage.getItem(key)
+    if (raw === 'on') return true
+    if (raw === 'off') return false
+    return fallback
+  } catch { return fallback }
+}
+
+function writeOnOffKey(key, on) {
+  if (writeOfficial(key, on)) return
+  try {
+    localStorage.setItem(key, on ? 'on' : 'off')
+    window.dispatchEvent(new StorageEvent('storage', { key }))
   } catch {}
-  return false
+}
+
+// 保持电脑唤醒（设备级偏好，三档：off / while-working / always；同步原生主进程 power-save blocker）
+const KEEP_AWAKE_VALID = ['off', 'while-working', 'always']
+function keepAwakeSupported() {
+  return Boolean(typeof window !== 'undefined' && window.hermesDesktop && typeof window.hermesDesktop.setKeepAwake === 'function')
+}
+
+function readKeepAwakeMode() {
+  const v = readOfficial(KEEP_AWAKE_KEY, undefined)
+  if (typeof v === 'string' && KEEP_AWAKE_VALID.includes(v)) return v
+  try {
+    const raw = localStorage.getItem(KEEP_AWAKE_KEY)
+    if (raw && KEEP_AWAKE_VALID.includes(raw)) return raw
+    const legacy = localStorage.getItem(KEEP_AWAKE_LEGACY_KEY)
+    if (legacy !== null) return legacy === 'true' ? 'always' : 'off'
+  } catch {}
+  return 'while-working'
+}
+
+function writeKeepAwakeMode(mode) {
+  const next = KEEP_AWAKE_VALID.includes(mode) ? mode : 'while-working'
+  if (writeOfficial(KEEP_AWAKE_KEY, next)) return
+  try {
+    localStorage.setItem(KEEP_AWAKE_KEY, next)
+    window.hermesDesktop?.setKeepAwake?.(next)
+    window.dispatchEvent(new StorageEvent('storage', { key: KEEP_AWAKE_KEY }))
+  } catch {}
+}
+
+// ── 桌面宠物（走官方 host.request 网关 RPC：pet.info / pet.select / pet.disable）──
+function currentPetProfile() {
+  try {
+    const p = host && host.state && host.state.profile && typeof host.state.profile.get === 'function'
+      ? host.state.profile.get()
+      : ''
+    const norm = String(p || '').trim()
+    return norm || 'default'
+  } catch { return 'default' }
+}
+
+async function fetchPetStatus() {
+  if (!host || typeof host.request !== 'function') return { available: false, enabled: false, slug: '' }
+  try {
+    const info = await host.request('pet.info', { profile: currentPetProfile() })
+    const enabled = Boolean(info && info.enabled)
+    const slug = (info && typeof info.slug === 'string' && info.slug) ? info.slug : ''
+    if (slug && ctxRef) ctxRef.storage.set(PET_LAST_SLUG_KEY, slug)
+    return { available: true, enabled, slug }
+  } catch {
+    return { available: false, enabled: false, slug: '' }
+  }
+}
+
+async function togglePetViaGateway(on, knownSlug) {
+  if (!host || typeof host.request !== 'function') return { ok: false, reason: 'unavailable' }
+  const profile = currentPetProfile()
+  if (!on) {
+    try {
+      await host.request('pet.disable', { profile })
+      return { ok: true, enabled: false }
+    } catch { return { ok: false, reason: 'error' } }
+  }
+  let slug = knownSlug || (ctxRef ? ctxRef.storage.get(PET_LAST_SLUG_KEY, '') : '')
+  if (!slug) {
+    try {
+      const g = await host.request('pet.gallery', { profile })
+      if (g) {
+        slug = g.active || (Array.isArray(g.pets) ? (g.pets.find((p) => p && p.installed)?.slug || '') : '')
+      }
+    } catch {}
+  }
+  if (!slug) return { ok: false, reason: 'none' }
+  try {
+    await host.request('pet.select', { slug, profile })
+    if (ctxRef) ctxRef.storage.set(PET_LAST_SLUG_KEY, slug)
+    return { ok: true, enabled: true, slug }
+  } catch { return { ok: false, reason: 'error' } }
 }
 
 function readTranslucencyBook() {
@@ -1356,16 +1864,18 @@ function currentIntensity() {
   return resolveBookField(book, 'intensity', dark)
 }
 
+function persistTranslucencyBook(book, dark) {
+  // 经共享偏好桥写盘（同键进机器级存储 + 广播 storage 事件让官方 $translucency 实时同步）
+  void writeSharedPref(TRANSLUCENCY_KEY, JSON.stringify(book))
+  pushTranslucencyIpc(book, dark)
+}
+
 function writeIntensity(intensity) {
   const dark = resolvedDark()
   const book = readTranslucencyBook()
   const slot = dark ? 'dark' : 'light'
   book[slot] = { ...book[slot], intensity }
-  try {
-    localStorage.setItem(TRANSLUCENCY_KEY, JSON.stringify(book))
-    window.dispatchEvent(new StorageEvent('storage', { key: TRANSLUCENCY_KEY }))
-  } catch {}
-  pushTranslucencyIpc(book, dark)
+  persistTranslucencyBook(book, dark)
 }
 
 function pushTranslucencyIpc(book, dark) {
@@ -1634,7 +2144,7 @@ const INK_PAPER_THEME = {
     "brightCyan": "#b2cfcf",
     "brightWhite": "#ffffff"
   },
-  "customCSS": "\n/* ── Ink & Paper tokens ─────────────────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] {\n  --hc-surface: #fcfcfd;\n  --hc-surface-muted: #e6e9ec;\n  --hc-surface-inset: #f1f3f6;\n  --hc-surface-overlay: #ffffff;\n  --hc-surface-emphasis: #1c1f23;\n  --hc-card-surface: #ffffff;\n  --hc-bubble: #f1f3f6;\n  --hc-line: #3d4249;\n  --hc-fg: #141619;\n  --hc-fg-muted: #3d4249;\n  --hc-fg-subtle: #565c64;\n  --hc-fg-quaternary: #565c64;\n  --hc-accent: #1c1f23;\n  --hc-accent-strong: #0b0d0f;\n  --hc-on-accent: #ffffff;\n  --hc-accent-soft: #e6e9ec;\n  --hc-primary: #1c1f23;\n  --hc-primary-text: #1c1f23;\n  --hc-primary-border: #0b0d0f;\n  --hc-primary-foreground: #ffffff;\n  --hc-danger: #9e2b25;\n  --hc-danger-fg: #8a1f1a;\n  --hc-danger-soft: #f5e7e5;\n  --hc-success: #4f6354;\n  --hc-success-fg: #3f5144;\n  --hc-success-soft: #e8eee8;\n  --hc-success-dot: #4f6354;\n  --hc-attention: #7a5a00;\n  --hc-attention-fg: #6b4e00;\n  --hc-attention-soft: #f5edd8;\n  --hc-done: #5b4a6a;\n  --hc-done-fg: #4c3d5a;\n  --hc-done-soft: #efeaf4;\n  --hc-control: #e2e6ea;\n  --hc-control-hover: #d6dbe0;\n  --hc-control-active: #cbd1d7;\n  --hc-row-hover: #dae0e7;\n  --hc-row-active: #ced4da;\n  --hc-selection-fg: #141619;\n  --hc-shadow: 0 1px 2px color-mix(in srgb, #141619 8%, transparent), 0 10px 28px -14px color-mix(in srgb, #141619 26%, transparent);\n  --hc-tooltip-line: color-mix(in srgb, var(--hc-line) 70%, transparent);\n  --hc-menu-border: color-mix(in srgb, var(--hc-line) 58%, transparent);\n  --hc-switch-thumb: #ffffff;\n  --hc-switch-thumb-checked: #ffffff;\n  --hc-chip-sent: #ffffff;\n  --hc-chip-sent-line: color-mix(in srgb, var(--hc-line) 30%, transparent);\n  --hc-chip-input-line: color-mix(in srgb, var(--hc-line) 22%, transparent);\n\n  /* surfaces */\n  --ui-base: var(--hc-fg);\n  --ui-bg-chrome: var(--hc-surface);\n  --ui-bg-sidebar: var(--hc-surface-muted);\n  --ui-bg-editor: var(--hc-card-surface);\n  --ui-bg-elevated: var(--hc-surface-overlay);\n  --ui-bg-input: var(--hc-card-surface);\n  --ui-bg-card: var(--hc-surface-inset);\n  --ui-bg-primary: var(--hc-control-hover);\n  --ui-bg-secondary: var(--hc-control);\n  --ui-bg-tertiary: var(--hc-surface-muted);\n  --ui-bg-quaternary: var(--hc-control);\n  --ui-bg-quinary: var(--hc-card-surface);\n  --ui-row-hover-background: var(--hc-row-hover);\n  --ui-row-active-background: var(--hc-row-active);\n  --ui-row-open-background: var(--hc-row-active);\n  --ui-control-hover-background: var(--hc-control-hover);\n  --ui-control-active-background: var(--hc-control-active);\n  --ui-surface-background: var(--hc-surface);\n  --ui-sidebar-surface-background: var(--hc-surface-muted);\n  --ui-chat-surface-background: var(--hc-surface);\n  --ui-editor-surface-background: var(--hc-card-surface);\n  --ui-terminal-surface-background: var(--hc-surface);\n  --ui-widget-surface-background: var(--hc-surface-inset);\n  --ui-chat-bubble-background: var(--hc-card-surface);\n  --ui-chat-bubble-opaque-background: var(--hc-card-surface);\n  --ui-inline-code-background: var(--hc-control);\n  --ui-inline-code-foreground: var(--hc-fg);\n  --composer-fill: var(--hc-card-surface);\n\n  /* text */\n  --ui-text-primary: var(--hc-fg);\n  --ui-text-secondary: var(--hc-fg-muted);\n  --ui-text-tertiary: var(--hc-fg-subtle);\n  --ui-text-quaternary: var(--hc-fg-quaternary);\n  --conversation-scaffold-text: var(--hc-fg-muted);\n  --conversation-scaffold-meta: var(--hc-fg-subtle);\n\n  /* lines */\n  --ui-stroke-primary: var(--hc-line);\n  --ui-stroke-secondary: var(--hc-line);\n  --ui-stroke-tertiary: color-mix(in srgb, var(--hc-line) 65%, transparent);\n  --ui-stroke-quaternary: color-mix(in srgb, var(--hc-line) 40%, transparent);\n  --ui-sash-hover-border: var(--hc-accent);\n  --ui-sash-hover-background: color-mix(in srgb, var(--hc-accent) 10%, transparent);\n  --sidebar-edge-border: var(--hc-line);\n  --stroke-nous: var(--hc-line);\n  --dt-border: var(--hc-line);\n  --dt-input: var(--hc-line);\n  --dt-ring: var(--hc-accent);\n  --dt-sidebar-border: var(--hc-line);\n  --dt-user-bubble-border: var(--hc-line);\n  --dt-composer-ring: var(--hc-accent);\n  --dt-card: var(--hc-card-surface);\n  --dt-popover: var(--hc-surface-overlay);\n  --dt-background: var(--hc-surface);\n  --dt-foreground: var(--hc-fg);\n  --dt-card-foreground: var(--hc-fg);\n  --dt-popover-foreground: var(--hc-fg);\n  --dt-muted: var(--hc-control);\n  --dt-muted-foreground: var(--hc-fg-muted);\n  --dt-primary: var(--hc-primary);\n  --dt-primary-foreground: var(--hc-primary-foreground);\n  --dt-primary-solid: var(--hc-primary);\n  --dt-primary-solid-foreground: var(--hc-primary-foreground);\n  --dt-secondary: var(--hc-control);\n  --dt-secondary-foreground: var(--hc-fg);\n  --dt-accent: var(--hc-accent-soft);\n  --dt-accent-foreground: var(--hc-fg);\n  --dt-destructive: var(--hc-danger);\n  --dt-destructive-foreground: #ffffff;\n  --dt-user-bubble: color-mix(in srgb, var(--hc-bubble) var(--user-bubble-keep, 100%), transparent);\n  --dt-input-border: 100%;\n  --dt-input-bg: 100%;\n  --dt-input-inset: none;\n\n  /* semantic + chrome */\n  --ui-accent: var(--hc-accent);\n  --ui-accent-secondary: var(--hc-accent);\n  --ui-warm: var(--hc-fg-muted);\n  /* Ink text and ink fill are separate roles; no hue is used for either. */\n  --theme-primary: var(--hc-primary-text) !important;\n  --ui-red: var(--hc-danger-fg);\n  --ui-green: var(--hc-success-fg);\n  --ui-blue: #3d4249;\n  --ui-yellow: var(--hc-attention-fg);\n  --ui-orange: color-mix(in srgb, var(--hc-attention-fg) 55%, var(--hc-danger-fg));\n  --ui-purple: var(--hc-done-fg);\n  --ui-cyan: #4f6b6b;\n  --ui-success: var(--hc-success-dot) !important;\n  --ui-diff-add-border: var(--hc-success-fg);\n  --ui-diff-add-background: var(--hc-success-soft);\n  --ui-diff-add-foreground: var(--hc-success-fg);\n  --ui-diff-remove-border: var(--hc-danger-fg);\n  --ui-diff-remove-background: var(--hc-danger-soft);\n  --ui-diff-remove-foreground: var(--hc-danger-fg);\n  --ui-tab-hover-darken: 4%;\n  --pane-tab-active-accent: var(--hc-accent);\n  --shadow-xs: none;\n  --shadow-sm: none;\n  --shadow-md: var(--hc-shadow);\n  --shadow-lg: var(--hc-shadow);\n  --shadow-nous: var(--hc-shadow);\n  --shadow-composer: none;\n  --noise-opacity-mul: 0 !important;\n}\n\nhtml.dark[data-hermes-theme=\"ink-paper\"] {\n  --hc-surface: #1c1e21;\n  --hc-surface-muted: #22252a;\n  --hc-surface-inset: #15171a;\n  --hc-surface-overlay: #26292e;\n  --hc-surface-emphasis: #e8eaed;\n  --hc-card-surface: #26292e;\n  --hc-bubble: #2d3136;\n  --hc-line: #aeb4bd;\n  --hc-fg: #f2f4f7;\n  --hc-fg-muted: #aeb4bd;\n  --hc-fg-subtle: #9aa0a9;\n  --hc-fg-quaternary: #9aa0a9;\n  --hc-accent: #d8dce2;\n  --hc-accent-strong: #eef0f3;\n  --hc-on-accent: #141619;\n  --hc-accent-soft: #2d3136;\n  --hc-primary: #e8eaed;\n  --hc-primary-text: #e8eaed;\n  --hc-primary-border: #c3c8cf;\n  --hc-primary-foreground: #141619;\n  --hc-danger: #7a2520;\n  --hc-danger-fg: #f0a8a2;\n  --hc-danger-soft: #3a2321;\n  --hc-success: #3f4f43;\n  --hc-success-fg: #a7b8a8;\n  --hc-success-soft: #24322a;\n  --hc-success-dot: #a7b8a8;\n  --hc-attention: #6b4e00;\n  --hc-attention-fg: #d6a45a;\n  --hc-attention-soft: #3a3020;\n  --hc-done: #4c3d5a;\n  --hc-done-fg: #c3b2d4;\n  --hc-done-soft: #2e2738;\n  --hc-control: #2d3136;\n  --hc-control-hover: #34383e;\n  --hc-control-active: #3d4249;\n  --hc-row-hover: #34383e;\n  --hc-row-active: #3d4249;\n  --hc-selection-fg: #f2f4f7;\n  --hc-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 12px 32px -14px rgb(0 0 0 / 0.8);\n  --hc-tooltip-line: color-mix(in srgb, var(--hc-line) 60%, transparent);\n  --hc-menu-border: color-mix(in srgb, var(--hc-line) 58%, transparent);\n  --hc-switch-thumb: #e8eaed;\n  --hc-switch-thumb-checked: #141619;\n  --hc-chip-sent: #34383e;\n  --ui-blue: #c3c9d1;\n  --ui-cyan: #8fb3b3;\n  --ui-tab-hover-darken: 10%;\n}\n\n/* Keep the app's Mono-style yellow selection band. Force the foreground:\n   gradient titles set color: transparent important, which otherwise leaves\n   selected text as a bare colored bar. */\nhtml[data-hermes-theme=\"ink-paper\"] ::selection {\n  color: var(--hc-selection-fg) !important;\n}\n\n/* Form fields ship selection:bg-primary, so their band is ink while the rule\n   above forces ink selection text — selected text vanishes. Keep the app's\n   yellow band inside inputs and textareas too. */\nhtml[data-hermes-theme=\"ink-paper\"] :is(input, textarea)::selection {\n  background-color: var(--ui-selection-background) !important;\n  color: var(--hc-selection-fg) !important;\n}\n\n/* Links are ink with an underline; no hue is needed to identify them. */\nhtml[data-hermes-theme=\"ink-paper\"] .aui-md a {\n  text-decoration: underline;\n  text-decoration-thickness: 1px;\n  text-underline-offset: 2px;\n  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);\n}\n\n/* ── L0: window regions ─────────────────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"statusbar\"],\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"sidebar-footer\"] {\n  box-shadow: inset 0 1px 0 var(--hc-line);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"statusbar\"] {\n  color: var(--ui-text-secondary);\n}\n\n/* A status item's hover fill paints over the bar's inset top line. Repaint the\n   line on the item so the bar edge survives hover and open menus. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"statusbar\"]\n  [class*=\"hover:bg-(--chrome-action-hover)\"]:is(:hover, [data-state=\"open\"]) {\n  box-shadow: inset 0 1px 0 var(--hc-line);\n}\n\n/* Approval mode \"off\" ships a persistent full-height hover fill. Keep the\n   filled icon + label as the off signal, not a permanent chrome slab. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"statusbar\"]\n  [class~=\"bg-(--chrome-action-hover)\"]:not(:hover):not([data-state=\"open\"]) {\n  background-color: transparent;\n}\n\n/* Without a hue, the local-setup action needs the link underline. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"model-menu-local-setup\"] [class*=\"text-(--ui-accent)\"] {\n  text-decoration: underline;\n  text-decoration-thickness: 1px;\n  text-underline-offset: 2px;\n  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [role=\"separator\"][data-sash-overlap=\"trailing\"] > span[class*=\"ui-stroke-secondary\"] {\n  opacity: 1 !important;\n}\n\n/* text-primary is a text role; the action fill uses --hc-primary. */\nhtml[data-hermes-theme=\"ink-paper\"] .text-primary {\n  color: var(--hc-primary-text);\n}\n\n/* Sidebar meta text sits on several active/hover bands whose exact\n   utility class varies (row-active, control-active, open). One step\n   more ink keeps every one of those combinations above 4.5:1. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"sidebar\"]\n  [class*=\"text-(--ui-text-tertiary)\"]:not(button):not([data-slot=\"button\"]) {\n  color: var(--ui-text-secondary);\n}\n\n/* Hover-revealed row actions are chrome, not resting content. A 20px kebab\n   should not inherit the full control-active fill or the text lift. */\nhtml[data-hermes-theme=\"ink-paper\"] :is([data-slot=\"sidebar\"], [data-panel-row])\n  [data-slot=\"button\"][data-variant=\"ghost\"]:not(:focus-visible):hover {\n  background-color: color-mix(in srgb, var(--hc-control-active) 45%, transparent);\n}\n\n/* ── L1: containers without a native border ─────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"code-card\"],\n  [data-slot=\"aui_artifact-card\"],\n  [data-slot=\"aui_embed-card\"],\n  [data-slot=\"aui_listing-card\"],\n  [data-slot=\"connector-card\"],\n  [data-slot=\"clarify-inline\"],\n  [data-slot=\"tooltip-content\"]\n) {\n  box-shadow: inset 0 0 0 1px var(--hc-line);\n}\n\n/* The card stack already ships a real 1px border; only recolor it. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"card-stack-surface\"] {\n  border-color: var(--hc-line);\n  box-shadow: var(--hc-shadow);\n}\n\n/* Floating surfaces are solid ink-on-paper, not glass. */\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"dropdown-menu-content\"],\n  [data-slot=\"dropdown-menu-sub-content\"],\n  [data-slot=\"context-menu-content\"],\n  [data-slot=\"context-menu-sub-content\"],\n  [data-slot=\"select-content\"],\n  [data-slot=\"popover-content\"],\n  [data-slot=\"command\"],\n  [data-slot=\"dialog-content\"],\n  [data-slot=\"sheet-content\"]\n) {\n  background-color: var(--hc-surface-overlay);\n  border-color: var(--hc-line);\n  box-shadow: var(--hc-shadow);\n  backdrop-filter: none;\n  -webkit-backdrop-filter: none;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-glass-raised] {\n  box-shadow: var(--hc-shadow);\n}\n\n/* ── L3: menu rows — neutral fill + 1px ink border ──────────────── */\n/* Menu hover is a neutral band with a border, not an accent wash.\n   Focus rings, links and text selection use ink; a hovered row never\n   recolors its children. Sub-triggers and custom row slots are included:\n   the model rows are SubTriggers and the local-setup row replaces\n   data-slot with model-menu-local-setup. */\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"dropdown-menu-item\"]:not([data-variant=\"destructive\"]):not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"dropdown-menu-checkbox-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"dropdown-menu-radio-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"dropdown-menu-sub-trigger\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-item\"]:not([data-variant=\"destructive\"]):not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-checkbox-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-radio-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-sub-trigger\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"select-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"command-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"model-menu-local-setup\"]:not([data-variant=\"destructive\"]):not([data-disabled=\"true\"]):not([data-disabled=\"\"])\n):is(:hover, :focus, :focus-visible, [data-highlighted], [data-state=\"open\"], [data-kb-active], [data-selected=\"true\"], [aria-selected=\"true\"]) {\n  background-color: var(--hc-row-hover);\n  box-shadow: inset 0 0 0 1px var(--hc-menu-border);\n  color: var(--hc-fg);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"dropdown-menu-item\"][data-variant=\"destructive\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-item\"][data-variant=\"destructive\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"])\n):is(:hover, :focus, :focus-visible, [data-highlighted], [data-state=\"open\"], [data-kb-active], [data-selected=\"true\"], [aria-selected=\"true\"]) {\n  background-color: color-mix(in srgb, var(--hc-danger) 8%, var(--hc-surface-overlay));\n  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hc-danger-fg) 55%, transparent);\n  color: var(--hc-danger-fg);\n}\n\n/* Provider group headers force bg-transparent even on focus, which left\n   them with only a border while every other row got the neutral band.\n   The same band belongs here too. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"dropdown-menu-item\"][class*=\"!bg-transparent\"]:not([data-variant=\"destructive\"]):not([data-disabled=\"true\"]):not([data-disabled=\"\"]):is(:hover, :focus, :focus-visible, [data-highlighted], [data-kb-active]) {\n  box-shadow: inset 0 0 0 100vmax var(--hc-row-hover), inset 0 0 0 1px var(--hc-menu-border);\n}\n\n/* Active rows keep their own colors; lift only the meta tier so it\n   clears AA on the neutral band. Accent actions (\"设置\") stay accent. */\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"dropdown-menu-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"dropdown-menu-checkbox-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"dropdown-menu-radio-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"dropdown-menu-sub-trigger\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-checkbox-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-radio-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-sub-trigger\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"select-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"command-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"model-menu-local-setup\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"])\n):is(:hover, :focus, :focus-visible, [data-highlighted], [data-state=\"open\"], [data-kb-active], [data-selected=\"true\"], [aria-selected=\"true\"])\n  :is([class*=\"text-(--ui-text-tertiary)\"], [class*=\"text-(--ui-text-quaternary)\"]) {\n  color: var(--ui-text-secondary);\n}\n\n/* Destructive rows keep their red semantics. */\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"dropdown-menu-item\"][data-variant=\"destructive\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-item\"][data-variant=\"destructive\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"])\n):is(:hover, :focus, :focus-visible, [data-highlighted], [data-kb-active])\n  :is(span, svg, button) {\n  color: var(--hc-danger-fg);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"dropdown-menu-item\"][data-variant=\"destructive\"],\n  [data-slot=\"context-menu-item\"][data-variant=\"destructive\"]\n):is(:hover, :focus, :focus-visible, [data-highlighted], [data-kb-active])\n  svg {\n  color: var(--hc-danger-fg) !important;\n}\n\n/* The full model picker repeats the same neutral row language. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"dialog-content\"]\n  :is(label, button)[class*=\"hover:bg-(--ui-control-active-background)\"]:is(:hover, :focus-visible, :focus-within) {\n  background-color: var(--hc-row-hover);\n  box-shadow: inset 0 0 0 1px var(--hc-menu-border);\n  color: var(--hc-fg);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"dialog-content\"]\n  :is(label, button)[class*=\"hover:bg-(--ui-control-active-background)\"]:is(:hover, :focus-visible, :focus-within)\n  :is([class*=\"text-(--ui-text-tertiary)\"], [class*=\"text-(--ui-text-quaternary)\"]) {\n  color: var(--ui-text-secondary);\n}\n\n/* ── L2: controls ───────────────────────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"button\"][data-variant=\"secondary\"]:not(:focus-visible),\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"button\"][data-variant=\"chip\"]:not(:focus-visible) {\n  box-shadow: inset 0 0 0 1px var(--hc-line);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"button\"][data-variant=\"outline\"]:not(:focus-visible) {\n  box-shadow: inset 0 0 0 1px var(--hc-line);\n}\n\n/* A few outline buttons (language trigger) also carry a real border;\n   keep that one line instead of stacking an inset ring on top. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"button\"][data-variant=\"outline\"][class*=\"border-(--ui-stroke-tertiary)\"]:not(:focus-visible) {\n  box-shadow: none;\n  border-color: var(--hc-line);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"button\"][data-variant=\"default\"]:not(:focus-visible) {\n  box-shadow: inset 0 0 0 1px var(--hc-primary-border);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"button\"][data-variant=\"destructive\"]:not(:focus-visible) {\n  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hc-danger) 72%, #000);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] .desktop-input-chrome {\n  border-color: var(--hc-line);\n  background-color: var(--hc-card-surface);\n  box-shadow: none;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] .desktop-input-chrome:hover {\n  border-color: var(--hc-fg-muted);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] .desktop-input-chrome:focus,\nhtml[data-hermes-theme=\"ink-paper\"] .desktop-input-chrome:focus-within,\nhtml[data-hermes-theme=\"ink-paper\"] .desktop-input-chrome[data-state=\"open\"] {\n  border-color: var(--hc-accent);\n  box-shadow: 0 0 0 1px var(--hc-accent);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] .desktop-input-chrome[aria-invalid=\"true\"] {\n  border-color: var(--hc-danger-fg);\n  box-shadow: 0 0 0 1px var(--hc-danger-fg);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"switch\"]:not(:focus-visible) {\n  background-color: var(--hc-control);\n  border-color: var(--hc-line);\n  box-shadow: none;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"switch\"][data-state=\"checked\"]:not(:focus-visible) {\n  background-color: var(--hc-primary);\n  border-color: var(--hc-line);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"switch-thumb\"] {\n  background-color: var(--hc-switch-thumb);\n  box-shadow: inset 0 0 0 1px var(--hc-menu-border);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"switch\"][data-state=\"checked\"] [data-slot=\"switch-thumb\"] {\n  background-color: var(--hc-switch-thumb-checked);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"checkbox\"]:not(:focus-visible),\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"checkbox-mark\"] {\n  border-color: var(--hc-line);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"slider\"] {\n  background-color: var(--hc-control);\n  box-shadow: inset 0 0 0 1px var(--hc-line);\n}\n\n/* Segmented controls: one box around the group, one around the chosen\n   segment — the tab/segmented shape rather than a bare fill. */\nhtml[data-hermes-theme=\"ink-paper\"] [class*=\"grid-flow-col\"][class*=\"bg-(--ui-bg-tertiary)\"] {\n  box-shadow: inset 0 0 0 1px var(--hc-menu-border);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [class*=\"grid-flow-col\"][class*=\"bg-(--ui-bg-tertiary)\"]\n  button[aria-pressed=\"true\"]:not(:focus-visible) {\n  box-shadow: inset 0 0 0 1px var(--hc-line);\n}\n\n/* The search field inside a menu is a boxed control, not an underline. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"dropdown-menu-search\"] {\n  box-shadow: inset 0 0 0 1px var(--hc-menu-border);\n  background-color: var(--hc-surface-overlay);\n}\n\n/* Language / searchable-select popovers use CommandInput instead of\n   DropdownMenuSearch; give their search the same box. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"popover-content\"] [data-slot=\"command-input-wrapper\"] {\n  box-shadow: inset 0 0 0 1px var(--hc-menu-border);\n  background-color: var(--hc-surface-overlay);\n  border-bottom-color: transparent;\n}\n\n/* The kbd already carries a real border; an inset ring would double it. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"kbd\"] {\n  border-color: var(--hc-line);\n  box-shadow: none;\n}\n\n/* The card's own 1px border is the selection edge; drop the app's 2px ring\n   instead of stacking an inset ring on top of it. */\nhtml[data-hermes-theme=\"ink-paper\"] button[class~=\"ring-2\"][class*=\"border-primary\"] {\n  border-color: var(--hc-line);\n  background-color: var(--hc-row-hover);\n  box-shadow: none;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] button[class~=\"ring-2\"][class*=\"border-primary\"]:focus-visible {\n  outline: 2px solid var(--hc-accent);\n  outline-offset: 2px;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] button[class~=\"ring-2\"][class*=\"border-primary\"]\n  [class*=\"text-(--ui-text-tertiary)\"] {\n  color: var(--ui-text-secondary);\n}\n\n/* ── Composer ───────────────────────────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"composer-root\"],\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"composer-surface\"] {\n  --composer-fill: var(--hc-card-surface);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"composer-surface\"] {\n  border-color: var(--hc-line);\n  background-color: var(--hc-card-surface);\n  box-shadow: none;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"composer-dock\"],\n  [data-slot=\"composer-status-stack\"],\n  [data-slot=\"composer-completion-drawer\"]\n) {\n  border-color: var(--hc-line);\n  background-color: var(--hc-card-surface);\n  backdrop-filter: none;\n  -webkit-backdrop-filter: none;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"composer-attachments\"] {\n  border-color: var(--hc-line);\n  background-color: var(--hc-card-surface);\n  backdrop-filter: none;\n  -webkit-backdrop-filter: none;\n}\n\n/* Slash skill chips are tokens inside the input, not prose references. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"composer-rich-input\"]\n  [data-slash-kind=\"skill\"] {\n  background-color: var(--hc-surface-muted);\n  border-radius: 4px;\n  margin-inline: 0.25em;\n  padding: 0.08em 0.4em;\n  box-shadow: inset 0 0 0 1px var(--hc-chip-input-line);\n  color: var(--hc-fg);\n}\n\n/* Sent slash-skill chips sit on the gray user bubble; invert them to a raised\n   paper tag with a hairline edge so the token survives without a hue. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"aui_slash-chip\"][data-ref=\"skill\"] {\n  background-color: var(--hc-chip-sent);\n  border-radius: 4px;\n  margin-inline: 0.25em;\n  padding: 0.08em 0.4em;\n  box-shadow: inset 0 0 0 1px var(--hc-chip-sent-line);\n  color: var(--hc-fg);\n}\n\n/* ── Chat surfaces ──────────────────────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"code-card\"] {\n  background-color: var(--hc-surface-inset);\n  --expandable-fade-from: var(--hc-surface-inset);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"aui_user-message-root\"] .composer-human-message {\n  border-color: var(--hc-line);\n  background-color: var(--dt-user-bubble);\n}\n\n/* Translucent --dt-border utilities (border-border/40-70, divide-border/40) wash\n   the ink out; the theme language is solid lines. Upstream has no hover-only\n   variants of these, so blanket matches are safe. */\nhtml[data-hermes-theme=\"ink-paper\"] [class*=\"border-border/\"] {\n  border-color: var(--hc-line);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [class*=\"divide-border/\"] > * + * {\n  border-color: var(--hc-line);\n}\n\n/* ── Tooltip ────────────────────────────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"tooltip-content\"] {\n  box-shadow: inset 0 0 0 1px var(--hc-tooltip-line);\n}\n\n/* ── Modal scrim: dim, never blur ───────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"dialog-overlay\"] {\n  background-color: #393f4666;\n  backdrop-filter: none;\n  -webkit-backdrop-filter: none;\n}\n\nhtml.dark[data-hermes-theme=\"ink-paper\"] [data-slot=\"dialog-overlay\"] {\n  background-color: #9198a166;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-overlay-surface] {\n  background-color: #393f4666;\n  backdrop-filter: none;\n  -webkit-backdrop-filter: none;\n}\n\nhtml.dark[data-hermes-theme=\"ink-paper\"] [data-overlay-surface] {\n  background-color: #9198a166;\n}\n\n"
+  "customCSS": "\n/* ── Ink & Paper tokens ─────────────────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] {\n  --hc-surface: #fcfcfd;\n  --hc-surface-muted: #e6e9ec;\n  --hc-surface-inset: #f1f3f6;\n  --hc-surface-overlay: #ffffff;\n  --hc-surface-emphasis: #1c1f23;\n  --hc-card-surface: #ffffff;\n  --hc-bubble: #f1f3f6;\n  --hc-line: #3d4249;\n  --hc-fg: #141619;\n  --hc-fg-muted: #3d4249;\n  --hc-fg-subtle: #565c64;\n  --hc-fg-quaternary: #565c64;\n  --hc-accent: #1c1f23;\n  --hc-accent-strong: #0b0d0f;\n  --hc-on-accent: #ffffff;\n  --hc-accent-soft: #e6e9ec;\n  --hc-primary: #1c1f23;\n  --hc-primary-text: #1c1f23;\n  --hc-primary-border: #0b0d0f;\n  --hc-primary-foreground: #ffffff;\n  --hc-danger: #9e2b25;\n  --hc-danger-fg: #8a1f1a;\n  --hc-danger-soft: #f5e7e5;\n  --hc-success: #4f6354;\n  --hc-success-fg: #3f5144;\n  --hc-success-soft: #e8eee8;\n  --hc-success-dot: #4f6354;\n  --hc-attention: #7a5a00;\n  --hc-attention-fg: #6b4e00;\n  --hc-attention-soft: #f5edd8;\n  --hc-done: #5b4a6a;\n  --hc-done-fg: #4c3d5a;\n  --hc-done-soft: #efeaf4;\n  --hc-control: #e2e6ea;\n  --hc-control-hover: #d6dbe0;\n  --hc-control-active: #cbd1d7;\n  --hc-row-hover: #dae0e7;\n  --hc-row-active: #ced4da;\n  --hc-selection-fg: #141619;\n  --hc-shadow: 0 1px 2px color-mix(in srgb, #141619 8%, transparent), 0 10px 28px -14px color-mix(in srgb, #141619 26%, transparent);\n  --hc-tooltip-line: color-mix(in srgb, var(--hc-line) 70%, transparent);\n  --hc-menu-border: color-mix(in srgb, var(--hc-line) 58%, transparent);\n  --hc-switch-thumb: #ffffff;\n  --hc-switch-thumb-checked: #ffffff;\n  --hc-chip-sent: #ffffff;\n  --hc-chip-sent-line: color-mix(in srgb, var(--hc-line) 30%, transparent);\n  --hc-chip-input-line: color-mix(in srgb, var(--hc-line) 22%, transparent);\n\n  /* surfaces */\n  --ui-base: var(--hc-fg);\n  --ui-bg-chrome: var(--hc-surface);\n  --ui-bg-sidebar: var(--hc-surface-muted);\n  --ui-bg-editor: var(--hc-card-surface);\n  --ui-bg-elevated: var(--hc-surface-overlay);\n  --ui-bg-input: var(--hc-card-surface);\n  --ui-bg-card: var(--hc-surface-inset);\n  --ui-bg-primary: var(--hc-control-hover);\n  --ui-bg-secondary: var(--hc-control);\n  --ui-bg-tertiary: var(--hc-surface-muted);\n  --ui-bg-quaternary: var(--hc-control);\n  --ui-bg-quinary: var(--hc-card-surface);\n  --ui-row-hover-background: var(--hc-row-hover);\n  --ui-row-active-background: var(--hc-row-active);\n  --ui-row-open-background: var(--hc-row-active);\n  --ui-control-hover-background: var(--hc-control-hover);\n  --ui-control-active-background: var(--hc-control-active);\n  --ui-surface-background: var(--hc-surface);\n  --ui-sidebar-surface-background: var(--hc-surface-muted);\n  --ui-chat-surface-background: var(--hc-surface);\n  --ui-editor-surface-background: var(--hc-card-surface);\n  --ui-terminal-surface-background: var(--hc-surface);\n  --ui-widget-surface-background: var(--hc-surface-inset);\n  --ui-chat-bubble-background: var(--hc-card-surface);\n  --ui-chat-bubble-opaque-background: var(--hc-card-surface);\n  --ui-inline-code-background: var(--hc-control);\n  --ui-inline-code-foreground: var(--hc-fg);\n  --composer-fill: var(--hc-card-surface);\n\n  /* text */\n  --ui-text-primary: var(--hc-fg);\n  --ui-text-secondary: var(--hc-fg-muted);\n  --ui-text-tertiary: var(--hc-fg-subtle);\n  --ui-text-quaternary: var(--hc-fg-quaternary);\n  --conversation-scaffold-text: var(--hc-fg-muted);\n  --conversation-scaffold-meta: var(--hc-fg-subtle);\n\n  /* lines */\n  --ui-stroke-primary: var(--hc-line);\n  --ui-stroke-secondary: var(--hc-line);\n  --ui-stroke-tertiary: color-mix(in srgb, var(--hc-line) 65%, transparent);\n  --ui-stroke-quaternary: color-mix(in srgb, var(--hc-line) 40%, transparent);\n  --ui-sash-hover-border: var(--hc-accent);\n  --ui-sash-hover-background: color-mix(in srgb, var(--hc-accent) 10%, transparent);\n  --sidebar-edge-border: var(--hc-line);\n  --stroke-nous: var(--hc-line);\n  --dt-border: var(--hc-line);\n  --dt-input: var(--hc-line);\n  --dt-ring: var(--hc-accent);\n  --dt-sidebar-border: var(--hc-line);\n  --dt-user-bubble-border: var(--hc-line);\n  --dt-composer-ring: var(--hc-accent);\n  --dt-card: var(--hc-card-surface);\n  --dt-popover: var(--hc-surface-overlay);\n  --dt-background: var(--hc-surface);\n  --dt-foreground: var(--hc-fg);\n  --dt-card-foreground: var(--hc-fg);\n  --dt-popover-foreground: var(--hc-fg);\n  --dt-muted: var(--hc-control);\n  --dt-muted-foreground: var(--hc-fg-muted);\n  --dt-primary: var(--hc-primary);\n  --dt-primary-foreground: var(--hc-primary-foreground);\n  --dt-primary-solid: var(--hc-primary);\n  --dt-primary-solid-foreground: var(--hc-primary-foreground);\n  --dt-secondary: var(--hc-control);\n  --dt-secondary-foreground: var(--hc-fg);\n  --dt-accent: var(--hc-accent-soft);\n  --dt-accent-foreground: var(--hc-fg);\n  --dt-destructive: var(--hc-danger);\n  --dt-destructive-foreground: #ffffff;\n  --dt-user-bubble: color-mix(in srgb, var(--hc-bubble) var(--user-bubble-keep, 100%), transparent);\n  --dt-input-border: 100%;\n  --dt-input-bg: 100%;\n  --dt-input-inset: none;\n\n  /* semantic + chrome */\n  --ui-accent: var(--hc-accent);\n  --ui-accent-secondary: var(--hc-accent);\n  --ui-warm: var(--hc-fg-muted);\n  /* Ink text and ink fill are separate roles; no hue is used for either. */\n  --theme-primary: var(--hc-primary-text) !important;\n  --ui-red: var(--hc-danger-fg);\n  --ui-green: var(--hc-success-fg);\n  --ui-blue: #3d4249;\n  --ui-yellow: var(--hc-attention-fg);\n  --ui-orange: color-mix(in srgb, var(--hc-attention-fg) 55%, var(--hc-danger-fg));\n  --ui-purple: var(--hc-done-fg);\n  --ui-cyan: #4f6b6b;\n  --ui-success: var(--hc-success-dot) !important;\n  --ui-diff-add-border: var(--hc-success-fg);\n  --ui-diff-add-background: var(--hc-success-soft);\n  --ui-diff-add-foreground: var(--hc-success-fg);\n  --ui-diff-remove-border: var(--hc-danger-fg);\n  --ui-diff-remove-background: var(--hc-danger-soft);\n  --ui-diff-remove-foreground: var(--hc-danger-fg);\n  --ui-tab-hover-darken: 4%;\n  --pane-tab-active-accent: var(--hc-accent);\n  --shadow-xs: none;\n  --shadow-sm: none;\n  --shadow-md: var(--hc-shadow);\n  --shadow-lg: var(--hc-shadow);\n  --shadow-nous: var(--hc-shadow);\n  --shadow-composer: none;\n  --noise-opacity-mul: 0 !important;\n}\n\nhtml.dark[data-hermes-theme=\"ink-paper\"] {\n  --hc-surface: #1c1e21;\n  --hc-surface-muted: #22252a;\n  --hc-surface-inset: #15171a;\n  --hc-surface-overlay: #26292e;\n  --hc-surface-emphasis: #e8eaed;\n  --hc-card-surface: #26292e;\n  --hc-bubble: #2d3136;\n  --hc-line: #aeb4bd;\n  --hc-fg: #f2f4f7;\n  --hc-fg-muted: #aeb4bd;\n  --hc-fg-subtle: #9aa0a9;\n  --hc-fg-quaternary: #9aa0a9;\n  --hc-accent: #d8dce2;\n  --hc-accent-strong: #eef0f3;\n  --hc-on-accent: #141619;\n  --hc-accent-soft: #2d3136;\n  --hc-primary: #e8eaed;\n  --hc-primary-text: #e8eaed;\n  --hc-primary-border: #c3c8cf;\n  --hc-primary-foreground: #141619;\n  --hc-danger: #7a2520;\n  --hc-danger-fg: #f0a8a2;\n  --hc-danger-soft: #3a2321;\n  --hc-success: #3f4f43;\n  --hc-success-fg: #a7b8a8;\n  --hc-success-soft: #24322a;\n  --hc-success-dot: #a7b8a8;\n  --hc-attention: #6b4e00;\n  --hc-attention-fg: #d6a45a;\n  --hc-attention-soft: #3a3020;\n  --hc-done: #4c3d5a;\n  --hc-done-fg: #c3b2d4;\n  --hc-done-soft: #2e2738;\n  --hc-control: #2d3136;\n  --hc-control-hover: #34383e;\n  --hc-control-active: #3d4249;\n  --hc-row-hover: #34383e;\n  --hc-row-active: #3d4249;\n  --hc-selection-fg: #f2f4f7;\n  --hc-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 12px 32px -14px rgb(0 0 0 / 0.8);\n  --hc-tooltip-line: color-mix(in srgb, var(--hc-line) 60%, transparent);\n  --hc-menu-border: color-mix(in srgb, var(--hc-line) 58%, transparent);\n  --hc-switch-thumb: #e8eaed;\n  --hc-switch-thumb-checked: #141619;\n  --hc-chip-sent: #34383e;\n  --ui-blue: #c3c9d1;\n  --ui-cyan: #8fb3b3;\n  --ui-tab-hover-darken: 10%;\n}\n\n/* Keep the app's Mono-style yellow selection band. Force the foreground:\n   gradient titles set color: transparent important, which otherwise leaves\n   selected text as a bare colored bar. */\nhtml[data-hermes-theme=\"ink-paper\"] ::selection {\n  color: var(--hc-selection-fg) !important;\n}\n\n/* Form fields ship selection:bg-primary, so their band is ink while the rule\n   above forces ink selection text — selected text vanishes. Keep the app's\n   yellow band inside inputs and textareas too. */\nhtml[data-hermes-theme=\"ink-paper\"] :is(input, textarea)::selection {\n  background-color: var(--ui-selection-background) !important;\n  color: var(--hc-selection-fg) !important;\n}\n\n/* Links are ink with an underline; no hue is needed to identify them. */\nhtml[data-hermes-theme=\"ink-paper\"] .aui-md a {\n  text-decoration: underline;\n  text-decoration-thickness: 1px;\n  text-underline-offset: 2px;\n  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);\n}\n\n/* ── L0: window regions ─────────────────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"statusbar\"],\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"sidebar-footer\"] {\n  box-shadow: inset 0 1px 0 var(--hc-line);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"statusbar\"] {\n  color: var(--ui-text-secondary);\n}\n\n/* A status item's hover fill paints over the bar's inset top line. Repaint the\n   line on the item so the bar edge survives hover and open menus. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"statusbar\"]\n  [class*=\"hover:bg-(--chrome-action-hover)\"]:is(:hover, [data-state=\"open\"]) {\n  box-shadow: inset 0 1px 0 var(--hc-line);\n}\n\n/* Approval mode \"off\" ships a persistent full-height hover fill. Keep the\n   filled icon + label as the off signal, not a permanent chrome slab. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"statusbar\"]\n  [class~=\"bg-(--chrome-action-hover)\"]:not(:hover):not([data-state=\"open\"]) {\n  background-color: transparent;\n}\n\n/* Without a hue, the local-setup action needs the link underline. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"model-menu-local-setup\"] [class*=\"text-(--ui-accent)\"] {\n  text-decoration: underline;\n  text-decoration-thickness: 1px;\n  text-underline-offset: 2px;\n  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [role=\"separator\"][data-sash-overlap=\"trailing\"] > span[class*=\"ui-stroke-secondary\"] {\n  opacity: 1 !important;\n}\n\n/* text-primary is a text role; the action fill uses --hc-primary. */\nhtml[data-hermes-theme=\"ink-paper\"] .text-primary {\n  color: var(--hc-primary-text);\n}\n\n/* Sidebar meta text sits on several active/hover bands whose exact\n   utility class varies (row-active, control-active, open). One step\n   more ink keeps every one of those combinations above 4.5:1. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"sidebar\"]\n  [class*=\"text-(--ui-text-tertiary)\"]:not(button):not([data-slot=\"button\"]) {\n  color: var(--ui-text-secondary);\n}\n\n/* Hover-revealed row actions are chrome, not resting content. A 20px kebab\n   should not inherit the full control-active fill or the text lift. */\nhtml[data-hermes-theme=\"ink-paper\"] :is([data-slot=\"sidebar\"], [data-panel-row])\n  [data-slot=\"button\"][data-variant=\"ghost\"]:not(:focus-visible):hover {\n  background-color: color-mix(in srgb, var(--hc-control-active) 45%, transparent);\n}\n\n/* ── L1: containers without a native border ─────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"code-card\"],\n  [data-slot=\"aui_artifact-card\"],\n  [data-slot=\"aui_embed-card\"],\n  [data-slot=\"aui_listing-card\"],\n  [data-slot=\"connector-card\"],\n  [data-slot=\"clarify-inline\"],\n  [data-slot=\"tooltip-content\"]\n) {\n  box-shadow: inset 0 0 0 1px var(--hc-line);\n}\n\n/* The card stack already ships a real 1px border; only recolor it. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"card-stack-surface\"] {\n  border-color: var(--hc-line);\n  box-shadow: var(--hc-shadow);\n}\n\n/* Floating surfaces are solid ink-on-paper, not glass. */\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"dropdown-menu-content\"],\n  [data-slot=\"dropdown-menu-sub-content\"],\n  [data-slot=\"context-menu-content\"],\n  [data-slot=\"context-menu-sub-content\"],\n  [data-slot=\"select-content\"],\n  [data-slot=\"popover-content\"],\n  [data-slot=\"command\"],\n  [data-slot=\"dialog-content\"],\n  [data-slot=\"sheet-content\"]\n) {\n  background-color: var(--hc-surface-overlay);\n  border-color: var(--hc-line);\n  box-shadow: var(--hc-shadow);\n  backdrop-filter: none;\n  -webkit-backdrop-filter: none;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-glass-raised] {\n  box-shadow: var(--hc-shadow);\n}\n\n/* ── L3: menu rows — neutral fill + 1px ink border ──────────────── */\n/* Menu hover is a neutral band with a border, not an accent wash.\n   Focus rings, links and text selection use ink; a hovered row never\n   recolors its children. Sub-triggers and custom row slots are included:\n   the model rows are SubTriggers and the local-setup row replaces\n   data-slot with model-menu-local-setup. */\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"dropdown-menu-item\"]:not([data-variant=\"destructive\"]):not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"dropdown-menu-checkbox-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"dropdown-menu-radio-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"dropdown-menu-sub-trigger\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-item\"]:not([data-variant=\"destructive\"]):not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-checkbox-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-radio-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-sub-trigger\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"select-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"command-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"model-menu-local-setup\"]:not([data-variant=\"destructive\"]):not([data-disabled=\"true\"]):not([data-disabled=\"\"])\n):is(:hover, :focus, :focus-visible, [data-highlighted], [data-state=\"open\"], [data-kb-active], [data-selected=\"true\"], [aria-selected=\"true\"]) {\n  background-color: var(--hc-row-hover);\n  box-shadow: inset 0 0 0 1px var(--hc-menu-border);\n  color: var(--hc-fg);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"dropdown-menu-item\"][data-variant=\"destructive\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-item\"][data-variant=\"destructive\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"])\n):is(:hover, :focus, :focus-visible, [data-highlighted], [data-state=\"open\"], [data-kb-active], [data-selected=\"true\"], [aria-selected=\"true\"]) {\n  background-color: color-mix(in srgb, var(--hc-danger) 8%, var(--hc-surface-overlay));\n  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hc-danger-fg) 55%, transparent);\n  color: var(--hc-danger-fg);\n}\n\n/* Provider group headers force bg-transparent even on focus, which left\n   them with only a border while every other row got the neutral band.\n   The same band belongs here too. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"dropdown-menu-item\"][class*=\"!bg-transparent\"]:not([data-variant=\"destructive\"]):not([data-disabled=\"true\"]):not([data-disabled=\"\"]):is(:hover, :focus, :focus-visible, [data-highlighted], [data-kb-active]) {\n  box-shadow: inset 0 0 0 100vmax var(--hc-row-hover), inset 0 0 0 1px var(--hc-menu-border);\n}\n\n/* Active rows keep their own colors; lift only the meta tier so it\n   clears AA on the neutral band. Accent actions (\"设置\") stay accent. */\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"dropdown-menu-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"dropdown-menu-checkbox-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"dropdown-menu-radio-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"dropdown-menu-sub-trigger\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-checkbox-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-radio-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-sub-trigger\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"select-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"command-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"model-menu-local-setup\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"])\n):is(:hover, :focus, :focus-visible, [data-highlighted], [data-state=\"open\"], [data-kb-active], [data-selected=\"true\"], [aria-selected=\"true\"])\n  :is([class*=\"text-(--ui-text-tertiary)\"], [class*=\"text-(--ui-text-quaternary)\"]) {\n  color: var(--ui-text-secondary);\n}\n\n/* Destructive rows keep their red semantics. */\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"dropdown-menu-item\"][data-variant=\"destructive\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-item\"][data-variant=\"destructive\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"])\n):is(:hover, :focus, :focus-visible, [data-highlighted], [data-kb-active])\n  :is(span, svg, button) {\n  color: var(--hc-danger-fg);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"dropdown-menu-item\"][data-variant=\"destructive\"],\n  [data-slot=\"context-menu-item\"][data-variant=\"destructive\"]\n):is(:hover, :focus, :focus-visible, [data-highlighted], [data-kb-active])\n  svg {\n  color: var(--hc-danger-fg) !important;\n}\n\n/* The full model picker repeats the same neutral row language. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"dialog-content\"]\n  :is(label, button)[class*=\"hover:bg-(--ui-control-active-background)\"]:is(:hover, :focus-visible, :focus-within) {\n  background-color: var(--hc-row-hover);\n  box-shadow: inset 0 0 0 1px var(--hc-menu-border);\n  color: var(--hc-fg);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"dialog-content\"]\n  :is(label, button)[class*=\"hover:bg-(--ui-control-active-background)\"]:is(:hover, :focus-visible, :focus-within)\n  :is([class*=\"text-(--ui-text-tertiary)\"], [class*=\"text-(--ui-text-quaternary)\"]) {\n  color: var(--ui-text-secondary);\n}\n\n/* ── L2: controls ───────────────────────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"button\"][data-variant=\"secondary\"]:not(:focus-visible),\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"button\"][data-variant=\"chip\"]:not(:focus-visible) {\n  box-shadow: inset 0 0 0 1px var(--hc-line);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"button\"][data-variant=\"outline\"]:not(:focus-visible) {\n  box-shadow: inset 0 0 0 1px var(--hc-line);\n}\n\n/* A few outline buttons (language trigger) also carry a real border;\n   keep that one line instead of stacking an inset ring on top. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"button\"][data-variant=\"outline\"][class*=\"border-(--ui-stroke-tertiary)\"]:not(:focus-visible) {\n  box-shadow: none;\n  border-color: var(--hc-line);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"button\"][data-variant=\"default\"]:not(:focus-visible) {\n  box-shadow: inset 0 0 0 1px var(--hc-primary-border);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"button\"][data-variant=\"destructive\"]:not(:focus-visible) {\n  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hc-danger) 72%, #000);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] .desktop-input-chrome {\n  border-color: var(--hc-line);\n  background-color: var(--hc-card-surface);\n  box-shadow: none;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] .desktop-input-chrome:hover {\n  border-color: var(--hc-fg-muted);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] .desktop-input-chrome:focus,\nhtml[data-hermes-theme=\"ink-paper\"] .desktop-input-chrome:focus-within,\nhtml[data-hermes-theme=\"ink-paper\"] .desktop-input-chrome[data-state=\"open\"] {\n  border-color: var(--hc-accent);\n  box-shadow: 0 0 0 1px var(--hc-accent);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] .desktop-input-chrome[aria-invalid=\"true\"] {\n  border-color: var(--hc-danger-fg);\n  box-shadow: 0 0 0 1px var(--hc-danger-fg);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"switch\"]:not(:focus-visible) {\n  background-color: var(--hc-control);\n  border-color: var(--hc-line);\n  box-shadow: none;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"switch\"][data-state=\"checked\"]:not(:focus-visible) {\n  background-color: var(--hc-primary);\n  border-color: var(--hc-line);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"switch-thumb\"] {\n  background-color: var(--hc-switch-thumb);\n  box-shadow: inset 0 0 0 1px var(--hc-menu-border);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"switch\"][data-state=\"checked\"] [data-slot=\"switch-thumb\"] {\n  background-color: var(--hc-switch-thumb-checked);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"checkbox\"]:not(:focus-visible),\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"checkbox-mark\"] {\n  border-color: var(--hc-line);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"slider\"] {\n  background-color: var(--hc-control);\n  box-shadow: inset 0 0 0 1px var(--hc-line);\n}\n\n/* Segmented controls: one box around the group, one around the chosen\n   segment — the tab/segmented shape rather than a bare fill. */\nhtml[data-hermes-theme=\"ink-paper\"] [class*=\"grid-flow-col\"][class*=\"bg-(--ui-bg-tertiary)\"] {\n  box-shadow: inset 0 0 0 1px var(--hc-menu-border);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [class*=\"grid-flow-col\"][class*=\"bg-(--ui-bg-tertiary)\"]\n  button[aria-pressed=\"true\"]:not(:focus-visible) {\n  box-shadow: inset 0 0 0 1px var(--hc-line);\n}\n\n/* The search field inside a menu is a boxed control, not an underline. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"dropdown-menu-search\"] {\n  box-shadow: inset 0 0 0 1px var(--hc-menu-border);\n  background-color: var(--hc-surface-overlay);\n}\n\n/* Language / searchable-select popovers use CommandInput instead of\n   DropdownMenuSearch; give their search the same box. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"popover-content\"] [data-slot=\"command-input-wrapper\"] {\n  box-shadow: inset 0 0 0 1px var(--hc-menu-border);\n  background-color: var(--hc-surface-overlay);\n  border-bottom-color: transparent;\n}\n\n/* The kbd already carries a real border; an inset ring would double it. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"kbd\"] {\n  border-color: var(--hc-line);\n  box-shadow: none;\n}\n\n/* The card's own 1px border is the selection edge; drop the app's 2px ring\n   instead of stacking an inset ring on top of it. */\nhtml[data-hermes-theme=\"ink-paper\"] button[class~=\"ring-2\"][class*=\"border-primary\"] {\n  border-color: var(--hc-line);\n  background-color: var(--hc-row-hover);\n  box-shadow: none;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] button[class~=\"ring-2\"][class*=\"border-primary\"]:focus-visible {\n  outline: 2px solid var(--hc-accent);\n  outline-offset: 2px;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] button[class~=\"ring-2\"][class*=\"border-primary\"]\n  [class*=\"text-(--ui-text-tertiary)\"] {\n  color: var(--ui-text-secondary);\n}\n\n/* ── Composer ───────────────────────────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"composer-root\"],\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"composer-surface\"] {\n  --composer-fill: var(--hc-card-surface);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"composer-surface\"] {\n  border-color: var(--hc-line);\n  background-color: var(--hc-card-surface);\n  box-shadow: none;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"composer-dock\"]:not([data-redesigned-composer]),\n  [data-slot=\"composer-status-stack\"],\n  [data-slot=\"composer-completion-drawer\"]\n) {\n  border-color: var(--hc-line);\n  background-color: var(--hc-card-surface);\n  backdrop-filter: none;\n  -webkit-backdrop-filter: none;\n}\n\n/* Portal redesigned composer dock is a transparent fade wrapper (stage.css),\n   not the card itself. Keep the wrapper transparent and paint its top fade\n   in Ink & Paper's exact stage surface so there is no hard gradient block. */\nhtml[data-hermes-theme=\"ink-paper\"][data-shell=\"portal\"] [data-slot=\"composer-dock\"][data-redesigned-composer]:not([data-popped-out]) {\n  background-color: transparent;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"][data-shell=\"portal\"] [data-slot=\"composer-dock\"][data-redesigned-composer]:not([data-popped-out])::before {\n  background: var(--hc-surface);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"composer-attachments\"] {\n  border-color: var(--hc-line);\n  background-color: var(--hc-card-surface);\n  backdrop-filter: none;\n  -webkit-backdrop-filter: none;\n}\n\n/* Slash skill chips are tokens inside the input, not prose references. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"composer-rich-input\"]\n  [data-slash-kind=\"skill\"] {\n  background-color: var(--hc-surface-muted);\n  border-radius: 4px;\n  margin-inline: 0.25em;\n  padding: 0.08em 0.4em;\n  box-shadow: inset 0 0 0 1px var(--hc-chip-input-line);\n  color: var(--hc-fg);\n}\n\n/* Sent slash-skill chips sit on the gray user bubble; invert them to a raised\n   paper tag with a hairline edge so the token survives without a hue. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"aui_slash-chip\"][data-ref=\"skill\"] {\n  background-color: var(--hc-chip-sent);\n  border-radius: 4px;\n  margin-inline: 0.25em;\n  padding: 0.08em 0.4em;\n  box-shadow: inset 0 0 0 1px var(--hc-chip-sent-line);\n  color: var(--hc-fg);\n}\n\n/* ── Chat surfaces ──────────────────────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"code-card\"] {\n  background-color: var(--hc-surface-inset);\n  --expandable-fade-from: var(--hc-surface-inset);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"aui_user-message-root\"] .composer-human-message {\n  border-color: var(--hc-line);\n  background-color: var(--dt-user-bubble);\n}\n\n/* Translucent --dt-border utilities (border-border/40-70, divide-border/40) wash\n   the ink out; the theme language is solid lines. Upstream has no hover-only\n   variants of these, so blanket matches are safe. */\nhtml[data-hermes-theme=\"ink-paper\"] [class*=\"border-border/\"] {\n  border-color: var(--hc-line);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [class*=\"divide-border/\"] > * + * {\n  border-color: var(--hc-line);\n}\n\n/* ── Tooltip ────────────────────────────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"tooltip-content\"] {\n  box-shadow: inset 0 0 0 1px var(--hc-tooltip-line);\n}\n\n/* ── Modal scrim: dim, never blur ───────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"dialog-overlay\"] {\n  background-color: #393f4666;\n  backdrop-filter: none;\n  -webkit-backdrop-filter: none;\n}\n\nhtml.dark[data-hermes-theme=\"ink-paper\"] [data-slot=\"dialog-overlay\"] {\n  background-color: #9198a166;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-overlay-surface] {\n  background-color: #393f4666;\n  backdrop-filter: none;\n  -webkit-backdrop-filter: none;\n}\n\nhtml.dark[data-hermes-theme=\"ink-paper\"] [data-overlay-surface] {\n  background-color: #9198a166;\n}\n\n"
 }
 
 // 皮肤清单/读写全部交给官方 ThemeProvider（useTheme 的 availableThemes /
@@ -1644,8 +2154,8 @@ const INK_PAPER_THEME = {
 // cyberpunk 互换），这里保序：官方内置 11 项按老网格序排前，其余（官方后加的内置项、
 // 用户安装、其他贡献）按官方序缀后。**Binshao 是本插件自带主题，恒排最后**——用户
 // 拍板，不让它们跟着官方清单顺序漂到中间；Ink & Paper 固定在 Binshao 前。
-const THEME_ORDER = ['nous', 'nous-alt', 'github', 'catppuccin', 'everforest',
-  'solarized', 'midnight', 'ember', 'mono', 'cyberpunk', 'slate']
+const THEME_ORDER = ['portal', 'nous', 'nous-alt', 'github', 'catppuccin', 'everforest',
+  'solarized', 'classic', 'midnight', 'ember', 'mono', 'noir', 'cyberpunk', 'slate']
 const themeRank = (n) => { const i = THEME_ORDER.indexOf(n); return i < 0 ? Infinity : i }
 const PINNED_THEMES = [INK_PAPER_THEME.name, 'binshao']
 const sortedThemes = (list) => {
@@ -1701,27 +2211,22 @@ function AppearancePanel() {
   const label = (o) => (o.labelKey ? t(o.labelKey) : o.label)
   // setLocale/isSavingLocale 来自官方 I18nProvider（useI18n 即官方 context），语言三键走同一官方通道
   const { locale, setLocale: setNativeLocale, isSavingLocale } = useI18n()
-  // en 纵向通栏开关：现全线统一「左标题右控件」横排（原 en 例外已废，
-  // 分支保留——后续若要重调 en 布局，改这一行即可全局生效）
+  // 全线统一「左标题右控件」横排
   const stackedLayout = false
   const [paper, setPaper] = useState(() => ctxRef.storage.get(PAPER_KEY, true))
-  const [darkRecipe, setDarkRecipeState] = useState(() => {
-    const v = ctxRef.storage.get(DARK_RECIPE_KEY, 'light')
-    return DARK_RECIPES[v] ? v : 'light'
-  })
-  const [lightRecipe, setLightRecipeState] = useState(() => {
-    const v = ctxRef.storage.get(LIGHT_RECIPE_KEY, 'light')
-    return LIGHT_RECIPES[v] ? v : 'light'
-  })
+  const [darkRecipe, setDarkRecipeState] = useState(() =>
+    normalizePaperRecipe(ctxRef.storage.get(DARK_RECIPE_KEY, 'faint'), DARK_RECIPES))
+  const [lightRecipe, setLightRecipeState] = useState(() =>
+    normalizePaperRecipe(ctxRef.storage.get(LIGHT_RECIPE_KEY, 'faint'), LIGHT_RECIPES))
   // 主题模式/皮肤直读官方 ThemeProvider（useTheme 即官方 context）：清单 =
-  // 官方内置 + 用户安装 + THEMES_AREA 贡献（含 Binshao）自动在列；切换走官方
-  // setter；跨窗口/设置页改动由官方自己的 storage 订阅驱动重渲染，不再自维监听。
-  const { mode: themeMode, setMode: setNativeMode, themeName: theme, setTheme: setNativeTheme, availableThemes } = useTheme()
+  // 官方内置 + 用户安装 + THEMES_AREA 贡献（含 Ink & Paper / Binshao）自动在列；
+  // resolvedMode 供明暗切换时刷新窗口透明滑杆与纸纹高亮行；defaultThemeName 判 Portal 背景画归属。
+  const { mode: themeMode, resolvedMode, defaultThemeName, setMode: setNativeMode, themeName: theme, setTheme: setNativeTheme, availableThemes } = useTheme()
+  const isDarkNow = resolvedMode ? resolvedMode === 'dark' : resolvedDark()
   const [density, setDensityState] = useState(() =>
     readSimpleKey(DENSITY_KEY, 'compact', ['compact', 'comfortable', 'detailed']))
-  const [bubble, setBubbleState] = useState(() => {
-    return clampBubble(readOfficial(USER_BUBBLE_KEY, (() => { try { return localStorage.getItem(USER_BUBBLE_KEY) || 0 } catch { return 0 } })()))
-  })
+  const [bubble, setBubbleState] = useState(() =>
+    clampBubble(readOfficial(USER_BUBBLE_KEY, (() => { try { return localStorage.getItem(USER_BUBBLE_KEY) || 0 } catch { return 0 } })())))
   const changeBubble = (v) => {
     setBubbleState(v)
     applyUserBubble(v)
@@ -1729,21 +2234,65 @@ function AppearancePanel() {
   const [tabStrip, setTabStripState] = useState(() =>
     readSimpleKey(TABSTRIP_KEY, 'auto', ['auto', 'always', 'never']))
   const [backdrop, setBackdropState] = useState(() => readBackdrop())
-  // 全新桌面：缺省即开（官方 null = 新壳），只有显式 'false' 才是经典壳
+  // 全新界面与 Portal 专属外观项（共享偏好桥驱动，实时+跨窗口）
   const [shellPortal, setShellPortalState] = useState(() => readShellPortal())
-  // ── 对话行为五件套：状态读官方键；写入 atom 优先、localStorage 直写兜底 ──
-  const [toolViewMode, setToolViewModeState] = useState(() =>
-    readBoolKey(TOOL_VIEW_KEY, false) ? 'technical' : 'product')
+  const [portalAccent, setPortalAccentState] = useState(() => readPortalAccent())
+  const [portalDensity, setPortalDensityState] = useState(() => readPortalDensity())
+  const [portalWidth, setPortalWidthState] = useState(() => readPortalWidth())
+  const [portalArtworkChoice, setPortalArtworkChoiceState] = useState(() => readPortalArtworkChoice())
+  const portalArtworkOn = portalArtworkChoice !== 'none'
+  const [interfaceMode, setInterfaceModeState] = useState(() => readInterfaceMode())
+  const [textDirection, setTextDirectionState] = useState(() => readTextDirection())
+  // ── 对话显示与桌面体验 ──────────────────────────────────────────
+  const [toolViewMode, setToolViewModeState] = useState(() => readToolViewMode())
+  const [hideDiffs, setHideDiffsState] = useState(() => readBoolKey(HIDE_DIFFS_KEY, false))
   const [reasoningCollapsed, setReasoningState] = useState(() => readBoolKey(REASONING_KEY, false))
+  const [hideTimeline, setHideTimelineState] = useState(() => readBoolKey(HIDE_TIMELINE_KEY, false))
   const [embedMode, setEmbedModeState] = useState(() =>
     readSimpleKey(EMBED_MODE_KEY, 'ask', ['ask', 'always', 'off']))
+  const [reactionsEnabled, setReactionsState] = useState(() => readOnOffKey(REACTIONS_KEY, false))
+  const [vibeHeartsEnabled, setVibeHeartsState] = useState(() => readOnOffKey(VIBE_HEARTS_KEY, true))
+  const [modelPricing, setModelPricingState] = useState(() => readBoolKey(MODEL_PRICING_KEY, false))
+  const [tipsEnabled, setTipsEnabledState] = useState(() => readTipsAndTours())
+  const [keepAwakeMode, setKeepAwakeModeState] = useState(() => readKeepAwakeMode())
   const [popoutEnabled, setPopoutState] = useState(() => readBoolKey(POPOUT_KEY, true))
   const [appActionsSide, setAppActionsState] = useState(() =>
     readSimpleKey(APP_ACTIONS_KEY, 'right', ['left', 'right']))
+  // 桌面宠物（走 host.request 网关 RPC）
+  const [petState, setPetState] = useState({ available: false, enabled: false, slug: '', busy: false })
+  // 最小化到托盘（走官方原生 IPC window.hermesDesktop.minimizeToTray）
+  const trayBridge = typeof window !== 'undefined' && window.hermesDesktop && window.hermesDesktop.minimizeToTray
+  const [trayState, setTrayState] = useState({ available: false, enabled: false, busy: false })
+  // 滑杆拖动实时透视（对齐官方 translucency-peek：拖气泡/透明滑杆时浮窗淡成 0.25，松手复原）
+  const [peeking, setPeeking] = useState(false)
+  useEffect(() => {
+    if (!peeking) return
+    const end = () => setPeeking(false)
+    window.addEventListener('pointerup', end, true)
+    window.addEventListener('pointercancel', end, true)
+    window.addEventListener('blur', end)
+    return () => {
+      window.removeEventListener('pointerup', end, true)
+      window.removeEventListener('pointercancel', end, true)
+      window.removeEventListener('blur', end)
+    }
+  }, [peeking])
+  const peekProps = {
+    onPointerDown: () => setPeeking(true),
+    onPointerUp: () => setPeeking(false),
+    onPointerCancel: () => setPeeking(false),
+    onLostPointerCapture: () => setPeeking(false),
+    onBlur: () => setPeeking(false)
+  }
 
   const changeToolViewMode = (id) => {
     setToolViewModeState(id)
-    writeBoolKey(TOOL_VIEW_KEY, id === 'technical')   // 直写 = 重启后生效
+    writeToolViewMode(id)
+    haptic('tap')
+  }
+  const changeHideDiffs = (on) => {
+    setHideDiffsState(on)
+    writeBoolKey(HIDE_DIFFS_KEY, on)
     haptic('tap')
   }
   const changeReasoning = (on) => {
@@ -1751,14 +2300,48 @@ function AppearancePanel() {
     writeBoolKey(REASONING_KEY, on)
     haptic('tap')
   }
+  const changeTimelineVisible = (visible) => {
+    setHideTimelineState(!visible)
+    writeBoolKey(HIDE_TIMELINE_KEY, !visible)
+    haptic('tap')
+  }
   const changeEmbedMode = (id) => {
     setEmbedModeState(id)
     writeSimpleKey(EMBED_MODE_KEY, id)
     haptic('tap')
   }
+  const changeReactions = (on) => {
+    setReactionsState(on)
+    writeOnOffKey(REACTIONS_KEY, on)
+    haptic('tap')
+  }
+  const changeVibeHearts = (on) => {
+    setVibeHeartsState(on)
+    writeOnOffKey(VIBE_HEARTS_KEY, on)
+    haptic('tap')
+  }
+  const changeModelPricing = (on) => {
+    setModelPricingState(on)
+    writeBoolKey(MODEL_PRICING_KEY, on)
+    haptic('tap')
+  }
+  const changeTipsEnabled = (on) => {
+    setTipsEnabledState(on)
+    void writeTipsAndTours(on)
+    haptic('tap')
+  }
+  const changeKeepAwake = (mode) => {
+    setKeepAwakeModeState(mode)
+    writeKeepAwakeMode(mode)
+    haptic('tap')
+  }
+  const changeTextDirection = (dir) => {
+    setTextDirectionState(dir)
+    void writeTextDirection(dir)
+    haptic('tap')
+  }
   const changePopout = (on) => {
     setPopoutState(on)
-    // v3.3.0：原经官方 atom 即时停靠浮框，合规降级为同键直写（重启生效）
     writeBoolKey(POPOUT_KEY, on)
     haptic('tap')
   }
@@ -1767,34 +2350,87 @@ function AppearancePanel() {
     writeSimpleKey(APP_ACTIONS_KEY, id)
     haptic('tap')
   }
-  const [translucencyMode, setTranslucencyModeState] = useState(() => {
-    try {
-      const raw = JSON.parse(localStorage.getItem(TRANSLUCENCY_KEY) || 'null')
-      return raw?.mode === 'glass' ? 'glass' : 'clear'
-    } catch { return 'clear' }
-  })
-  const [intensity, setIntensityState] = useState(() => currentIntensity())
-  const [fade, setFadeState] = useState(() => {
-    try {
-      const raw = JSON.parse(localStorage.getItem(TRANSLUCENCY_KEY) || 'null')
-      if (!raw) return resolvedDark() ? 0 : 1
-      return resolveBookField(raw, 'fade', resolvedDark())
-    } catch { return 0 }
-  })
-  const [glassMaterial, setGlassMaterialState] = useState(() => {
-    try {
-      const raw = JSON.parse(localStorage.getItem(TRANSLUCENCY_KEY) || 'null')
-      if (!raw) return resolvedDark() ? 'titlebar' : 'header'
-      return resolveBookField(raw, 'material', resolvedDark())
-    } catch { return 'titlebar' }
-  })
-  const [glassScope, setGlassScopeState] = useState(() => {
-    try {
-      const raw = JSON.parse(localStorage.getItem(TRANSLUCENCY_KEY) || 'null')
-      if (!raw) return 'window'
-      return resolveBookField(raw, 'scope', resolvedDark())
-    } catch { return 'window' }
-  })
+  const changePortalAccent = (accent) => {
+    setPortalAccentState(accent)
+    void writePortalAccent(accent)
+    haptic('tap')
+  }
+  const changePortalDensity = (id) => {
+    setPortalDensityState(id)
+    void writePortalDensity(id)
+    haptic('tap')
+  }
+  const changePortalWidth = (id) => {
+    setPortalWidthState(id)
+    void writePortalWidth(id)
+    haptic('tap')
+  }
+  const togglePortalArtwork = (on) => {
+    const saved = ctxRef ? ctxRef.storage.get(PORTAL_ARTWORK_LAST_KEY, '') : ''
+    const next = on ? (saved && saved !== 'none' ? saved : 'rotate') : 'none'
+    setPortalArtworkChoiceState(next)
+    void writePortalArtworkOn(on)
+    haptic('tap')
+  }
+  const pickPortalArtwork = (choice) => {
+    setPortalArtworkChoiceState(choice)
+    void writePortalArtworkChoice(choice)
+    haptic('tap')
+  }
+  const changeInterfaceMode = (id) => {
+    setInterfaceModeState(id)
+    void writeInterfaceMode(id)
+    haptic('tap')
+  }
+  const togglePet = (on) => {
+    if (!petState.available || petState.busy) return
+    const prev = petState
+    setPetState((s) => ({ ...s, enabled: on, busy: true }))
+    haptic('tap')
+    togglePetViaGateway(on, petState.slug).then((res) => {
+      if (res.ok) {
+        setPetState((s) => ({ ...s, enabled: res.enabled, slug: res.slug || s.slug, busy: false }))
+      } else {
+        setPetState({ ...prev, busy: false })
+        if (res.reason === 'none') {
+          host.notify({ kind: 'info', message: t('desktop.petNone') })
+        }
+      }
+    }).catch(() => setPetState({ ...prev, busy: false }))
+  }
+  const toggleTray = (on) => {
+    if (!trayBridge || trayState.busy) return
+    const prev = trayState
+    setTrayState((s) => ({ ...s, enabled: on, busy: true }))
+    haptic('tap')
+    Promise.resolve(trayBridge.set(on)).then((next) => {
+      setTrayState({
+        available: Boolean(next && next.available !== false),
+        enabled: Boolean(next ? next.enabled : on),
+        busy: false
+      })
+    }).catch(() => setTrayState({ ...prev, busy: false }))
+  }
+
+  const readTranslucencyState = (dark) => {
+    const book = readTranslucencyBook()
+    return {
+      mode: book.mode === 'glass' ? 'glass' : 'clear',
+      intensity: resolveBookField(book, 'intensity', dark),
+      fade: resolveBookField(book, 'fade', dark),
+      material: resolveBookField(book, 'material', dark),
+      scope: resolveBookField(book, 'scope', dark)
+    }
+  }
+  const [translucencyMode, setTranslucencyModeState] = useState(() => readTranslucencyState(resolvedDark()).mode)
+  const [intensity, setIntensityState] = useState(() => readTranslucencyState(resolvedDark()).intensity)
+  const [fade, setFadeState] = useState(() => readTranslucencyState(resolvedDark()).fade)
+  const [glassMaterial, setGlassMaterialState] = useState(() => readTranslucencyState(resolvedDark()).material)
+  const [glassScope, setGlassScopeState] = useState(() => readTranslucencyState(resolvedDark()).scope)
+  const intensityTimer = useRef(null)
+  const fadeTimer = useRef(null)
+  useEffect(() => () => { clearTimeout(intensityTimer.current); clearTimeout(fadeTimer.current) }, [])
+
   const [font, setFont] = useState(() => ctxRef.storage.get(FONT_KEY, false))
   // 输入框优化：自建功能开关，默认关；关着时页面里没有任何插件样式
   const [composerPolish, setComposerPolishState] = useState(() => ctxRef.storage.get(POLISH_KEY, false))
@@ -1807,7 +2443,7 @@ function AppearancePanel() {
   })
   const [introMode, setIntroModeState] = useState(() => {
     const v = ctxRef.storage.get(INTRO_MODE_KEY, 'native')
-    return v === 'custom' ? 'custom' : 'native'
+    return v === 'custom' ? 'custom' : v === 'classic' ? 'classic' : 'native'
   })
   // 订阅回调里读最新档位用（避免闭包过期）
   const introModeRef = useRef(introMode)
@@ -1815,15 +2451,31 @@ function AppearancePanel() {
   const [introHeadline, setIntroHeadline] = useState(() => ctxRef.storage.get(INTRO_HEADLINE_KEY, 'HERMES AGENT'))
   const [introTagline, setIntroTagline] = useState(() => ctxRef.storage.get(INTRO_TAGLINE_KEY, ''))
 
-  // ── 底部说明带联动：悬停/聚焦任一设置行 → 150ms 防抖后换文案；离开定格最后一条；
-  //    面板每次重开（组件重挂载）回占位。hovered 存 desc 键名，t() 缺键自动回退。
+  // ── 底部说明带联动：支持 i18n key 或 { raw: string }（如悬停具体主题时直出主题简介）──
   const [hovered, setHovered] = useState(null)
   const hoverTimer = useRef(null)
   useEffect(() => () => clearTimeout(hoverTimer.current), [])
-  const hover = (descKey) => {
+  const hover = (target) => {
     clearTimeout(hoverTimer.current)
-    hoverTimer.current = setTimeout(() => setHovered(descKey), 150)
+    hoverTimer.current = setTimeout(() => setHovered(target), 120)
   }
+  const footerText = hovered && typeof hovered === 'object' ? hovered.raw : t(hovered || 'footer.tip')
+
+  // 面板挂载后拉取宠物状态与托盘状态
+  useEffect(() => {
+    let alive = true
+    fetchPetStatus().then((s) => { if (alive) setPetState({ ...s, busy: false }) }).catch(() => {})
+    if (trayBridge && typeof trayBridge.get === 'function') {
+      Promise.resolve(trayBridge.get()).then((s) => {
+        if (alive && s) setTrayState({ available: true, enabled: Boolean(s.enabled), busy: false })
+      }).catch(() => {})
+      const off = typeof trayBridge.onChanged === 'function'
+        ? trayBridge.onChanged((s) => { if (alive && s) setTrayState((prev) => ({ ...prev, available: true, enabled: Boolean(s.enabled) })) })
+        : null
+      return () => { alive = false; if (typeof off === 'function') off() }
+    }
+    return () => { alive = false }
+  }, [])
 
   // 面板挂载后建立同步：优先用模块级 liveZoom 缓存，未缓存则回退原生读取；
   // 订阅模块级变化（弹窗关闭即退订，但原生常驻监听在 register 时已挂，故反向永不断）
@@ -1840,21 +2492,67 @@ function AppearancePanel() {
     return typeof off === 'function' ? off : undefined
   }, [])
 
-  // 聊天文字大小订阅：官方设置页改档位 → 浮窗高亮即时跟平。
-  // 已开门走网关 subscribe；未开门回落反解 atom 订阅；都不可用则 noop。
+  // 官方网关 / atom 双向订阅：官方设置页改任一项 → 浮窗高亮即时跟平
   useEffect(() => {
-    const off = subscribeOfficial(CHAT_SCALE_KEY, (v) => setChatScaleState(String(v)))
-    return typeof off === 'function' ? off : undefined
+    const offs = [
+      subscribeOfficial(CHAT_SCALE_KEY, (v) => setChatScaleState(String(v))),
+      subscribeOfficial(DENSITY_KEY, (v) => { if (typeof v === 'string') setDensityState(v) }),
+      subscribeOfficial(TABSTRIP_KEY, (v) => { if (typeof v === 'string') setTabStripState(v) }),
+      subscribeOfficial(BACKDROP_KEY, (v) => { if (typeof v === 'boolean') setBackdropState(v) }),
+      subscribeOfficial(TOOL_VIEW_KEY, (v) => setToolViewModeState(v === 'technical' || v === true ? 'technical' : 'product')),
+      subscribeOfficial(HIDE_DIFFS_KEY, (v) => { if (typeof v === 'boolean') setHideDiffsState(v) }),
+      subscribeOfficial(REASONING_KEY, (v) => { if (typeof v === 'boolean') setReasoningState(v) }),
+      subscribeOfficial(HIDE_TIMELINE_KEY, (v) => { if (typeof v === 'boolean') setHideTimelineState(v) }),
+      subscribeOfficial(EMBED_MODE_KEY, (v) => { if (typeof v === 'string') setEmbedModeState(v) }),
+      subscribeOfficial(REACTIONS_KEY, (v) => { if (typeof v === 'boolean') setReactionsState(v) }),
+      subscribeOfficial(VIBE_HEARTS_KEY, (v) => { if (typeof v === 'boolean') setVibeHeartsState(v) }),
+      subscribeOfficial(MODEL_PRICING_KEY, (v) => { if (typeof v === 'boolean') setModelPricingState(v) }),
+      subscribeOfficial(KEEP_AWAKE_KEY, (v) => { if (typeof v === 'string' && KEEP_AWAKE_VALID.includes(v)) setKeepAwakeModeState(v) }),
+      subscribeOfficial(POPOUT_KEY, (v) => { if (typeof v === 'boolean') setPopoutState(v) }),
+      subscribeOfficial(APP_ACTIONS_KEY, (v) => { if (typeof v === 'string') setAppActionsState(v) }),
+      subscribeOfficial(USER_BUBBLE_KEY, (v) => setBubbleState(clampBubble(v)))
+    ]
+    return () => { offs.forEach((off) => { if (typeof off === 'function') off() }) }
   }, [])
 
-  // 全新桌面订阅：官方设置页 / 另一个窗口改壳 → 面板高亮跟平。
-  // 共享偏好同步层落盘后会补发 storage 事件，官方 shell atom 也吃同一条，
-  // 所以这里只听 storage，不另建通道。
+  // 共享偏好 storage 订阅：官方设置页 / 另一窗口改壳、强调色、间距、阅读宽度、背景画、
+  // 界面模式、文字方向、提示引导、应用操作、窗口透明 → 面板即时跟平。
   useEffect(() => {
-    const onStorage = (e) => { if (e.key === SHELL_KEY) setShellPortalState(readShellPortal()) }
+    const syncTranslucency = () => {
+      const s = readTranslucencyState(resolvedDark())
+      setTranslucencyModeState(s.mode)
+      setIntensityState(s.intensity)
+      setFadeState(s.fade)
+      setGlassMaterialState(s.material)
+      setGlassScopeState(s.scope)
+    }
+    const onStorage = (e) => {
+      if (e.key === SHELL_KEY) setShellPortalState(readShellPortal())
+      else if (e.key === PORTAL_ACCENT_KEY) setPortalAccentState(readPortalAccent())
+      else if (e.key === PORTAL_DENSITY_KEY) setPortalDensityState(readPortalDensity())
+      else if (e.key === PORTAL_WIDTH_KEY) setPortalWidthState(readPortalWidth())
+      else if (e.key === PORTAL_ARTWORK_KEY) setPortalArtworkChoiceState(readPortalArtworkChoice())
+      else if (e.key === INTERFACE_MODE_KEY) setInterfaceModeState(readInterfaceMode())
+      else if (e.key === TEXT_DIR_KEY) setTextDirectionState(readTextDirection())
+      else if (e.key === TIPS_KEY || e.key === TOURS_KEY) setTipsEnabledState(readTipsAndTours())
+      else if (e.key === KEEP_AWAKE_KEY) setKeepAwakeModeState(readKeepAwakeMode())
+      else if (e.key === APP_ACTIONS_KEY) setAppActionsState(readSimpleKey(APP_ACTIONS_KEY, 'right', ['left', 'right']))
+      else if (e.key === TRANSLUCENCY_KEY) syncTranslucency()
+    }
     window.addEventListener('storage', onStorage)
     return () => window.removeEventListener('storage', onStorage)
   }, [])
+
+  // 明暗模式切换时刷新窗口透明滑杆到对应模式的存档槽
+  useEffect(() => {
+    const dark = resolvedMode ? resolvedMode === 'dark' : resolvedDark()
+    const s = readTranslucencyState(dark)
+    setTranslucencyModeState(s.mode)
+    setIntensityState(s.intensity)
+    setFadeState(s.fade)
+    setGlassMaterialState(s.material)
+    setGlassScopeState(s.scope)
+  }, [resolvedMode, themeMode])
 
   // 开场标识档位订阅：设置页切开关时，浮窗高亮即时跟平（推送模型，与 zoom 同款）
   useEffect(() => {
@@ -1862,16 +2560,11 @@ function AppearancePanel() {
       setIntroOn(mode !== 'off')
       setIntroModeState(mode === 'off' ? introModeRef.current : mode)
       if (mode !== 'off') {
-        // 外部改开关不会带文字变化，仅同步档位即可
         ctxRef && applyIntroMode(mode)
       }
     })
     return typeof off === 'function' ? off : undefined
   }, [])
-
-  // 主题/模式跟随已交给官方 ThemeProvider：useTheme 的 mode/themeName 就是官方
-  // context 的响应式值，别处（设置页/另一窗口）改动由官方订阅驱动重渲染，
-  // 这里不再需要自维 storage 监听。
 
   const togglePaper = (next) => {
     setPaper(next)
@@ -1913,7 +2606,7 @@ function AppearancePanel() {
 
   const setTabStrip = (id) => {
     setTabStripState(id)
-    writeSimpleKey(TABSTRIP_KEY, id)   // 官方消费方渲染时读值，重渲染/重启后生效
+    writeSimpleKey(TABSTRIP_KEY, id)
     haptic('tap')
   }
 
@@ -1923,7 +2616,6 @@ function AppearancePanel() {
     haptic('tap')
   }
 
-  // 输入框优化：开=挂样式（即时可见），关=摘掉整段样式（回到官方原样）
   const toggleComposerPolish = (on) => {
     setComposerPolishState(on)
     ctxRef.storage.set(POLISH_KEY, on)
@@ -1932,7 +2624,6 @@ function AppearancePanel() {
     haptic('tap')
   }
 
-  // Logo 替换：同上，开关即时换标
   const toggleLogoSwap = (on) => {
     setLogoSwapState(on)
     ctxRef.storage.set(LOGO_KEY, on)
@@ -1941,7 +2632,6 @@ function AppearancePanel() {
     haptic('tap')
   }
 
-  // 全新桌面：乐观置位；写失败（桥缺席）时行本身已置灰，不会走到这里
   const toggleShellPortal = (on) => {
     setShellPortalState(on)
     void writeShellPortal(on)
@@ -1951,13 +2641,10 @@ function AppearancePanel() {
   const changeTranslucencyMode = (mode) => {
     setTranslucencyModeState(mode)
     try {
+      const dark = resolvedDark()
       const book = readTranslucencyBook()
       book.mode = mode
-      localStorage.setItem(TRANSLUCENCY_KEY, JSON.stringify(book))
-      // 必须补发 storage 事件：官方 atom 监听此键同步账本，漏发会让官方揣着旧账本，
-      // 在下次明暗切换时用旧值覆盖刚设的参数（偶发失效根因）
-      window.dispatchEvent(new StorageEvent('storage', { key: TRANSLUCENCY_KEY }))
-      pushTranslucencyIpc(book, resolvedDark())
+      persistTranslucencyBook(book, dark)
     } catch {}
     setTimeout(() => setIntensityState(currentIntensity()), 0)
     haptic('tap')
@@ -1965,27 +2652,24 @@ function AppearancePanel() {
 
   const changeIntensity = (value) => {
     setIntensityState(value)
-    clearTimeout(changeIntensity._t)
-    changeIntensity._t = setTimeout(() => writeIntensity(value), 250)
+    clearTimeout(intensityTimer.current)
+    intensityTimer.current = setTimeout(() => writeIntensity(value), 250)
   }
 
   const writeGlassField = (field, value) => {
     const dark = resolvedDark()
     try {
-      const book = JSON.parse(localStorage.getItem(TRANSLUCENCY_KEY) || '{}')
+      const book = readTranslucencyBook()
       const slot = dark ? 'dark' : 'light'
       book[slot] = { ...(book[slot] || {}), [field]: value }
-      if (!book.mode) book.mode = 'clear'
-      localStorage.setItem(TRANSLUCENCY_KEY, JSON.stringify(book))
-      window.dispatchEvent(new StorageEvent('storage', { key: TRANSLUCENCY_KEY }))
-      pushTranslucencyIpc(book, dark)
+      persistTranslucencyBook(book, dark)
     } catch {}
   }
 
   const changeFade = (value) => {
     setFadeState(value)
-    clearTimeout(changeFade._t)
-    changeFade._t = setTimeout(() => writeGlassField('fade', value), 250)
+    clearTimeout(fadeTimer.current)
+    fadeTimer.current = setTimeout(() => writeGlassField('fade', value), 250)
   }
 
   const setGlassMaterial = (m3) => {
@@ -2000,9 +2684,7 @@ function AppearancePanel() {
     haptic('tap')
   }
 
-    const toggleFont = (next) => {
-    // 最后动作胜：点「开」= 无条件接管（哪怕官方聊天字体有值），通知一次说明
-    // 让位关系；官方值从未被插件改写，点「关」或官方页再编辑都即时复位。
+  const toggleFont = (next) => {
     setFont(next)
     ctxRef.storage.set(FONT_KEY, next)
     if (next) {
@@ -2025,21 +2707,17 @@ function AppearancePanel() {
 
   const setChatScale = (id) => {
     setChatScaleState(id)
-    // 网关要求 exact preset number（isChatTextScale 校验），字符串 id 转数字
     writeOfficial(CHAT_SCALE_KEY, Number(id))
     haptic('tap')
   }
 
-    const toggleIntro = (on) => {
+  const toggleIntro = (on) => {
     setIntroOn(on)
     if (!on) {
-      // 关 = 三态走 'off'：applyIntroMode 统一做 CSS 隐藏 + 落盘原生键 false +
-      // 同步官方设置页开关，与用户手点官方页开关等效（即时生效）
       applyIntroMode('off')
     } else {
-      // 开 = 按 Hub 存档档位恢复（native/custom）；恢复到 off 之外的档位
       const mode = ctxRef.storage.get(INTRO_MODE_KEY, 'native')
-      applyIntroMode(mode === 'custom' ? 'custom' : 'native')
+      applyIntroMode(mode === 'custom' ? 'custom' : mode === 'classic' ? 'classic' : 'native')
     }
     haptic('tap')
   }
@@ -2054,7 +2732,7 @@ function AppearancePanel() {
   // 边输入边生效：停手 400ms 防抖落盘 + 重刷替换层，无需失焦/按回车确认
   useEffect(() => {
     if (introMode !== 'custom') return
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       if (!ctxRef) return
       const headline = String(introHeadline).trim() || 'HERMES AGENT'
       const tagline = String(introTagline).trim()
@@ -2062,31 +2740,39 @@ function AppearancePanel() {
       ctxRef.storage.set(INTRO_TAGLINE_KEY, tagline)
       applyIntroMode('custom')
     }, 400)
-    return () => clearTimeout(t)
+    return () => clearTimeout(timer)
   }, [introHeadline, introTagline, introMode])
 
-  // ── 面板结构（双栏改造）：原单列 children 原地转为区块列表，零转写、渲染不变 ──
-  // ── 对齐总纲（设计宪法）──
-  // 1. 右缘：全面板唯一基线 = 区块 px-2 的 8px；任何控件不得用 marginRight/内层 px 偏移离开此线
-  // 2. 左缘两级：一级 = px-2 的 8px（图标/标题/展开项）；展开项与上方控件同宽通栏，不缩进
-  // 3. 控件左缘三级：嵌套行 = ControlRow 结构（左标签内联定宽52px + gap-2，右栏flex-1）；
-  //    定宽禁用 tailwind arbitrary 类——宿主Tailwind不为插件文件编译，w-[52px] 会静默失效
-  // 1'. 四角同一基线：标题行/底部行也用 px-2，禁 px-1——全面板只有一条左右基线
-  // 5'. 布局关键值禁依赖宿主编译的 tailwind 类（pr-3 曾未编译致双栏不对称、w-[52px] 曾未编译
-  //     致 en 控件起点参差）；定宽/定距一律内联 style={{...}}
-  const secChildren = [
-      // 标题（右上角 = 主题三档切换：明亮/暗色/系统）
+  // Portal 默认主题下背景画生效；非 Portal 皮肤或 Classic 态回落聊天背景
+  const ownsArtwork = shellPortal && theme === (defaultThemeName || 'portal')
+  const modeArtworks = isDarkNow ? PORTAL_ARTWORKS_DARK : PORTAL_ARTWORKS_LIGHT
+
+  // ── 顶栏（元开关：经典/全新 × 语言 × 明暗模式）────────────────────
+  const secTitle = jsxs('div', {
+    className: 'mb-1 flex items-center gap-2 border-b border-(--ui-stroke-secondary) px-2 pb-2',
+    children: [
+      jsx('span', {
+        className: 'flex size-7 shrink-0 items-center justify-center rounded-md border border-(--ui-stroke-secondary) bg-(--ui-bg-elevated)',
+        children: jsx(icons.Palette, { className: 'size-3.5 text-(--ui-text-secondary)' })
+      }),
+      jsx('div', { className: 'min-w-0 flex-1 text-[0.75rem] leading-tight font-medium', children: t('theme.title') }),
       jsxs('div', {
-        className:
-          'mb-1 flex items-center gap-2.5 border-b border-(--ui-stroke-secondary) px-2 pb-2',
+        style: { display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0, transform: 'scale(0.9)', transformOrigin: 'right center' },
         children: [
-          jsx('span', {
-            className:
-              'flex size-7 shrink-0 items-center justify-center rounded-md border border-(--ui-stroke-secondary) bg-(--ui-bg-elevated)',
-            children: jsx(icons.Palette, { className: 'size-3.5 text-(--ui-text-secondary)' })
+          jsx('div', {
+            style: { flexShrink: 0 },
+            onMouseEnter: () => hover(shellGateOk() ? 'portal.desc' : 'portal.unavailable'),
+            children: jsx(SegmentedControl, {
+              options: [
+                { id: 'classic', label: t('portal.classic') },
+                { id: 'portal', label: t('portal.portal') }
+              ],
+              value: shellPortal ? 'portal' : 'classic',
+              onChange: (id) => toggleShellPortal(id === 'portal'),
+              disabled: !shellGateOk(),
+              'aria-label': t('portal.title')
+            })
           }),
-          jsx('div', { className: 'min-w-0 flex-1 text-[0.75rem] leading-tight font-medium', children: t('theme.title') }),
-          // 语言三键：包外层 div 挂 hover→说明带（SDK 组件不保证透传 DOM props）
           jsx('div', {
             style: { flexShrink: 0 },
             onMouseEnter: () => hover('language.desc'),
@@ -2099,7 +2785,6 @@ function AppearancePanel() {
               value: locale,
               onChange: (id) => { setNativeLocale(id); haptic('tap') },
               disabled: isSavingLocale,
-              className: 'scale-90',
               'aria-label': t('language.title')
             })
           }),
@@ -2109,382 +2794,204 @@ function AppearancePanel() {
             children: jsx(SegmentedControl, {
               options: THEME_MODES.map((m) => ({ ...m, label: label(m) })),
               value: themeMode,
-              onChange: setThemeMode,
-              className: 'scale-90'
+              onChange: setThemeMode
             })
           })
         ]
-      }),
-      // 主题（原生皮肤列表，平铺网格）
-      jsxs('div', {
-        onMouseEnter: () => hover('theme.gridDesc'),
-        className: 'flex flex-col gap-1.5 rounded-md px-2 py-2 hover:bg-(--chrome-action-hover)',
-        children: [
-          jsx('div', { className: 'min-w-0 text-[0.75rem] leading-tight', children: t('theme.gridTitle') }),
-          jsx(
-            'div',
-            {
-              style: { display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '4px', padding: '0' },
-              children: sortedThemes(availableThemes).map((th) =>
-                jsx(
-                  'button',
-                  {
-                    type: 'button',
-                    onClick: () => setTheme(th.name),
-                    className:
-                      'rounded-md border px-1.5 py-1 text-[0.625rem] transition-colors ' +
-                      (th.name === theme
-                        ? 'border-(--ui-accent) bg-(--ui-control-active-background) font-medium text-(--ui-text-primary)'
-                        : 'border-(--ui-stroke-secondary) text-(--ui-text-secondary) hover:bg-(--chrome-action-hover)'),
-                    children: th.label
-                  },
-                  th.name
-                )
-              )
+      })
+    ]
+  })
+
+  // 主题（4×4 满行网格：纯文字完整全名，无多余圆点；悬停底部直出该主题简介）
+  const secTheme = jsxs('div', {
+    onMouseEnter: () => hover('theme.gridDesc'),
+    className: 'flex flex-col gap-1.5 rounded-md px-2 py-1.5 hover:bg-(--chrome-action-hover)',
+    children: [
+      jsx('div', { className: 'min-w-0 text-[0.75rem] leading-tight', children: t('theme.gridTitle') }),
+      jsx('div', {
+        style: { display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '4px', padding: '0' },
+        children: sortedThemes(availableThemes).map((th) =>
+          jsx('button', {
+            type: 'button',
+            title: th.label + (th.description ? ' — ' + th.description : ''),
+            onMouseEnter: (e) => {
+              e.stopPropagation()
+              hover(th.description ? { raw: th.label + ' · ' + th.description } : 'theme.gridDesc')
+            },
+            onClick: () => setTheme(th.name),
+            style: { padding: '4px 4px', whiteSpace: 'nowrap' },
+            className:
+              'min-w-0 truncate rounded-md border text-center text-[0.625rem] leading-tight transition-colors ' +
+              (th.name === theme
+                ? 'border-(--ui-accent) bg-(--ui-control-active-background) font-medium text-(--ui-text-primary)'
+                : 'border-(--ui-stroke-secondary) text-(--ui-text-secondary) hover:bg-(--chrome-action-hover)'),
+            children: th.label
+          }, th.name)
+        )
+      })
+    ]
+  })
+
+  // Portal 强调色（仅全新界面显示）：8 色圆点，右侧严格 150px 对齐
+  const secAccent = jsxs('div', {
+    onMouseEnter: () => hover('accent.desc'),
+    className: 'flex items-center gap-2.5 rounded-md px-2 py-1.5 hover:bg-(--chrome-action-hover)',
+    children: [
+      jsx('div', { className: 'min-w-0 flex-1 text-[0.75rem] leading-tight', children: t('accent.title') }),
+      jsx('div', {
+        style: { width: '160px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'space-between' },
+        role: 'group',
+        'aria-label': t('accent.title'),
+        children: PORTAL_ACCENTS.map((a) => {
+          const active = portalAccent === a.id
+          const name = t('accent.colors.' + a.id)
+          return jsx('button', {
+            type: 'button',
+            title: name,
+            'aria-label': name,
+            'aria-pressed': active,
+            onClick: () => changePortalAccent(a.id),
+            style: {
+              width: '14px',
+              height: '14px',
+              borderRadius: '9999px',
+              backgroundColor: a.color,
+              border: '1px solid rgba(128, 128, 128, 0.28)',
+              boxShadow: active ? '0 0 0 1.5px var(--ui-bg-elevated), 0 0 0 3px var(--ui-text-primary)' : 'none',
+              cursor: 'pointer',
+              padding: 0,
+              flexShrink: 0,
+              transition: 'box-shadow 120ms ease'
             }
-          )
-        ]
-      }),
+          }, a.id)
+        })
+      })
+    ]
+  })
 
-      // 字体
-      // 字体（关/开；无图标无简介，hover→说明带）
-      jsx(BehaviorRow, {
-        title: t('font.title'),
-        options: [
-          { id: 'off', label: t('intro.off') },
-          { id: 'on', label: t('intro.on') }
-        ],
-        value: font ? 'on' : 'off',
-        onChange: (id) => toggleFont(id === 'on'),
-        stacked: stackedLayout,
-        onEnter: () => hover('font.desc')
-      }),
+  // Portal 布局项
+  const secPortalSpacing = jsx(BehaviorRow, {
+    title: t('spacing.title'),
+    options: PORTAL_DENSITY_OPTIONS.map((o) => ({ ...o, label: label(o) })),
+    value: portalDensity,
+    onChange: changePortalDensity,
+    stacked: stackedLayout,
+    onEnter: () => hover('spacing.desc')
+  })
 
-      // 纸纹（开关 + 配方同属一个悬浮高亮容器）
+  const secReadingWidth = jsx(BehaviorRow, {
+    title: t('readingWidth.title'),
+    options: PORTAL_WIDTH_OPTIONS.map((o) => ({ ...o, label: label(o) })),
+    value: portalWidth,
+    onChange: changePortalWidth,
+    stacked: stackedLayout,
+    onEnter: () => hover('readingWidth.desc')
+  })
+
+  // Portal 背景画：开关 + 开启时展开紧凑选画胶囊（轮换 + 当前明暗全部可用画作）
+  const secArtwork = jsxs('div', {
+    onMouseEnter: () => hover('artwork.desc'),
+    className: 'flex flex-col gap-1.5 rounded-md px-2 py-1.5 hover:bg-(--chrome-action-hover)',
+    children: [
       jsxs('div', {
-        onMouseEnter: () => hover('paper.desc'),
-        className: 'flex flex-col gap-1 rounded-md px-2 py-2 hover:bg-(--chrome-action-hover)',
+        className: 'flex items-center gap-2.5',
         children: [
-          jsxs('div', {
-            className: 'flex items-center gap-2.5',
-            children: [
-              jsx('div', { className: 'min-w-0 flex-1 text-[0.75rem] leading-tight', children: t('paper.title') }),
-              jsx(SegmentedControl, {
-                options: [
-                  { id: 'off', label: t('intro.off') },
-                  { id: 'on', label: t('intro.on') }
-                ],
-                value: paper ? 'on' : 'off',
-                onChange: (id) => togglePaper(id === 'on'),
-                style: { width: '150px', flexShrink: 0 },
-                'aria-label': t('paper.title')
-              })
-            ]
-          }),
-
-          // 配方（明亮在上，暗色在下；从左到右由轻到重，默认极轻；纸纹关闭时禁用选择）
-          // 官方 SegmentedControl 的 disabled 不屏蔽 hover 高亮（Chromium :hover
-          // 对 disabled button 仍生效），且不透传 style——外层 div 掐指针感知兜底
-          jsx('div', {
-            style: { pointerEvents: paper ? undefined : 'none' },
-            children: jsxs('div', {
-              className: 'flex items-center gap-2',
-              children: [
-                jsx('span', {
-                  className: 'shrink-0 text-[0.625rem] text-(--ui-text-quaternary)',
-                  children: t('paper.recipeLight')
-                }),
-                jsx(SegmentedControl, {
-                  options: Object.entries(LIGHT_RECIPES).map(([id, r]) => ({ id, label: t(r.labelKey) })),
-                  value: lightRecipe,
-                  onChange: setLightRecipe,
-                  disabled: !paper,
-                  className: 'min-w-0 flex-1'
-                })
-              ]
-            })
-          }),
-          jsx('div', {
-            style: { pointerEvents: paper ? undefined : 'none' },
-            children: jsxs('div', {
-              className: 'flex items-center gap-2',
-              children: [
-                jsx('span', {
-                  className: 'shrink-0 text-[0.625rem] text-(--ui-text-quaternary)',
-                  children: t('paper.recipeDark')
-                }),
-                jsx(SegmentedControl, {
-                  options: Object.entries(DARK_RECIPES).map(([id, r]) => ({ id, label: t(r.labelKey) })),
-                  value: darkRecipe,
-                  onChange: setDarkRecipe,
-                  disabled: !paper,
-                  className: 'min-w-0 flex-1'
-                })
-              ]
-            })
+          jsx('div', { className: 'min-w-0 flex-1 text-[0.75rem] leading-tight', children: t('artwork.title') }),
+          jsx(SegmentedControl, {
+            options: [
+              { id: 'off', label: t('artwork.off') },
+              { id: 'on', label: t('artwork.on') }
+            ],
+            value: portalArtworkOn ? 'on' : 'off',
+            onChange: (id) => togglePortalArtwork(id === 'on'),
+            style: { width: '160px', flexShrink: 0 },
+            'aria-label': t('artwork.title')
           })
         ]
       }),
-
-      // 标签栏（BehaviorRow：单行标题+定宽控件；en 纵向通栏）
-      jsx(BehaviorRow, {
-        title: t('tabstrip.title'),
-        options: TABSTRIP_OPTIONS.map((o) => ({ ...o, label: label(o) })),
-        value: tabStrip,
-        onChange: setTabStrip,
-        stacked: stackedLayout,
-        onEnter: () => hover('tabstrip.desc')
-      }),
-
-      // 会话列表密度（en 例外：官方全词控件约 209px，横排放不下 → 该行单独纵向换行）
-      jsx(BehaviorRow, {
-        title: t('density.title'),
-        options: DENSITY_OPTIONS.map((o) => ({ ...o, label: label(o) })),
-        value: density,
-        onChange: setDensity,
-        stacked: locale === 'en',
-        onEnter: () => hover('density.desc')
-      }),
-
-      // 消息气泡（滑杆行无对应 BehaviorRow 形态，仅去图标+挂 hover）
-      jsxs('div', {
-        onMouseEnter: () => hover('bubble.desc'),
-        className: stackedLayout
-          ? 'flex flex-col gap-1.5 rounded-md px-2 py-2 hover:bg-(--chrome-action-hover)'
-          : 'flex items-center gap-2.5 rounded-md px-2 py-2 hover:bg-(--chrome-action-hover)',
-        children: [
-          jsx('div', { className: 'min-w-0 flex-1 text-[0.75rem] leading-tight', children: t('bubble.title') }),
-          jsxs('div', {
-            className: 'flex min-w-0 items-center gap-2' + (stackedLayout ? '' : ' ml-auto'),
-            children: [
-              jsx('input', {
-                type: 'range',
-                min: 0,
-                max: 100,
-                step: 1,
-                value: bubble,
-                onChange: (e) => changeBubble(Number(e.target.value)),
-                style: SLIDER_STYLE,
-                className: stackedLayout ? 'min-w-0 w-full cursor-pointer' : 'min-w-0 flex-1 cursor-pointer',
-                'aria-label': t('bubble.title')
-              }),
-              jsx('span', {
-                style: { width: '32px', flexShrink: 0 },
-                className: 'text-right text-[0.625rem] tabular-nums text-(--ui-text-tertiary)',
-                children: bubble + '%'
-              })
-            ]
+      portalArtworkOn &&
+        jsx('div', {
+          style: { display: 'flex', flexWrap: 'wrap', gap: '4px' },
+          children: [{ id: 'rotate', label: t('artwork.rotate') }, ...modeArtworks].map((art) => {
+            const active = portalArtworkChoice === art.id
+            return jsx('button', {
+              type: 'button',
+              onClick: () => pickPortalArtwork(art.id),
+              style: { padding: '2px 7px' },
+              className:
+                'rounded-md border text-[0.625rem] leading-tight transition-colors ' +
+                (active
+                  ? 'border-(--ui-accent) bg-(--ui-control-active-background) font-medium text-(--ui-text-primary)'
+                  : 'border-(--ui-stroke-secondary) text-(--ui-text-secondary) hover:bg-(--chrome-action-hover)'),
+              children: art.label
+            }, art.id)
           })
-        ]
-      }),
+        })
+    ]
+  })
 
-      // 聊天背景
-      jsx(BehaviorRow, {
-        title: t('backdrop.title'),
-        options: [
-          { id: 'off', label: t('backdrop.off') },
-          { id: 'on', label: t('backdrop.on') }
-        ],
-        value: backdrop ? 'on' : 'off',
-        onChange: (id) => toggleBackdrop(id === 'on'),
-        stacked: false,
-        onEnter: () => hover('backdrop.desc')
-      }),
+  const secInterfaceMode = jsx(BehaviorRow, {
+    title: t('interfaceMode.title'),
+    options: INTERFACE_MODE_OPTIONS.map((o) => ({ ...o, label: label(o) })),
+    value: interfaceMode,
+    onChange: changeInterfaceMode,
+    stacked: stackedLayout,
+    onEnter: () => hover('interfaceMode.desc')
+  })
 
-      // 窗口透明（整块 hover 显示总说明；嵌套参数行不再单列文案）
-      jsxs('div', {
-        onMouseEnter: () => hover('translucency.desc'),
-        className: 'flex flex-col gap-1.5 rounded-md px-2 py-2 hover:bg-(--chrome-action-hover)',
-        children: [
-          jsxs('div', {
-            className: 'flex items-center gap-2.5',
-            children: [
-              jsx('div', { className: 'min-w-0 flex-1 text-[0.75rem] leading-tight', children: t('translucency.title') }),
-              jsx(SegmentedControl, {
-                options: [
-                  { id: 'clear', label: t('translucency.clear') },
-                  { id: 'glass', label: t('translucency.glass') }
-                ],
-                value: translucencyMode,
-                onChange: changeTranslucencyMode,
-                className: 'shrink-0'
-              })
-            ]
-          }),
-          jsx(ControlRow, {
-            label: translucencyMode === 'glass' ? t('translucency.tint') : t('translucency.intensityLabel'),
-            children: jsxs('div', {
-              className: 'flex min-w-0 items-center gap-2',
-              children: [
-                jsx('input', {
-                  type: 'range',
-                  min: 0,
-                  max: 100,
-                  step: 1,
-                  value: intensity,
-                  onChange: (e) => changeIntensity(Number(e.target.value)),
-                  style: SLIDER_STYLE,
-                  className: 'min-w-0 flex-1 cursor-pointer',
-                  'aria-label': '透明强度'
-                }),
-                jsx('span', {
-                  style: { width: '32px', flexShrink: 0 },
-                  className: 'text-right text-[0.625rem] tabular-nums text-(--ui-text-tertiary)',
-                  children: intensity + '%'
-                })
-              ]
-            })
-          }),
-          translucencyMode === 'glass' &&
-            jsxs('div', {
-              className: 'flex flex-col gap-1',
-              children: [
-                jsx(ControlRow, {
-                  label: t('translucency.fade'),
-                  children: jsxs('div', {
-                    className: 'flex min-w-0 items-center gap-2',
-                    children: [
-                      jsx('input', {
-                        type: 'range',
-                        min: 0,
-                        max: 100,
-                        step: 1,
-                        value: fade,
-                        onChange: (e) => changeFade(Number(e.target.value)),
-                        style: SLIDER_STYLE,
-                        className: 'min-w-0 flex-1 cursor-pointer',
-                        'aria-label': '淡出'
-                      }),
-                      jsx('span', {
-                        style: { width: '32px', flexShrink: 0 },
-                        className: 'text-right text-[0.625rem] tabular-nums text-(--ui-text-tertiary)',
-                        children: fade + '%'
-                      })
-                    ]
-                  })
-                }),
-                jsx(ControlRow, {
-                  label: t('translucency.materialTitle'),
-                  children: jsx(SegmentedControl, {
-                    options: GLASS_MATERIALS.map((m3) => ({ id: m3, label: t(FROST_LABELS[m3]) })),
-                    value: glassMaterial,
-                    onChange: setGlassMaterial,
-                    className: 'w-full'
-                  })
-                }),
-                jsx(ControlRow, {
-                  label: t('translucency.scopeTitle'),
-                  children: jsx(SegmentedControl, {
-                    options: GLASS_SCOPES.map((s3) => ({ id: s3, label: t(SCOPE_LABELS[s3]) })),
-                    value: glassScope,
-                    onChange: setGlassScope,
-                    className: 'w-full'
-                  })
-                })
-              ]
-            })
-        ]
-      }),
+  const secTextDirection = jsx(BehaviorRow, {
+    title: t('textDirection.title'),
+    options: TEXT_DIR_OPTIONS.map((o) => ({ ...o, label: label(o) })),
+    value: textDirection,
+    onChange: changeTextDirection,
+    stacked: stackedLayout,
+    onEnter: () => hover('textDirection.desc')
+  })
 
-      // 开场标识（新会话空态字标 + 提示语）
-      jsxs('div', {
-        onMouseEnter: () => hover('intro.desc'),
-        className: 'flex flex-col gap-1.5 rounded-md px-2 py-2 hover:bg-(--chrome-action-hover)',
-        children: [
-          jsxs('div', {
-            className: 'flex items-center gap-2.5',
-            children: [
-              jsx('div', { className: 'min-w-0 flex-1 text-[0.75rem] leading-tight', children: t('intro.title') }),
-              jsx(SegmentedControl, {
-                options: [
-                  { id: 'off', label: t('intro.off') },
-                  { id: 'on', label: t('intro.on') }
-                ],
-                value: introOn ? 'on' : 'off',
-                onChange: (id2) => toggleIntro(id2 === 'on'),
-                className: 'ml-auto',
-                style: { width: '150px', flexShrink: 0 }
-              })
-            ]
-          }),
-          // 展开区常驻：关 → 整块禁交互（同纸纹配方手法：外层掐指针感知灭 hover）；
-          // 开+原生文案 → 仅输入区禁用；开+自定义 → 全部可用
-          jsxs('div', {
-            style: { pointerEvents: introOn ? undefined : 'none' },
-            className: 'flex flex-col gap-1.5',
-            children: [
-              jsx(SegmentedControl, {
-                options: INTRO_OPTIONS.map((o) => ({ ...o, label: label(o) })),
-                value: introMode,
-                onChange: setIntroMode,
-                disabled: !introOn,
-                className: 'w-full'
-              }),
-              jsxs('div', {
-                // custom 子区独立掐指针：开+原生时也不可点，且不响应 hover
-                style: { pointerEvents: introOn && introMode === 'custom' ? undefined : 'none' },
-                className: 'flex flex-col gap-1.5',
-                children: [
-                  jsx(Input, {
-                    value: introHeadline,
-                    onChange: (e) => setIntroHeadline(e.target.value),
-                    placeholder: t('intro.headlinePlaceholder'),
-                    disabled: !introOn || introMode !== 'custom',
-                    className: 'h-7 text-[0.6875rem]',
-                    'aria-label': '自定义字标'
-                  }),
-                  jsx(Textarea, {
-                    value: introTagline,
-                    onChange: (e) => setIntroTagline(e.target.value),
-                    placeholder: t('intro.taglinePlaceholder'),
-                    disabled: !introOn || introMode !== 'custom',
-                    // 固定高度、不给拖拽调大小（右下角 resize 手柄关闭）
-                    style: { height: '3.5rem', resize: 'none' },
-                    className: 'text-[0.6875rem]',
-                    'aria-label': '自定义提示语'
-                  })
-                ]
-              })
-            ]
-          })
-        ]
-      }),
-      // ── 对话行为五件套（搬自官方设置页外观段，同键直驱官方状态）──
-      jsx(BehaviorRow, {
-        title: t('behavior.toolView'),
-        options: [
-          { id: 'product', label: t('behavior.product') },
-          { id: 'technical', label: t('behavior.technical') }
-        ],
-        value: toolViewMode,
-        onChange: changeToolViewMode,
-        stacked: stackedLayout,
-        onEnter: () => hover('behavior.toolViewDesc')
-      }),
-      jsx(BehaviorRow, {
-        title: t('behavior.reasoning'),
-        options: [
-          { id: 'off', label: t('intro.off') },
-          { id: 'on', label: t('intro.on') }
-        ],
-        value: reasoningCollapsed ? 'on' : 'off',
-        onChange: (id) => changeReasoning(id === 'on'),
-        stacked: stackedLayout,
-        onEnter: () => hover('behavior.reasoningDesc')
-      }),
-      jsx(BehaviorRow, {
-        title: t('behavior.embeds'),
-        options: [
-          { id: 'ask', label: t('behavior.ask') },
-          { id: 'always', label: t('behavior.always') },
-          { id: 'off', label: t('behavior.offEmbed') }
-        ],
-        value: embedMode,
-        onChange: changeEmbedMode,
-        stacked: stackedLayout,
-        onEnter: () => hover('behavior.embedsDesc')
-      }),
-      jsx(BehaviorRow, {
+  // Classic 布局项
+  const secBackdrop = jsx(BehaviorRow, {
+    title: t('backdrop.title'),
+    options: [
+      { id: 'off', label: t('backdrop.off') },
+      { id: 'on', label: t('backdrop.on') }
+    ],
+    value: backdrop ? 'on' : 'off',
+    onChange: (id) => toggleBackdrop(id === 'on'),
+    stacked: false,
+    onEnter: () => hover('backdrop.desc')
+  })
+
+  const secTabStrip = jsx(BehaviorRow, {
+    title: t('tabstrip.title'),
+    options: TABSTRIP_OPTIONS.map((o) => ({ ...o, label: label(o) })),
+    value: tabStrip,
+    onChange: setTabStrip,
+    stacked: stackedLayout,
+    onEnter: () => hover('tabstrip.desc')
+  })
+
+  const secAppActions = jsx(BehaviorRow, {
+    title: t('behavior.appActions'),
+    options: [
+      { id: 'left', label: t('behavior.left') },
+      { id: 'right', label: t('behavior.right') }
+    ],
+    value: appActionsSide,
+    onChange: changeAppActions,
+    stacked: stackedLayout,
+    onEnter: () => hover('behavior.appActionsDesc')
+  })
+
+  const secDensity = jsx(BehaviorRow, {
+    title: t('density.title'),
+    options: DENSITY_OPTIONS.map((o) => ({ ...o, label: label(o) })),
+    value: density,
+    onChange: setDensity,
+    stacked: locale === 'en',
+    onEnter: () => hover('density.desc')
+  })
+
+  const secPopout = jsx(BehaviorRow, {
         title: t('behavior.popout'),
         options: [
           { id: 'off', label: t('intro.off') },
@@ -2494,100 +3001,357 @@ function AppearancePanel() {
         onChange: (id) => changePopout(id === 'on'),
         stacked: stackedLayout,
         onEnter: () => hover('behavior.popoutDesc')
-      }),
-      jsx(BehaviorRow, {
-        title: t('behavior.appActions'),
-        options: [
-          { id: 'left', label: t('behavior.left') },
-          { id: 'right', label: t('behavior.right') }
-        ],
-        value: appActionsSide,
-        onChange: changeAppActions,
-        stacked: stackedLayout,
-        onEnter: () => hover('behavior.appActionsDesc')
-      }),
+      })
 
-      // 缩放区块（通栏）：界面缩放 + 聊天文字大小，两行相邻。
-      // 必须通栏：6 档分段控件布局实宽 ~320px，塞进双栏单列（~312px）会把标题
-      // 压成竖排——scale-90 只是 CSS transform，不改变布局宽度。
-      // 两行各自是**独立行**：整行 hover 高亮 + 整行 hover 联动说明带（与面板其他行
-      // BehaviorRow 同款）——外层只做纵向布局，悬停一行只亮那一行、只换那一条说明。
+  // 对话显示（双壳通用）
+  const secToolView = jsx(BehaviorRow, {
+    title: t('behavior.toolView'),
+    options: [
+      { id: 'product', label: t('behavior.product') },
+      { id: 'technical', label: t('behavior.technical') }
+    ],
+    value: toolViewMode,
+    onChange: changeToolViewMode,
+    stacked: stackedLayout,
+    onEnter: () => hover('behavior.toolViewDesc')
+  })
+
+  const secHideDiffs = jsx(BehaviorRow, {
+        title: t('behavior.hideDiffs'),
+        options: [
+          { id: 'off', label: t('intro.off') },
+          { id: 'on', label: t('intro.on') }
+        ],
+        value: hideDiffs ? 'on' : 'off',
+        onChange: (id) => changeHideDiffs(id === 'on'),
+        stacked: stackedLayout,
+        onEnter: () => hover('behavior.hideDiffsDesc')
+      })
+
+  const secReasoning = jsx(BehaviorRow, {
+        title: t('behavior.reasoning'),
+        options: [
+          { id: 'off', label: t('intro.off') },
+          { id: 'on', label: t('intro.on') }
+        ],
+        value: reasoningCollapsed ? 'on' : 'off',
+        onChange: (id) => changeReasoning(id === 'on'),
+        stacked: stackedLayout,
+        onEnter: () => hover('behavior.reasoningDesc')
+      })
+
+  const secTimeline = jsx(BehaviorRow, {
+    title: t('behavior.timeline'),
+    options: [
+      { id: 'off', label: t('intro.off') },
+      { id: 'on', label: t('intro.on') }
+    ],
+    value: hideTimeline ? 'off' : 'on',
+    onChange: (id) => changeTimelineVisible(id === 'on'),
+    stacked: stackedLayout,
+    onEnter: () => hover('behavior.timelineDesc')
+  })
+
+  const secEmbeds = jsx(BehaviorRow, {
+    title: t('behavior.embeds'),
+    options: [
+      { id: 'ask', label: t('behavior.ask') },
+      { id: 'always', label: t('behavior.always') },
+      { id: 'off', label: t('behavior.offEmbed') }
+    ],
+    value: embedMode,
+    onChange: changeEmbedMode,
+    stacked: stackedLayout,
+    onEnter: () => hover('behavior.embedsDesc')
+  })
+
+  const secReactions = jsx(BehaviorRow, {
+        title: t('behavior.reactions'),
+        options: [
+          { id: 'off', label: t('intro.off') },
+          { id: 'on', label: t('intro.on') }
+        ],
+        value: reactionsEnabled ? 'on' : 'off',
+        onChange: (id) => changeReactions(id === 'on'),
+        stacked: stackedLayout,
+        onEnter: () => hover('behavior.reactionsDesc')
+      })
+
+  const secVibeHearts = jsx(BehaviorRow, {
+        title: t('behavior.vibeHearts'),
+        options: [
+          { id: 'off', label: t('intro.off') },
+          { id: 'on', label: t('intro.on') }
+        ],
+        value: vibeHeartsEnabled ? 'on' : 'off',
+        onChange: (id) => changeVibeHearts(id === 'on'),
+        stacked: stackedLayout,
+        onEnter: () => hover('behavior.vibeHeartsDesc')
+      })
+
+  // 右列：消息气泡 / 窗口透明 / 霞鹜文楷 / 纸纹模拟 / 开场标识 / Portal 定制 / 桌面体验
+  const secBubble = jsxs('div', {
+    onMouseEnter: () => hover('bubble.desc'),
+    className: 'flex items-center gap-2.5 rounded-md px-2 py-1.5 hover:bg-(--chrome-action-hover)',
+    children: [
+      jsx('div', { className: 'min-w-0 flex-1 text-[0.75rem] leading-tight', children: t('bubble.title') }),
       jsxs('div', {
-        className: 'mt-1 flex flex-col',
+        className: 'ml-auto flex min-w-0 items-center gap-2',
+        style: { width: '160px', flexShrink: 0 },
         children: [
-          jsxs('div', {
-            onMouseEnter: () => hover('zoom.desc'),
-            className: 'flex items-center gap-2.5 rounded-md px-2 py-2 hover:bg-(--chrome-action-hover)',
-            children: [
-              jsx('div', { className: 'min-w-0 flex-1 text-[0.75rem] leading-tight', children: t('zoom.title') }),
-              // onMouseEnter 已上提到整行；这层 div 只承担 flexShrink（SDK 组件不透传未知 props）
-              jsx('div', {
-                style: { flexShrink: 0 },
-                children: jsx(SegmentedControl, {
-                  options: ZOOM_OPTIONS,
-                  value: zoom,
-                  onChange: setZoom,
-                  className: 'scale-90',
-                  'aria-label': t('zoom.title')
+          jsx('input', {
+            type: 'range',
+            min: 0,
+            max: 100,
+            step: 1,
+            value: bubble,
+            onChange: (e) => changeBubble(Number(e.target.value)),
+            ...peekProps,
+            style: SLIDER_STYLE,
+            className: 'min-w-0 flex-1 cursor-pointer',
+            'aria-label': t('bubble.title')
+          }),
+          jsx('span', {
+            style: { width: '32px', flexShrink: 0 },
+            className: 'text-right text-[0.625rem] tabular-nums text-(--ui-text-tertiary)',
+            children: bubble + '%'
+          })
+        ]
+      })
+    ]
+  })
+
+  const secTranslucency = jsxs('div', {
+    onMouseEnter: () => hover('translucency.desc'),
+    className: 'flex flex-col gap-1.5 rounded-md px-2 py-1.5 hover:bg-(--chrome-action-hover)',
+    children: [
+      jsxs('div', {
+        className: 'flex items-center gap-2.5',
+        children: [
+          jsx('div', { className: 'min-w-0 flex-1 text-[0.75rem] leading-tight', children: t('translucency.title') }),
+          jsx(SegmentedControl, {
+            options: [
+              { id: 'clear', label: t('translucency.clear') },
+              { id: 'glass', label: t('translucency.glass') }
+            ],
+            value: translucencyMode,
+            onChange: changeTranslucencyMode,
+            style: { width: '160px', flexShrink: 0 }
+          })
+        ]
+      }),
+      jsx(ControlRow, {
+        label: translucencyMode === 'glass' ? t('translucency.tint') : t('translucency.intensityLabel'),
+        children: jsxs('div', {
+          className: 'flex min-w-0 items-center gap-2',
+          children: [
+            jsx('input', {
+              type: 'range',
+              min: 0,
+              max: 100,
+              step: 1,
+              value: intensity,
+              onChange: (e) => changeIntensity(Number(e.target.value)),
+              ...peekProps,
+              style: SLIDER_STYLE,
+              className: 'min-w-0 flex-1 cursor-pointer',
+              'aria-label': '透明强度'
+            }),
+            jsx('span', {
+              style: { width: '32px', flexShrink: 0 },
+              className: 'text-right text-[0.625rem] tabular-nums text-(--ui-text-tertiary)',
+              children: intensity + '%'
+            })
+          ]
+        })
+      }),
+      // 玻璃专属三行常驻（与纸纹配方、开场标识同一防跳动原则）：
+      // 切到「透明」时置灰锁定但不卸载，窗口透明模式切换永远 0px 高度抖动。
+      jsxs('div', {
+        className: 'flex flex-col gap-1',
+        style: translucencyMode === 'glass'
+          ? undefined
+          : { opacity: 0.4, pointerEvents: 'none' },
+        children: [
+          jsx(ControlRow, {
+            label: t('translucency.fade'),
+            children: jsxs('div', {
+              className: 'flex min-w-0 items-center gap-2',
+              children: [
+                jsx('input', {
+                  type: 'range',
+                  min: 0,
+                  max: 100,
+                  step: 1,
+                  value: fade,
+                  disabled: translucencyMode !== 'glass',
+                  onChange: (e) => changeFade(Number(e.target.value)),
+                  ...peekProps,
+                  style: SLIDER_STYLE,
+                  className: 'min-w-0 flex-1 cursor-pointer',
+                  'aria-label': '淡出'
+                }),
+                jsx('span', {
+                  style: { width: '32px', flexShrink: 0 },
+                  className: 'text-right text-[0.625rem] tabular-nums text-(--ui-text-tertiary)',
+                  children: fade + '%'
                 })
-              })
-            ]
+              ]
+            })
+          }),
+          jsx(ControlRow, {
+            label: t('translucency.materialTitle'),
+            children: jsx(SegmentedControl, {
+              options: GLASS_MATERIALS.map((m3) => ({ id: m3, label: t(FROST_LABELS[m3]) })),
+              value: glassMaterial,
+              onChange: setGlassMaterial,
+              disabled: translucencyMode !== 'glass',
+              className: 'w-full'
+            })
+          }),
+          jsx(ControlRow, {
+            label: t('translucency.scopeTitle'),
+            children: jsx(SegmentedControl, {
+              options: GLASS_SCOPES.map((s3) => ({ id: s3, label: t(SCOPE_LABELS[s3]) })),
+              value: glassScope,
+              onChange: setGlassScope,
+              disabled: translucencyMode !== 'glass',
+              className: 'w-full'
+            })
+          })
+        ]
+      })
+    ]
+  })
+
+  const secFont = jsx(BehaviorRow, {
+        title: t('font.title'),
+        options: [
+          { id: 'off', label: t('intro.off') },
+          { id: 'on', label: t('intro.on') }
+        ],
+        value: font ? 'on' : 'off',
+        onChange: (id) => toggleFont(id === 'on'),
+        stacked: stackedLayout,
+        onEnter: () => hover('font.desc')
+      })
+
+  // 纸纹（子行统一走 ControlRow 52px 对齐 + 当前明暗生效行标签提亮）
+  const secPaper = jsxs('div', {
+    onMouseEnter: () => hover('paper.desc'),
+    className: 'flex flex-col gap-1 rounded-md px-2 py-1.5 hover:bg-(--chrome-action-hover)',
+    children: [
+      jsxs('div', {
+        className: 'flex items-center gap-2.5',
+        children: [
+          jsx('div', { className: 'min-w-0 flex-1 text-[0.75rem] leading-tight', children: t('paper.title') }),
+          jsx(SegmentedControl, {
+            options: [
+              { id: 'off', label: t('intro.off') },
+              { id: 'on', label: t('intro.on') }
+            ],
+            value: paper ? 'on' : 'off',
+            onChange: (id) => togglePaper(id === 'on'),
+            style: { width: '160px', flexShrink: 0 },
+            'aria-label': t('paper.title')
+          })
+        ]
+      }),
+      jsx('div', {
+        style: { pointerEvents: paper ? undefined : 'none' },
+        children: jsx(ControlRow, {
+          label: t('paper.recipeLight'),
+          active: paper && !isDarkNow,
+          children: jsx(SegmentedControl, {
+            options: Object.entries(LIGHT_RECIPES).map(([id, r]) => ({ id, label: t(r.labelKey) })),
+            value: lightRecipe,
+            onChange: setLightRecipe,
+            disabled: !paper,
+            className: 'w-full'
+          })
+        })
+      }),
+      jsx('div', {
+        style: { pointerEvents: paper ? undefined : 'none' },
+        children: jsx(ControlRow, {
+          label: t('paper.recipeDark'),
+          active: paper && isDarkNow,
+          children: jsx(SegmentedControl, {
+            options: Object.entries(DARK_RECIPES).map(([id, r]) => ({ id, label: t(r.labelKey) })),
+            value: darkRecipe,
+            onChange: setDarkRecipe,
+            disabled: !paper,
+            className: 'w-full'
+          })
+        })
+      })
+    ]
+  })
+
+  // 开场标识（三档：原生文案 / 经典字标 / 自定义）
+  const secIntro = jsxs('div', {
+    onMouseEnter: () => hover(introOn && introMode === 'classic' ? 'intro.classicDesc' : 'intro.desc'),
+    className: 'flex flex-col gap-1.5 rounded-md px-2 py-1.5 hover:bg-(--chrome-action-hover)',
+    children: [
+      jsxs('div', {
+        className: 'flex items-center gap-2.5',
+        children: [
+          jsx('div', { className: 'min-w-0 flex-1 text-[0.75rem] leading-tight', children: t('intro.title') }),
+          jsx(SegmentedControl, {
+            options: [
+              { id: 'off', label: t('intro.off') },
+              { id: 'on', label: t('intro.on') }
+            ],
+            value: introOn ? 'on' : 'off',
+            onChange: (id2) => toggleIntro(id2 === 'on'),
+            className: 'ml-auto',
+            style: { width: '160px', flexShrink: 0 }
+          })
+        ]
+      }),
+      jsxs('div', {
+        style: { pointerEvents: introOn ? undefined : 'none' },
+        className: 'flex flex-col gap-1.5',
+        children: [
+          jsx('div', {
+            onMouseEnter: () => { if (introOn && introMode === 'classic') hover('intro.classicDesc') },
+            children: jsx(SegmentedControl, {
+              options: INTRO_OPTIONS.map((o) => ({ ...o, label: label(o) })),
+              value: introMode,
+              onChange: setIntroMode,
+              disabled: !introOn,
+              className: 'w-full'
+            })
           }),
           jsxs('div', {
-            onMouseEnter: () => hover('chatScale.desc'),
-            className: 'flex items-center gap-2.5 rounded-md px-2 py-2 hover:bg-(--chrome-action-hover)',
+            style: { pointerEvents: introOn && introMode === 'custom' ? undefined : 'none' },
+            className: 'flex flex-col gap-1.5',
             children: [
-              jsx('div', { className: 'min-w-0 flex-1 text-[0.75rem] leading-tight', children: t('chatScale.title') }),
-              jsx('div', {
-                style: { flexShrink: 0 },
-                children: jsx(SegmentedControl, {
-                  options: CHAT_SCALE_OPTIONS,
-                  value: chatScale,
-                  onChange: setChatScale,
-                  className: 'scale-90',
-                  'aria-label': t('chatScale.title')
-                })
+              jsx(Input, {
+                value: introHeadline,
+                onChange: (e) => setIntroHeadline(e.target.value),
+                placeholder: t('intro.headlinePlaceholder'),
+                disabled: !introOn || introMode !== 'custom',
+                className: 'h-7 text-[0.6875rem]',
+                'aria-label': '自定义字标'
+              }),
+              jsx(Textarea, {
+                value: introTagline,
+                onChange: (e) => setIntroTagline(e.target.value),
+                placeholder: t('intro.taglinePlaceholder'),
+                disabled: !introOn || introMode !== 'custom',
+                style: { height: '2.75rem', resize: 'none' },
+                className: 'text-[0.6875rem]',
+                'aria-label': '自定义提示语'
               })
             ]
           })
         ]
-      }),
-
-      // 底部说明带：悬停联动（空载显示占位 tip）
-      jsx('div', {
-        className: 'mt-1 flex items-center gap-2 border-t border-(--ui-stroke-secondary) px-2 pt-2',
-        children: jsx('div', {
-          // 钉两行高：hover 换长/短文案时下方不跳；空载与联动同一容器
-          style: { minHeight: '2.5rem', lineHeight: 1.25, display: 'flex', alignItems: 'center' },
-          className: 'min-w-0 flex-1 text-[0.625rem] leading-tight text-(--ui-text-quaternary)',
-          children: t(hovered || 'footer.tip')
-        })
       })
     ]
-  // 区块索引：0=标题 1=主题 2=字体 3=纸纹 4=标签栏 5=密度 6=消息气泡 7=聊天背景 8=窗口透明
-  //          9=开场标识 10-14=行为五件套（工具/推理/内嵌/悬浮框/应用操作）
-  //          15=缩放（界面缩放+聊天文字大小） 16=底部提示
-  const [secTitle, secTheme, secFont, secPaper, secTabStrip, secDensity, secBubble, secBackdrop,
-         secTranslucency, secIntro, secToolView, secReasoning, secEmbeds, secPopout,
-         secAppActions, secScale, secFooter] = secChildren
-
-  // 全新桌面（官方 portal 新壳）——官方「全新界面」开关的镜像。
-  // 独立常量、不进 secChildren 的位置解构：往那个数组追加会让后续索引整体位移。
-  // 门：无 preload 偏好桥（浏览器版 / 旧桌面端）= 置灰禁点，不偷跑降级写。
-  const secShell = jsx(BehaviorRow, {
-    title: t('portal.title'),
-    options: [
-      { id: 'off', label: t('portal.off') },
-      { id: 'on', label: t('portal.on') }
-    ],
-    value: shellPortal ? 'on' : 'off',
-    onChange: (id) => toggleShellPortal(id === 'on'),
-    disabled: !shellGateOk(),
-    stacked: stackedLayout,
-    onEnter: () => hover(shellGateOk() ? 'portal.desc' : 'portal.unavailable')
   })
 
-  // 输入框优化（自建功能）：官方没有这个开关，样式全在插件侧，默认关。
+  // Portal 专属自建美化开关（仅全新界面显示）
   const secPolish = jsx(BehaviorRow, {
     title: t('polish.title'),
     options: [
@@ -2600,7 +3364,6 @@ function AppearancePanel() {
     onEnter: () => hover('polish.desc')
   })
 
-  // Logo 替换（自建功能）：把左上角翅膀徽标换成 app 图标，默认关。
   const secLogo = jsx(BehaviorRow, {
     title: t('logo.title'),
     options: [
@@ -2613,27 +3376,177 @@ function AppearancePanel() {
     onEnter: () => hover('logo.desc')
   })
 
-  // 双栏（唯一布局）：标题通栏 + 左右两列 + 底部提示
+  // 桌面体验（宠物 / 模型价格 / 提示与引导 / 最小化到托盘）
+  const secPet = jsx(BehaviorRow, {
+    title: t('desktop.pet'),
+    options: [
+      { id: 'off', label: t('intro.off') },
+      { id: 'on', label: t('intro.on') }
+    ],
+    value: petState.enabled ? 'on' : 'off',
+    onChange: (id) => togglePet(id === 'on'),
+    disabled: !petState.available || petState.busy,
+    stacked: stackedLayout,
+    onEnter: () => hover(petState.available ? 'desktop.petDesc' : 'desktop.petUnavailable')
+  })
+
+  const secModelPricing = jsx(BehaviorRow, {
+        title: t('desktop.pricing'),
+        options: [
+          { id: 'off', label: t('intro.off') },
+          { id: 'on', label: t('intro.on') }
+        ],
+        value: modelPricing ? 'on' : 'off',
+        onChange: (id) => changeModelPricing(id === 'on'),
+        stacked: stackedLayout,
+        onEnter: () => hover('desktop.pricingDesc')
+      })
+
+  const secTips = jsx(BehaviorRow, {
+        title: t('desktop.tips'),
+        options: [
+          { id: 'off', label: t('intro.off') },
+          { id: 'on', label: t('intro.on') }
+        ],
+        value: tipsEnabled ? 'on' : 'off',
+        onChange: (id) => changeTipsEnabled(id === 'on'),
+        stacked: stackedLayout,
+        onEnter: () => hover('desktop.tipsDesc')
+      })
+
+  const secKeepAwake = keepAwakeSupported() && jsx(BehaviorRow, {
+    title: t('desktop.keepAwake'),
+    options: KEEP_AWAKE_OPTIONS.map((o) => ({ ...o, label: label(o) })),
+    value: keepAwakeMode,
+    onChange: changeKeepAwake,
+    stacked: stackedLayout,
+    onEnter: () => hover('desktop.keepAwakeDesc')
+  })
+
+  const secTray = trayBridge && jsx(BehaviorRow, {
+        title: t('desktop.tray'),
+        options: [
+          { id: 'off', label: t('intro.off') },
+          { id: 'on', label: t('intro.on') }
+        ],
+        value: trayState.enabled ? 'on' : 'off',
+        onChange: (id) => toggleTray(id === 'on'),
+        disabled: !trayState.available || trayState.busy,
+        stacked: stackedLayout,
+        onEnter: () => hover('desktop.trayDesc')
+      })
+
+  // 缩放区块（宽三栏下并排一行：左界面缩放 ｜ 右聊天文字大小，省高且对称）
+  const secScale = jsxs('div', {
+    className: 'flex flex-row items-center',
+    style: { marginTop: '4px', paddingTop: '4px', borderTop: '1px solid var(--ui-stroke-secondary)' },
+    children: [
+      jsxs('div', {
+        onMouseEnter: () => hover('zoom.desc'),
+        className: 'flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 hover:bg-(--chrome-action-hover)',
+        style: { paddingRight: '12px' },
+        children: [
+          jsx('div', { className: 'min-w-0 flex-1 text-[0.75rem] leading-tight', children: t('zoom.title') }),
+          jsx('div', {
+            style: { flexShrink: 0, transform: 'scale(0.9)', transformOrigin: 'right center' },
+            children: jsx(SegmentedControl, {
+              options: ZOOM_OPTIONS,
+              value: zoom,
+              onChange: setZoom,
+              'aria-label': t('zoom.title')
+            })
+          })
+        ]
+      }),
+      jsxs('div', {
+        onMouseEnter: () => hover('chatScale.desc'),
+        className: 'flex min-w-0 flex-1 items-center gap-2 rounded-md border-l border-(--ui-stroke-secondary) px-2 py-1.5 hover:bg-(--chrome-action-hover)',
+        style: { paddingLeft: '12px' },
+        children: [
+          jsx('div', { className: 'min-w-0 flex-1 text-[0.75rem] leading-tight', children: t('chatScale.title') }),
+          jsx('div', {
+            style: { flexShrink: 0, transform: 'scale(0.9)', transformOrigin: 'right center' },
+            children: jsx(SegmentedControl, {
+              options: CHAT_SCALE_OPTIONS,
+              value: chatScale,
+              onChange: setChatScale,
+              'aria-label': t('chatScale.title')
+            })
+          })
+        ]
+      })
+    ]
+  })
+
+  // 底部说明带：悬停联动（支持 i18n key 与主题实时简介）
+  const secFooter = jsx('div', {
+    className: 'mt-1 flex items-center gap-2 border-t border-(--ui-stroke-secondary) px-2 pt-2',
+    children: jsx('div', {
+      style: { minHeight: '2rem', lineHeight: 1.25, display: 'flex', alignItems: 'center' },
+      className: 'min-w-0 flex-1 text-[0.625rem] leading-tight text-(--ui-text-quaternary)',
+      children: footerText
+    })
+  })
+
+  // 两栏宽版平铺（54rem = 864px，无滚动条；主题 4×4 每格 ~95px 全名不截断；
+  // 每列「短开关在上 → 多档/复合块在下」，窗口透明常驻不跳动，开场标识锚定右下角）
   return jsxs('div', {
     className: 'flex flex-col p-3',
-    style: { width: '42rem' },
+    style: {
+      width: 'min(54rem, calc(100vw - 24px))',
+      opacity: peeking ? 0.25 : 1,
+      transition: 'opacity 140ms ease'
+    },
     children: [
       secTitle,
       jsxs('div', {
         className: 'flex flex-row',
         children: [
-          // 左列：主题 → 全新桌面 → 聊天背景 → 悬浮输入框 → 输入框优化 → Logo 替换 → 折叠推理 → 应用操作 → 工具调用 → 内嵌预览 → 标签栏 → 密度
+          // 左列：主题(4×4全名) + [强调色] ｜ 2档短开关（规整排列）｜ 3档及长选项自然落在下方
           jsxs('div', {
             className: 'flex min-w-0 flex-1 flex-col',
             style: { paddingRight: '12px' },
-            children: [secTheme, secShell, secBackdrop, secPopout, secPolish, secLogo, secReasoning, secAppActions,
-                      secToolView, secEmbeds, secTabStrip, secDensity]
+            children: [
+              secTheme,
+              shellPortal && secAccent,
+              jsx(SectionDivider, {}),
+              ...(shellPortal
+                ? [secPortalSpacing, !ownsArtwork && secBackdrop, secInterfaceMode, secPolish, secLogo]
+                : [secBackdrop, secInterfaceMode, secAppActions, secPopout]),
+              secToolView,
+              secHideDiffs,
+              secReasoning,
+              secTimeline,
+              secReactions,
+              secVibeHearts,
+              jsx(SectionDivider, {}),
+              ...(shellPortal
+                ? [secReadingWidth, secTextDirection, secEmbeds, secKeepAwake, ownsArtwork && secArtwork]
+                : [secTextDirection, secEmbeds, secKeepAwake, secTabStrip, secDensity])
+            ]
           }),
-          // 右列：消息气泡 → 窗口透明 → 霞鹜文楷 → 纸纹模拟 → 开场标识 → 缩放（pl 内联，与左列对称）
+          // 右列：轻量开关与气泡滑杆在上 ｜ 复合多行块（窗口透明常驻不跳动 / 纸纹模拟）｜ 开场标识稳居右下角
           jsxs('div', {
             className: 'flex min-w-0 flex-1 flex-col border-l border-(--ui-stroke-secondary)',
             style: { paddingLeft: '12px' },
-            children: [secBubble, secTranslucency, secFont, secPaper, secIntro]
+            children: [
+              secBubble,
+              secFont,
+              secPet,
+              secModelPricing,
+              secTips,
+              secTray,
+              jsx(SectionDivider, {}),
+              secTranslucency,
+              secPaper,
+              jsxs('div', {
+                style: { marginTop: 'auto' },
+                children: [
+                  jsx(SectionDivider, {}),
+                  secIntro
+                ]
+              })
+            ]
           })
         ]
       }),
@@ -2700,7 +3613,8 @@ export default {
       applyIntroMode(
         (() => {
           if (!introInitialOn) return 'off'
-          return ctx.storage.get(INTRO_MODE_KEY, 'native') === 'custom' ? 'custom' : 'native'
+          const saved = ctx.storage.get(INTRO_MODE_KEY, 'native')
+          return saved === 'custom' ? 'custom' : saved === 'classic' ? 'classic' : 'native'
         })()
       )
       // 反向同步常驻：官方设置页切「开场标识」开关 → 注入层实时跟平
@@ -2710,6 +3624,7 @@ export default {
         if (value === 'false') {
           stopIntroObserver()
           introRestore()
+          introClearClassic()
           const style = document.getElementById(INTRO_STYLE_ID)
           if (style) style.remove()
         } else {
