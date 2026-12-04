@@ -159,7 +159,7 @@ export const LOCALES = {
     intro: {
       title: '欢迎界面', desc: '空白对话中的标志和提示。', off: '关', on: '开',
       // 经典界面官方名（zh.ts:824）
-      classicShellTitle: '开场标识', classicShellDesc: '空白对话中显示的字标和提示语',
+      classicShellTitle: '开场标识', classicShellDesc: '空白对话中显示的标志和提示语。',
       native: '原生文案', classic: '经典字标', custom: '自定义',
       classicDesc: '官方旧版样式：「HERMES AGENT」以 Collapse Bold 显示字体呈现（字体文件已内嵌本插件，离线可用）。',
       headlinePlaceholder: '字标，如 BINSHAO', taglinePlaceholder: '提示语（留空跟随原生随机文案）'
@@ -172,28 +172,29 @@ export const LOCALES = {
       timeline: '对话时间线', timelineDesc: '对话右侧边缘的导航条。',
       // 经典界面官方名（zh.ts:764）：隐藏语义
       classicTimeline: '隐藏对话时间线条', classicTimelineDesc: '隐藏每个对话右侧边缘的导航条。',
-      embeds: '内嵌预览', embedsDesc: '富预览会从第三方网站（YouTube、X 等）加载。询问显示占位符；总是自动加载；关闭保留纯链接。', ask: '询问', always: '总是', offEmbed: '关闭',
-      reactions: '消息回应', reactionsDesc: '双向的 iMessage 风格消息表情回应。',
-      vibeHearts: '爱心特效', vibeHeartsDesc: '对话中道谢时飘出浮空爱心。',
+      embeds: '内嵌预览', embedsDesc: '富预览会从第三方网站（YouTube、X 等）加载。询问会在你允许前显示占位符；总是会自动加载；关闭则保留纯链接。', ask: '询问', always: '总是', offEmbed: '关闭',
+      reactions: '消息回应', reactionsDesc: 'iMessage 风格的表情回应 — 你可以给消息添加回应，Hermes 也能回应你的消息。',
+      vibeHearts: '爱心特效', vibeHeartsDesc: '当你说谢谢、爱你、good bot 或发送爱心时飘出的爱心。与上方的消息回应是两回事。',
       // 经典界面官方名（zh.ts:839）
       classicVibeHearts: '心情爱心',
+          classicVibeHeartsDesc: '当你说谢谢、爱你、good bot 或发送爱心时飘出的爱心。与上方的消息回应是两回事。',
       popout: '悬浮输入框', popoutDesc: '允许将输入框拖出底部停靠区。关闭后，输入框会锁定在底部。',
       appActions: '应用操作', appActionsDesc: '设置、布局和 HUD 放在标题栏左侧还是右侧。选右侧可给标签留出左边空间。', left: '左侧', right: '右侧'
     },
     textDirection: {
-      title: '文字方向', desc: '自动会依据每段的第一个字母；代码始终保持从左到右。', auto: '自动', ltr: '左到右', rtl: '右到左',
+      title: '文字方向', desc: '设置聊天消息和输入框的文字方向。“自动”根据每段的第一个字母判断；混合文本排列不对时，可手动选择方向。代码始终从左到右显示。', auto: '自动', ltr: '左到右', rtl: '右到左',
       // 经典界面官方名（zh.ts:820/823）：全新界面用上面这套（advanced-copy.ts:147）
       classicTitle: '文本方向', classicLtr: '从左到右', classicRtl: '从右到左',
       classicDesc: '设置聊天消息和输入框的文字方向。“自动”根据每段的第一个字母判断；混合文本排列不对时，可手动选择方向。代码始终从左到右显示。'
     },
     desktop: {
       pet: '桌面宠物', petDesc: '控制屏幕浮空小宠物的显示与隐藏（按当前 profile 生效）。', petUnavailable: '网关未就绪，暂不可切换宠物。', petNone: '尚未领养宠物，请先到「设置 → 外观 → 桌面宠物」挑选一只。',
-      pricing: '模型价格', pricingDesc: '在模型选择器中显示每百万 token 的参考价格。',
+      pricing: '模型价格', pricingDesc: '在模型选择器中显示每百万 token 的输入、输出和缓存读取价格。',
       tips: '提示与引导导览', tipsDesc: '在熟悉应用时偶尔显示提示。30 天后自动关闭。',
       // 经典界面官方拆成两行（zh.ts:832/836）
       classicTips: '应用内提示', classicTipsDesc: '偶尔显示来自应用和 Hermes 的提示，每条提示只出现一次。开始使用满30天后自动关闭，你可以重新开启。',
       classicTours: '引导导览', classicToursDesc: '让 Hermes 逐步高亮每个位置，带你熟悉应用。开始使用满30天后自动关闭，你可以重新开启。',
-      keepAwake: '保持电脑唤醒', keepAwakeDesc: '在长时间任务运行期间阻止电脑自动休眠。', keepAwakeOff: '关闭', keepAwakeWorking: '工作中', keepAwakeAlways: '始终',
+      keepAwake: '保持电脑唤醒', keepAwakeDesc: '阻止本机休眠。“运行期间”仅在有回合进行时生效，通宵运行得以继续，又不会让笔记本整周保持唤醒。屏幕仍可变暗。', keepAwakeOff: '关闭', keepAwakeWorking: '工作中', keepAwakeAlways: '始终',
       tray: '最小化到托盘', trayDesc: '关闭窗口时让 Hermes 留在系统托盘继续运行。'
     },
     zoom: { title: '界面缩放', desc: '缩放整个应用的文字和界面，与系统设置/View 菜单同步。' },
@@ -979,6 +980,17 @@ const PANEL_CSS =
   // 行悬停也跟随 portal 的浮层悬停色，而不是经典主题的 chrome-action-hover
   ":root[data-shell='portal'] .hub-appearance-panel [class*='hover:bg-(--chrome-action-hover)']:hover{" +
     'background-color:var(--portal-surface-floating-hover);' +
+  '}' +
+  // ── 消息气泡透明度（全新界面的上游遗漏）─────────────────────────────
+  // 官方 styles.css:470 把 --dt-user-bubble 定义成
+  //   color-mix(in srgb, var(--ui-chat-bubble-background) var(--user-bubble-keep,100%), transparent)
+  // 但 redesign.css:19 在全新界面把它整个换成 --portal-conversation-fill，
+  // 不再经过 color-mix，于是 --user-bubble-keep 无人读取，滑杆失效。
+  // 这里把同一个 color-mix 表达式以 --portal-conversation-fill 为底色重写一遍，
+  // 作用域限定 [data-shell='portal']，经典界面不受影响。
+  // 上游修好后本条可删（现象：删掉后滑杆仍然有效）。
+  ":root[data-shell='portal'] :is([data-slot='aui_thread-content'],[data-room-transcript]){" +
+    '--dt-user-bubble:color-mix(in srgb, var(--portal-conversation-fill) var(--user-bubble-keep, 100%), transparent);' +
   '}'
 
 function injectPanelStyle() {
@@ -3285,7 +3297,7 @@ function AppearancePanel() {
         value: vibeHeartsEnabled ? 'on' : 'off',
         onChange: (id) => changeVibeHearts(id === 'on'),
         stacked: stackedLayout,
-        onEnter: () => hover('behavior.vibeHeartsDesc')
+        onEnter: () => hover(shellPortal ? 'behavior.vibeHeartsDesc' : 'behavior.classicVibeHeartsDesc')
       })
 
   // 右列：消息气泡 / 窗口透明 / 霞鹜文楷 / 纸纹模拟 / 开场标识 / Portal 定制 / 桌面体验
