@@ -3488,9 +3488,11 @@ function AppearancePanel() {
   })
 
   // 开场标识（三档：原生文案 / 经典字标 / 自定义）
+  // flex-1：右列比左列矮，多出来的高度全部给开场标识块，
+  // 底部的「界面缩放 / 聊天文字大小」因此被顶到与左列底边齐平。
   const secIntro = jsxs('div', {
     onMouseEnter: () => hover(introOn && introMode === 'classic' ? 'intro.classicDesc' : 'intro.desc'),
-    className: 'flex flex-col gap-1.5 rounded-md px-2 py-1.5 hover:bg-(--chrome-action-hover)',
+    className: 'flex min-h-0 flex-1 flex-col gap-1.5 rounded-md px-2 py-1.5 hover:bg-(--chrome-action-hover)',
     children: [
       jsxs('div', {
         className: 'flex items-center gap-2.5',
@@ -3510,7 +3512,7 @@ function AppearancePanel() {
       }),
       jsxs('div', {
         style: { pointerEvents: introOn ? undefined : 'none' },
-        className: 'flex flex-col gap-1.5',
+        className: 'flex min-h-0 flex-1 flex-col gap-1.5',
         children: [
           jsx('div', {
             onMouseEnter: () => { if (introOn && introMode === 'classic') hover('intro.classicDesc') },
@@ -3524,7 +3526,7 @@ function AppearancePanel() {
           }),
           jsxs('div', {
             style: { pointerEvents: introOn && introMode === 'custom' ? undefined : 'none' },
-            className: 'flex flex-col gap-1.5',
+            className: 'flex min-h-0 flex-1 flex-col gap-1.5',
             children: [
               jsx(Input, {
                 value: introHeadline,
@@ -3539,8 +3541,9 @@ function AppearancePanel() {
                 onChange: (e) => setIntroTagline(e.target.value),
                 placeholder: t('intro.taglinePlaceholder'),
                 disabled: !introOn || introMode !== 'custom',
-                style: { height: '2.75rem', resize: 'none' },
-                className: 'text-[0.6875rem]',
+                // 高度自适应：吃掉右列多余空间，2.75rem 是下限
+                style: { minHeight: '2.75rem', flex: '1 1 auto', resize: 'none' },
+                className: 'min-h-0 flex-1 text-[0.6875rem]',
                 'aria-label': '自定义提示语'
               })
             ]
@@ -3681,14 +3684,16 @@ function AppearancePanel() {
       })
 
   // 缩放区块（宽三栏下并排一行：左界面缩放 ｜ 右聊天文字大小，省高且对称）
+  // 缩放：竖排两行（界面缩放 / 聊天文字大小）。
+  // 原来是通栏横排两列，放进窄右列后每列只剩半列宽，文字竖排、控件重叠。
+  // flexShrink:0 —— 被 secIntro 的 flex-1 顶到底部时保持自身高度不被压缩
   const secScale = jsxs('div', {
-    className: 'flex flex-row items-center',
-    style: { marginTop: '4px', paddingTop: '4px', borderTop: '1px solid var(--ui-stroke-secondary)' },
+    className: 'flex flex-col',
+    style: { flexShrink: 0, marginTop: '4px', paddingTop: '4px', borderTop: '1px solid var(--ui-stroke-secondary)' },
     children: [
       jsxs('div', {
         onMouseEnter: () => hover('zoom.desc'),
-        className: 'flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 hover:bg-(--chrome-action-hover)',
-        style: { paddingRight: '12px' },
+        className: 'flex items-center gap-2 rounded-md px-2 py-1.5 hover:bg-(--chrome-action-hover)',
         children: [
           jsx('div', { className: 'min-w-0 flex-1 text-[0.75rem] leading-tight', children: t('zoom.title') }),
           jsx('div', {
@@ -3704,8 +3709,7 @@ function AppearancePanel() {
       }),
       jsxs('div', {
         onMouseEnter: () => hover('chatScale.desc'),
-        className: 'flex min-w-0 flex-1 items-center gap-2 rounded-md border-l border-(--ui-stroke-secondary) px-2 py-1.5 hover:bg-(--chrome-action-hover)',
-        style: { paddingLeft: '12px' },
+        className: 'flex items-center gap-2 rounded-md px-2 py-1.5 hover:bg-(--chrome-action-hover)',
         children: [
           jsx('div', { className: 'min-w-0 flex-1 text-[0.75rem] leading-tight', children: t('chatScale.title') }),
           jsx('div', {
@@ -3745,9 +3749,9 @@ function AppearancePanel() {
     children: [
       secTitle,
       jsxs('div', {
-        className: 'flex flex-row items-start',
+        className: 'flex flex-row',
         children: [
-          // ── 左列：外观（主题/强调色/背景）→ 布局（间距/阅读宽度/界面模式）──
+          // ── 左列：外观（主题/强调色/背景）→ 布局 → 对话显示 ──
           jsxs('div', {
             className: 'flex min-w-0 flex-1 flex-col',
             style: { paddingRight: '12px' },
@@ -3755,26 +3759,11 @@ function AppearancePanel() {
               secTheme,
               shellPortal && secAccent,
               jsx(SectionDivider, {}),
-              // 背景图案与聊天背景按官方口径各自独立，不再互斥：
-              // 官方 overview 的「背景图案」看 ownsArtwork（仅默认主题），
-              // 高级页的「聊天背景」无条件（appearance-settings.tsx:1383）。
-              shellPortal && ownsArtwork && secArtwork,
-              secBackdrop,
-              jsx(SectionDivider, {}),
               ...(shellPortal
                 ? [secPortalSpacing, secReadingWidth, secInterfaceMode]
                 : [secInterfaceMode, secAppActions, secPopout, secTabStrip, secDensity]),
               secTextDirection,
-              secEmbeds
-            ]
-          }),
-          // ── 右列：对话显示 → 桌面体验 → 自建功能 → 缩放 + 欢迎界面 ──
-          jsxs('div', {
-            className: 'flex min-w-0 flex-1 flex-col border-l border-(--ui-stroke-secondary)',
-            style: { paddingLeft: '12px' },
-            children: [
-              secBubble,
-              secTranslucency,
+              secEmbeds,
               jsx(SectionDivider, {}),
               secToolView,
               secHideDiffs,
@@ -3783,11 +3772,28 @@ function AppearancePanel() {
               secReactions,
               secVibeHearts,
               jsx(SectionDivider, {}),
+              // 桌面体验整组放左列
               secPet,
               secModelPricing,
               secTips,
-              secKeepAwake,
               secTray,
+              // 保持电脑唤醒单独压左列最下方
+              secKeepAwake
+            ]
+          }),
+          // ── 右列：透明度 → 自建功能 → 欢迎界面 + 缩放 ──
+          jsxs('div', {
+            className: 'flex min-w-0 flex-1 flex-col border-l border-(--ui-stroke-secondary)',
+            style: { paddingLeft: '12px' },
+            children: [
+              // 背景图案与聊天背景按官方口径各自独立，不再互斥：
+              // 官方 overview 的「背景图案」看 ownsArtwork（仅默认主题），
+              // 高级页的「聊天背景」无条件（appearance-settings.tsx:1383）。
+              shellPortal && ownsArtwork && secArtwork,
+              secBackdrop,
+              jsx(SectionDivider, {}),
+              secBubble,
+              secTranslucency,
               jsx(SectionDivider, {}),
               // 自建功能：与官方项以分隔线分开
               ...(shellPortal ? [secFont, secPaper, secPolish, secComposerWidth, secLogo] : [secFont, secPaper]),
