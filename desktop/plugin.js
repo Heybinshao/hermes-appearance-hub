@@ -44,9 +44,9 @@ export const LOCALES = {
     backdrop: { title: 'Chat Backdrop', desc: 'The faint statue image behind the conversation.', off: 'Off', on: 'On' },
     artwork: {
       title: 'Backdrop Art', desc: 'Theme artwork behind the redesigned desktop (Hermes Portal theme).', off: 'Off', on: 'On',
-      rotate: 'Rotate'
+      rotate: 'Rotate', rotateNote: 'Rotating swaps the picture on the next launch, not right away.', faint: 'Very faint'
     },
-    portal: { title: 'Interface', desc: 'Switch between the redesigned Portal desktop and the classic desktop.', classic: 'Classic', portal: 'New', unavailable: 'Needs a newer Hermes Desktop — nothing is broken' },
+    portal: { title: 'Redesigned interface', desc: 'Uses the new navigation, sidebar and conversation layout. Turn off to return to the classic interface.', classic: 'Classic', portal: 'New', unavailable: 'Needs a newer Hermes Desktop — nothing is broken' },
     accent: {
       title: 'Accent', desc: 'Brand accent colour for the redesigned desktop.',
       colors: { blue: 'Blue', violet: 'Violet', pink: 'Pink', red: 'Red', orange: 'Orange', yellow: 'Yellow', green: 'Green', cyan: 'Cyan' }
@@ -54,6 +54,10 @@ export const LOCALES = {
     spacing: { title: 'Spacing', desc: 'How much room rows take in lists and the sidebar.', comfortable: 'Comfortable', compact: 'Compact' },
     readingWidth: { title: 'Reading Width', desc: 'How wide chat messages and the composer stretch on large monitors.', comfortable: 'Normal', wide: 'Wide', full: 'Full' },
     interfaceMode: { title: 'Interface Mode', desc: 'Simple keeps only the conversation; Developer shows full panels and tools.', simple: 'Simple', advanced: 'Developer' },
+    composerWidth: {
+      title: 'New chat width', desc: 'Widens the centered composer on a new chat only. Once a conversation starts, width follows Reading width.',
+      comfortable: 'Normal', wide: 'Wide', wider: 'Wider', full: 'Full'
+    },
     polish: { title: 'Composer Polish', desc: 'Drops the line along the bottom of the new desktop composer and rounds its bottom corners. Off leaves the stock look untouched.', off: 'Off', on: 'On' },
     logo: { title: 'Logo Swap', desc: 'Replaces the wing badge at the top-left with the Hermes app icon (the girl mark). Off leaves the stock badge untouched.', off: 'Off', on: 'On' },
     translucency: {
@@ -66,7 +70,8 @@ export const LOCALES = {
       scopes: { window: 'Whole window', sidebar: 'Sidebar only' }
     },
     intro: {
-      title: 'Intro Splash', desc: 'The wordmark and prompt shown on an empty chat.', off: 'Off', on: 'On',
+      title: 'Welcome screen', desc: 'Wordmark and prompt on an empty chat.', off: 'Off', on: 'On',
+      classicShellTitle: 'Intro Splash', classicShellDesc: 'The logo and prompt shown on an empty chat.',
       native: 'Native', classic: 'Classic', custom: 'Custom',
       classicDesc: 'The original splash: "HERMES AGENT" set in the Collapse Bold display face (font embedded in this plugin).',
       headlinePlaceholder: 'Wordmark, e.g. BINSHAO', taglinePlaceholder: 'Prompt (leave empty to follow native random copy)'
@@ -76,18 +81,26 @@ export const LOCALES = {
       toolView: 'Tool Call Display', toolViewDesc: 'Product hides raw tool payloads; Technical shows full input/output.', product: 'Product', technical: 'Technical',
       hideDiffs: 'Hide Code Diffs', hideDiffsDesc: 'Show file edits as a one-line summary of lines added and removed.',
       reasoning: 'Collapse Thinking by Default', reasoningDesc: 'Keep streamed reasoning available without expanding it until you open it.',
-      timeline: 'Thread Timeline', timelineDesc: 'Navigation bars along the right edge of a conversation.',
+      timeline: 'Thread timeline', timelineDesc: 'Navigation bars along the right edge of a conversation.',
+      classicTimeline: 'Hide thread timeline bars', classicTimelineDesc: 'Hide the navigation bars along the right edge of each conversation.',
       embeds: 'Inline Embeds', embedsDesc: 'Rich previews from third-party sites (YouTube, X, …). Ask shows a placeholder; Always auto-loads; Off keeps plain links.', ask: 'Ask', always: 'Always', offEmbed: 'Off',
       reactions: 'Message Reactions', reactionsDesc: 'Emoji tapbacks on messages, both ways.',
-      vibeHearts: 'Vibe Hearts', vibeHeartsDesc: 'Floating hearts when you say thanks.',
+      vibeHearts: 'Vibe hearts', vibeHeartsDesc: 'Floating hearts when you say thanks.',
+      classicVibeHearts: 'Vibe Hearts',
       popout: 'Floating Composer', popoutDesc: 'Allow dragging the composer out of its dock. Off locks it at the bottom.',
       appActions: 'App Actions', appActionsDesc: 'Where Settings, Layout, and HUD sit in the titlebar. Right leaves room for tabs.', left: 'Left', right: 'Right'
     },
-    textDirection: { title: 'Text Direction', desc: 'Auto follows each paragraph’s first letter. Code stays left-to-right.', auto: 'Auto', ltr: 'LTR', rtl: 'RTL' },
+    textDirection: {
+      title: 'Text direction', desc: 'Auto follows each paragraph’s first letter. Code stays left-to-right.', auto: 'Auto', ltr: 'LTR', rtl: 'RTL',
+      classicTitle: 'Text direction', classicLtr: 'Left-to-right', classicRtl: 'Right-to-left',
+      classicDesc: 'How chat messages and the composer choose their direction. Auto follows the first letter of each paragraph; pick a direction when mixed text lines up the wrong way. Code always stays left-to-right.'
+    },
     desktop: {
       pet: 'Desktop Pet', petDesc: 'Show or hide your floating mascot on screen.', petUnavailable: 'Gateway not connected — open a session first.', petNone: 'No pet installed yet — adopt one in Settings → Appearance → Desktop Pet.',
       pricing: 'Model Pricing', pricingDesc: 'Show per-million-token prices in the model picker.',
-      tips: 'Tips & Tours', tipsDesc: 'In-app tips and guided feature tours.',
+      tips: 'Tips & guided tours', tipsDesc: 'Occasional hints as you get familiar with the app. Turns off after 30 days.',
+      classicTips: 'In-App Tips', classicTipsDesc: 'Occasional hints from the app and Hermes. Each tip appears once. Turns off automatically after your first 30 days; you can turn it back on.',
+      classicTours: 'Guided Tours', classicToursDesc: 'Let Hermes spotlight each step as it guides you through the app. Turns off automatically after your first 30 days; you can turn it back on.',
       keepAwake: 'Keep Awake', keepAwakeDesc: 'Stop the computer from sleeping during long runs.', keepAwakeOff: 'Off', keepAwakeWorking: 'Working', keepAwakeAlways: 'Always',
       tray: 'Minimize to Tray', trayDesc: 'Keep Hermes running in the system tray when closing the window.'
     },
@@ -117,10 +130,10 @@ export const LOCALES = {
     bubble: { title: '消息气泡', desc: '你自己的消息有多透明。0 为不透明，100 时只保留边框。' },
     backdrop: { title: '聊天背景', desc: '对话后方那张淡淡的雕像图片', off: '关', on: '开' },
     artwork: {
-      title: '背景画', desc: '全新界面默认主题背后的艺术插画；开启后可轮换或指定单幅画面。', off: '关', on: '开',
-      rotate: '轮换'
+      title: '背景图案', desc: '在应用背景中显示图案；轮换会在每次启动时换一张。', off: '关', on: '开',
+      rotate: '轮换', rotateNote: '轮换在下次启动才换图，点了当场不变。', faint: '极淡'
     },
-    portal: { title: '界面切换', desc: '在全新界面（Portal 新导航、侧边栏和对话布局）与经典界面之间切换。', classic: '经典', portal: '全新', unavailable: '需搭载新版桌面端 — 非故障' },
+    portal: { title: '全新界面', desc: '使用全新的导航、侧边栏和对话布局。关闭后恢复经典界面。', classic: '经典', portal: '全新', unavailable: '需搭载新版桌面端 — 非故障' },
     accent: {
       title: '强调色', desc: '全新界面的品牌强调色（8 色可选，即时生效）。',
       colors: { blue: '蓝', violet: '紫', pink: '粉', red: '红', orange: '橙', yellow: '黄', green: '绿', cyan: '青' }
@@ -128,6 +141,10 @@ export const LOCALES = {
     spacing: { title: '间距', desc: '列表和侧边栏中每行占用的空间。', comfortable: '舒适', compact: '紧凑' },
     readingWidth: { title: '阅读宽度', desc: '在大屏幕上对话消息与输入框可展开的宽度。', comfortable: '舒适', wide: '宽屏', full: '全宽' },
     interfaceMode: { title: '界面模式', desc: '简洁模式专注对话，隐藏状态栏与开发工具；开发者模式保留全部面板与控制。', simple: '简洁', advanced: '开发者' },
+    composerWidth: {
+      title: '新建会话输入框宽度', desc: '只加宽新建会话时居中的输入框。进入对话后宽度由「阅读宽度」决定。',
+      comfortable: '标准', wide: '宽', wider: '更宽', full: '全宽'
+    },
     polish: { title: '输入框优化', desc: '收掉新桌面输入框底部的横线、把底部改成圆角；关掉即完全回到官方原样。', off: '关', on: '开' },
     logo: { title: 'Logo 替换', desc: '把左上角那个蓝底翅膀徽标换成 Hermes 的应用图标（女孩头像）；关掉即官方原样。', off: '关', on: '开' },
     translucency: {
@@ -140,7 +157,9 @@ export const LOCALES = {
       scopes: { window: '整个窗口', sidebar: '仅侧边栏' }
     },
     intro: {
-      title: '开场标识', desc: '空白对话中显示的字标和提示语', off: '关', on: '开',
+      title: '欢迎界面', desc: '空白对话中的标志和提示。', off: '关', on: '开',
+      // 经典界面官方名（zh.ts:824）
+      classicShellTitle: '开场标识', classicShellDesc: '空白对话中显示的字标和提示语',
       native: '原生文案', classic: '经典字标', custom: '自定义',
       classicDesc: '官方旧版样式：「HERMES AGENT」以 Collapse Bold 显示字体呈现（字体文件已内嵌本插件，离线可用）。',
       headlinePlaceholder: '字标，如 BINSHAO', taglinePlaceholder: '提示语（留空跟随原生随机文案）'
@@ -151,17 +170,29 @@ export const LOCALES = {
       hideDiffs: '隐藏代码差异', hideDiffsDesc: '将文件编辑显示为新增和删除行数的一行摘要。',
       reasoning: '默认折叠推理过程', reasoningDesc: '保留流式推理内容，但在你打开前保持折叠。',
       timeline: '对话时间线', timelineDesc: '对话右侧边缘的导航条。',
+      // 经典界面官方名（zh.ts:764）：隐藏语义
+      classicTimeline: '隐藏对话时间线条', classicTimelineDesc: '隐藏每个对话右侧边缘的导航条。',
       embeds: '内嵌预览', embedsDesc: '富预览会从第三方网站（YouTube、X 等）加载。询问显示占位符；总是自动加载；关闭保留纯链接。', ask: '询问', always: '总是', offEmbed: '关闭',
       reactions: '消息回应', reactionsDesc: '双向的 iMessage 风格消息表情回应。',
       vibeHearts: '爱心特效', vibeHeartsDesc: '对话中道谢时飘出浮空爱心。',
+      // 经典界面官方名（zh.ts:839）
+      classicVibeHearts: '心情爱心',
       popout: '悬浮输入框', popoutDesc: '允许将输入框拖出底部停靠区。关闭后，输入框会锁定在底部。',
       appActions: '应用操作', appActionsDesc: '设置、布局和 HUD 放在标题栏左侧还是右侧。选右侧可给标签留出左边空间。', left: '左侧', right: '右侧'
     },
-    textDirection: { title: '文字方向', desc: '自动会依据每段的第一个字母；代码始终保持从左到右。', auto: '自动', ltr: '左到右', rtl: '右到左' },
+    textDirection: {
+      title: '文字方向', desc: '自动会依据每段的第一个字母；代码始终保持从左到右。', auto: '自动', ltr: '左到右', rtl: '右到左',
+      // 经典界面官方名（zh.ts:820/823）：全新界面用上面这套（advanced-copy.ts:147）
+      classicTitle: '文本方向', classicLtr: '从左到右', classicRtl: '从右到左',
+      classicDesc: '设置聊天消息和输入框的文字方向。“自动”根据每段的第一个字母判断；混合文本排列不对时，可手动选择方向。代码始终从左到右显示。'
+    },
     desktop: {
       pet: '桌面宠物', petDesc: '控制屏幕浮空小宠物的显示与隐藏（按当前 profile 生效）。', petUnavailable: '网关未就绪，暂不可切换宠物。', petNone: '尚未领养宠物，请先到「设置 → 外观 → 桌面宠物」挑选一只。',
       pricing: '模型价格', pricingDesc: '在模型选择器中显示每百万 token 的参考价格。',
-      tips: '提示与引导', tipsDesc: '应用内小贴士与交互式功能引导。',
+      tips: '提示与引导导览', tipsDesc: '在熟悉应用时偶尔显示提示。30 天后自动关闭。',
+      // 经典界面官方拆成两行（zh.ts:832/836）
+      classicTips: '应用内提示', classicTipsDesc: '偶尔显示来自应用和 Hermes 的提示，每条提示只出现一次。开始使用满30天后自动关闭，你可以重新开启。',
+      classicTours: '引导导览', classicToursDesc: '让 Hermes 逐步高亮每个位置，带你熟悉应用。开始使用满30天后自动关闭，你可以重新开启。',
       keepAwake: '保持电脑唤醒', keepAwakeDesc: '在长时间任务运行期间阻止电脑自动休眠。', keepAwakeOff: '关闭', keepAwakeWorking: '工作中', keepAwakeAlways: '始终',
       tray: '最小化到托盘', trayDesc: '关闭窗口时让 Hermes 留在系统托盘继续运行。'
     },
@@ -191,10 +222,10 @@ export const LOCALES = {
     bubble: { title: '訊息氣泡', desc: '你自己的訊息有多透明。0 為不透明，100 時只保留邊框。' },
     backdrop: { title: '聊天背景', desc: '對話後方那張淡淡的雕像圖片。', off: '關閉', on: '開啟' },
     artwork: {
-      title: '背景畫', desc: '全新介面預設主題背後的藝術插畫；開啟後可輪換或指定單幅畫面。', off: '關閉', on: '開啟',
-      rotate: '輪換'
+      title: '背景圖案', desc: '在應用程式背景中顯示圖案；輪換會在每次啟動時換一張。', off: '關閉', on: '開啟',
+      rotate: '輪換', rotateNote: '輪換在下次啟動才換圖，點了當場不變。', faint: '極淡'
     },
-    portal: { title: '介面切換', desc: '在全新介面（Portal 新導覽、側邊欄與對話版面）與經典介面之間切換。', classic: '經典', portal: '全新', unavailable: '需搭載新版桌面端 — 非故障' },
+    portal: { title: '全新介面', desc: '使用全新的導覽、側邊欄和對話版面。關閉後恢復經典介面。', classic: '經典', portal: '全新', unavailable: '需搭載新版桌面端 — 非故障' },
     accent: {
       title: '強調色', desc: '全新介面的品牌強調色（8 色可選，即時生效）。',
       colors: { blue: '藍', violet: '紫', pink: '粉', red: '紅', orange: '橙', yellow: '黃', green: '綠', cyan: '青' }
@@ -202,6 +233,10 @@ export const LOCALES = {
     spacing: { title: '間距', desc: '清單和側邊欄中每列佔用的空間。', comfortable: '舒適', compact: '緊湊' },
     readingWidth: { title: '閱讀寬度', desc: '在大螢幕上對話訊息與輸入框可展開的寬度。', comfortable: '舒適', wide: '寬螢幕', full: '全寬' },
     interfaceMode: { title: '介面模式', desc: '簡潔模式專注對話，隱藏狀態列與開發工具；開發者模式保留全部面板與控制。', simple: '簡潔', advanced: '開發者' },
+    composerWidth: {
+      title: '新建對話輸入框寬度', desc: '只加寬新建對話時居中的輸入框。進入對話後寬度由「閱讀寬度」決定。',
+      comfortable: '標準', wide: '寬', wider: '更寬', full: '全寬'
+    },
     polish: { title: '輸入框優化', desc: '收掉新桌面輸入框底部的橫線、把底部改成圓角；關閉即完全回到官方原樣。', off: '關閉', on: '開啟' },
     logo: { title: 'Logo 替換', desc: '把左上角那個藍底翅膀徽標換成 Hermes 的應用程式圖示（女孩頭像）；關閉即官方原樣。', off: '關閉', on: '開啟' },
     translucency: {
@@ -214,7 +249,9 @@ export const LOCALES = {
       scopes: { window: '整個視窗', sidebar: '僅側邊欄' }
     },
     intro: {
-      title: '開場標識', desc: '空白對話中顯示的字標和提示語。', off: '關閉', on: '開啟',
+      title: '歡迎介面', desc: '空白對話中的標誌和提示。', off: '關閉', on: '開啟',
+      // 經典介面官方名
+      classicShellTitle: '開場標識', classicShellDesc: '空白對話中顯示的字標和提示語。',
       native: '原生文案', classic: '經典字標', custom: '自訂',
       classicDesc: '官方舊版樣式：「HERMES AGENT」以 Collapse Bold 顯示字體呈現（字體檔案已內嵌本外掛，離線可用）。',
       headlinePlaceholder: '字標，例如 BINSHAO', taglinePlaceholder: '提示語（留空跟隨原生隨機文案）'
@@ -225,17 +262,25 @@ export const LOCALES = {
       hideDiffs: '隱藏程式碼差異', hideDiffsDesc: '將檔案編輯顯示為新增與刪除行數的一行摘要。',
       reasoning: '預設摺疊推理過程', reasoningDesc: '保留串流推理內容，但在您開啟前維持摺疊。',
       timeline: '對話時間軸', timelineDesc: '對話右側邊緣的導覽列。',
+      classicTimeline: '隱藏對話時間軸線', classicTimelineDesc: '隱藏每個對話右側邊緣的導覽列。',
       embeds: '內嵌預覽', embedsDesc: '豐富預覽會從第三方網站（YouTube、X 等）載入。詢問會在你允許前顯示佔位符；一律會自動載入；關閉則保留純連結。', ask: '詢問', always: '一律', offEmbed: '關閉',
       reactions: '訊息回應', reactionsDesc: '雙向的訊息表情回應。',
       vibeHearts: '愛心特效', vibeHeartsDesc: '道謝時飄出浮空愛心。',
+      classicVibeHearts: '心情愛心',
       popout: '懸浮輸入框', popoutDesc: '允許將輸入框拖出底部停靠區。關閉後，輸入框會鎖定在底部。',
       appActions: '應用操作', appActionsDesc: '設定、版面與 HUD 放在標題列左側或右側。選右側可把左側留給分頁。', left: '左側', right: '右側'
     },
-    textDirection: { title: '文字方向', desc: '自動會依據每段的第一個字母；程式碼一律由左至右。', auto: '自動', ltr: '左到右', rtl: '右到左' },
+    textDirection: {
+      title: '文字方向', desc: '自動會依據每段的第一個字母；程式碼一律由左至右。', auto: '自動', ltr: '左到右', rtl: '右到左',
+      classicTitle: '文字方向', classicLtr: '由左至右', classicRtl: '由右至左',
+      classicDesc: '設定聊天訊息與輸入框的文字方向。「自動」依每段第一個字母判斷；混合文字排列不對時可手動選擇。程式碼一律由左至右顯示。'
+    },
     desktop: {
       pet: '桌面寵物', petDesc: '控制螢幕浮空小寵物的顯示與隱藏（依目前 profile 生效）。', petUnavailable: '閘道未就緒，暫不可切換寵物。', petNone: '尚未領養寵物，請先至「設定 → 外觀 → 桌面寵物」挑選一隻。',
       pricing: '模型價格', pricingDesc: '在模型選擇器中顯示每百萬 token 的參考價格。',
-      tips: '提示與導覽', tipsDesc: '應用程式內小提示與互動式功能導覽。',
+      tips: '提示與導覽', tipsDesc: '熟悉應用程式時偶爾顯示提示。30 天後自動關閉。',
+      classicTips: '應用程式內提示', classicTipsDesc: '偶爾顯示來自應用程式和 Hermes 的提示，每則提示只出現一次。開始使用滿 30 天後自動關閉，你可以重新開啟。',
+      classicTours: '引導導覽', classicToursDesc: '讓 Hermes 逐步標示每個位置，帶你熟悉應用程式。開始使用滿 30 天後自動關閉，你可以重新開啟。',
       keepAwake: '保持電腦喚醒', keepAwakeDesc: '在長時間任務執行期間阻止電腦自動休眠。', keepAwakeOff: '關閉', keepAwakeWorking: '工作中', keepAwakeAlways: '一律',
       tray: '最小化至系統列', trayDesc: '關閉視窗時讓 Hermes 留在系統列繼續執行。'
     },
@@ -852,6 +897,102 @@ function injectComposerPolish() {
 
 function removeComposerPolish() {
   const el = document.getElementById(POLISH_STYLE_ID)
+  if (el) el.remove()
+}
+
+// ── 输入框宽度（自建功能，只作用于新建会话的居中输入框）──────────────
+// 官方新会话输入框宽度 = --portal-landing-composer-width（tokens/space.css 的
+// --portal-column-landing: 40rem，经 app/chat/stage.css 的
+// [data-chat-landing='true'] 规则生效）。本项只在 landing 态改写这个变量；
+// 进入对话后宽度由官方「阅读宽度」(--portal-column-conversation) 决定，不受影响。
+// 默认档 = 不注入任何样式（官方 40rem 原样）。
+const COMPOSER_WIDTH_KEY = 'composerWidth.landing'
+const COMPOSER_WIDTH_STYLE_ID = ID + '-composer-width'
+const COMPOSER_WIDTH_VALUES = { comfortable: '', wide: '48rem', wider: '56rem', full: '60rem' }
+const COMPOSER_WIDTH_OPTIONS = [
+  { id: 'comfortable', labelKey: 'composerWidth.comfortable' },
+  { id: 'wide', labelKey: 'composerWidth.wide' },
+  { id: 'wider', labelKey: 'composerWidth.wider' },
+  { id: 'full', labelKey: 'composerWidth.full' }
+]
+
+function readComposerWidth() {
+  const v = ctxRef ? ctxRef.storage.get(COMPOSER_WIDTH_KEY, 'comfortable') : 'comfortable'
+  return COMPOSER_WIDTH_VALUES.hasOwnProperty(v) ? v : 'comfortable'
+}
+
+function writeComposerWidth(value) {
+  if (ctxRef) ctxRef.storage.set(COMPOSER_WIDTH_KEY, value)
+}
+
+function composerWidthCss(value) {
+  const w = COMPOSER_WIDTH_VALUES[value]
+  if (!w) return ''
+  return ":root[data-shell='portal'] [data-chat-surface][data-chat-landing='true']{--portal-landing-composer-width:" + w + '}'
+}
+
+function applyComposerWidth(value) {
+  const css = composerWidthCss(value)
+  let el = document.getElementById(COMPOSER_WIDTH_STYLE_ID)
+  if (!css) {
+    if (el) el.remove()
+    return
+  }
+  if (!el) {
+    el = document.createElement('style')
+    el.id = COMPOSER_WIDTH_STYLE_ID
+    document.head.appendChild(el)
+  }
+  el.textContent = css
+}
+
+function removeComposerWidth() {
+  const el = document.getElementById(COMPOSER_WIDTH_STYLE_ID)
+  if (el) el.remove()
+}
+
+// ── 面板控件配色（仅全新界面）───────────────────────────────────────
+// 根因：SDK 的 SegmentedControl 用 bg-(--ui-bg-tertiary) 做轨道、选中态
+// bg-background shadow-sm（白色药丸）；而 --ui-accent 是经典主题的中景色，
+// 不是 portal 的品牌色。官方 portal 的分段控件样式全部限定在 [data-page-surface]
+// 下（portal-controls.css:298 起），本面板挂在 [data-slot='dropdown-menu-content']，
+// 一条都匹配不到 —— 这就是「选中高亮不跟新主题」的原因。
+// 这里只补配色，不改变控件形态（保留现有两档「关/开」分段样式）。
+// 选择器带 [data-shell='portal']，经典界面零影响。
+const PANEL_STYLE_ID = ID + '-panel-style'
+const PANEL_CSS =
+  ":root[data-shell='portal'] .hub-appearance-panel [data-slot='segmented-control']{" +
+    'background-color:var(--portal-surface-field);' +
+    'box-shadow:inset 0 0 0 1px var(--portal-stroke-field);' +
+  '}' +
+  ":root[data-shell='portal'] .hub-appearance-panel [data-slot='segmented-control'] > button{" +
+    'color:var(--ui-text-secondary);' +
+  '}' +
+  ":root[data-shell='portal'] .hub-appearance-panel [data-slot='segmented-control'] > button:hover:not([aria-pressed='true']):not(:disabled){" +
+    'background-color:var(--portal-surface-control);color:var(--ui-text-primary);' +
+  '}' +
+  ":root[data-shell='portal'] .hub-appearance-panel [data-slot='segmented-control'] > button[aria-pressed='true']{" +
+    'background-color:var(--portal-surface-brand-selected);' +
+    'box-shadow:inset 0 0 0 0.5px var(--portal-text-brand);' +
+    'color:var(--ui-text-primary);' +
+  '}' +
+  // 行悬停也跟随 portal 的浮层悬停色，而不是经典主题的 chrome-action-hover
+  ":root[data-shell='portal'] .hub-appearance-panel [class*='hover:bg-(--chrome-action-hover)']:hover{" +
+    'background-color:var(--portal-surface-floating-hover);' +
+  '}'
+
+function injectPanelStyle() {
+  let el = document.getElementById(PANEL_STYLE_ID)
+  if (!el) {
+    el = document.createElement('style')
+    el.id = PANEL_STYLE_ID
+    document.head.appendChild(el)
+  }
+  el.textContent = PANEL_CSS
+}
+
+function removePanelStyle() {
+  const el = document.getElementById(PANEL_STYLE_ID)
   if (el) el.remove()
 }
 
@@ -2236,6 +2377,14 @@ function AppearancePanel() {
   const [backdrop, setBackdropState] = useState(() => readBackdrop())
   // 全新界面与 Portal 专属外观项（共享偏好桥驱动，实时+跨窗口）
   const [shellPortal, setShellPortalState] = useState(() => readShellPortal())
+  // 壳感知取词：官方在经典界面与全新界面用的是两套中文名（经典走 i18n/zh.ts，
+  // 全新界面走 appearance-advanced-copy.ts / appearance-overview-copy.ts）。
+  // key 传「经典侧」的别名键，当前是全新界面就用默认键，经典界面才用别名。
+  const tShell = (key, classicKey) => {
+    if (shellPortal) return t(key)
+    const v = t(classicKey)
+    return v === classicKey ? t(key) : v
+  }
   const [portalAccent, setPortalAccentState] = useState(() => readPortalAccent())
   const [portalDensity, setPortalDensityState] = useState(() => readPortalDensity())
   const [portalWidth, setPortalWidthState] = useState(() => readPortalWidth())
@@ -2434,6 +2583,7 @@ function AppearancePanel() {
   const [font, setFont] = useState(() => ctxRef.storage.get(FONT_KEY, false))
   // 输入框优化：自建功能开关，默认关；关着时页面里没有任何插件样式
   const [composerPolish, setComposerPolishState] = useState(() => ctxRef.storage.get(POLISH_KEY, false))
+  const [composerWidth, setComposerWidthState] = useState(() => readComposerWidth())
   // Logo 替换：自建功能开关，默认关
   const [logoSwap, setLogoSwapState] = useState(() => ctxRef.storage.get(LOGO_KEY, false))
   const [zoom, setZoomState] = useState(() => '90')
@@ -2629,6 +2779,13 @@ function AppearancePanel() {
     ctxRef.storage.set(LOGO_KEY, on)
     if (on) injectLogoSwap()
     else removeLogoSwap()
+    haptic('tap')
+  }
+
+  const changeComposerWidth = (value) => {
+    setComposerWidthState(value)
+    writeComposerWidth(value)
+    applyComposerWidth(value)
     haptic('tap')
   }
 
@@ -2912,18 +3069,21 @@ function AppearancePanel() {
       portalArtworkOn &&
         jsx('div', {
           style: { display: 'flex', flexWrap: 'wrap', gap: '4px' },
-          children: [{ id: 'rotate', label: t('artwork.rotate') }, ...modeArtworks].map((art) => {
+          children: [{ id: 'rotate', label: t('artwork.rotate'), note: t('artwork.rotateNote') }, ...modeArtworks].map((art) => {
             const active = portalArtworkChoice === art.id
+            // Vanilla 在亮色下是官方标注的「极淡水印」（5% 可见度），单独标出来
+            const isFaint = art.id === 'vanilla'
             return jsx('button', {
               type: 'button',
               onClick: () => pickPortalArtwork(art.id),
+              title: art.note || undefined,
               style: { padding: '2px 7px' },
               className:
                 'rounded-md border text-[0.625rem] leading-tight transition-colors ' +
                 (active
                   ? 'border-(--ui-accent) bg-(--ui-control-active-background) font-medium text-(--ui-text-primary)'
                   : 'border-(--ui-stroke-secondary) text-(--ui-text-secondary) hover:bg-(--chrome-action-hover)'),
-              children: art.label
+              children: isFaint ? art.label + ' · ' + t('artwork.faint') : art.label
             }, art.id)
           })
         })
@@ -2940,8 +3100,16 @@ function AppearancePanel() {
   })
 
   const secTextDirection = jsx(BehaviorRow, {
-    title: t('textDirection.title'),
-    options: TEXT_DIR_OPTIONS.map((o) => ({ ...o, label: label(o) })),
+    title: tShell('textDirection.title', 'textDirection.classicTitle'),
+    options: TEXT_DIR_OPTIONS.map((o) => ({
+      ...o,
+      label:
+        o.id === 'ltr'
+          ? tShell('textDirection.ltr', 'textDirection.classicLtr')
+          : o.id === 'rtl'
+            ? tShell('textDirection.rtl', 'textDirection.classicRtl')
+            : label(o)
+    })),
     value: textDirection,
     onChange: changeTextDirection,
     stacked: stackedLayout,
@@ -3041,7 +3209,7 @@ function AppearancePanel() {
       })
 
   const secTimeline = jsx(BehaviorRow, {
-    title: t('behavior.timeline'),
+    title: tShell('behavior.timeline', 'behavior.classicTimeline'),
     options: [
       { id: 'off', label: t('intro.off') },
       { id: 'on', label: t('intro.on') }
@@ -3078,7 +3246,7 @@ function AppearancePanel() {
       })
 
   const secVibeHearts = jsx(BehaviorRow, {
-        title: t('behavior.vibeHearts'),
+        title: tShell('behavior.vibeHearts', 'behavior.classicVibeHearts'),
         options: [
           { id: 'off', label: t('intro.off') },
           { id: 'on', label: t('intro.on') }
@@ -3296,7 +3464,7 @@ function AppearancePanel() {
       jsxs('div', {
         className: 'flex items-center gap-2.5',
         children: [
-          jsx('div', { className: 'min-w-0 flex-1 text-[0.75rem] leading-tight', children: t('intro.title') }),
+          jsx('div', { className: 'min-w-0 flex-1 text-[0.75rem] leading-tight', children: tShell('intro.title', 'intro.classicShellTitle') }),
           jsx(SegmentedControl, {
             options: [
               { id: 'off', label: t('intro.off') },
@@ -3364,6 +3532,15 @@ function AppearancePanel() {
     onEnter: () => hover('polish.desc')
   })
 
+  const secComposerWidth = shellPortal && jsx(BehaviorRow, {
+    title: t('composerWidth.title'),
+    options: COMPOSER_WIDTH_OPTIONS.map((o) => ({ ...o, label: label(o) })),
+    value: composerWidth,
+    onChange: changeComposerWidth,
+    stacked: stackedLayout,
+    onEnter: () => hover('composerWidth.desc')
+  })
+
   const secLogo = jsx(BehaviorRow, {
     title: t('logo.title'),
     options: [
@@ -3402,16 +3579,52 @@ function AppearancePanel() {
         onEnter: () => hover('desktop.pricingDesc')
       })
 
-  const secTips = jsx(BehaviorRow, {
+  // 提示与导览：官方两壳不同。全新界面是一行「提示与引导导览」，
+  // 一个开关同时写 tips 和 tours 两个键（appearance-overview.tsx:120 原文
+  // checked={tipsEnabled || toursEnabled}）；经典界面拆成「应用内提示」+
+  // 「引导导览」两行，两键分别读写（zh.ts:832/836）。
+  const secTips = shellPortal
+    ? jsx(BehaviorRow, {
         title: t('desktop.tips'),
         options: [
           { id: 'off', label: t('intro.off') },
           { id: 'on', label: t('intro.on') }
         ],
-        value: tipsEnabled ? 'on' : 'off',
-        onChange: (id) => changeTipsEnabled(id === 'on'),
+        value: tipsEnabled || toursEnabled ? 'on' : 'off',
+        onChange: (id) => {
+          const on = id === 'on'
+          changeTipsEnabled(on)
+          changeToursEnabled(on)
+        },
         stacked: stackedLayout,
         onEnter: () => hover('desktop.tipsDesc')
+      })
+    : jsxs('div', {
+        className: 'flex flex-col',
+        children: [
+          jsx(BehaviorRow, {
+            title: t('desktop.classicTips'),
+            options: [
+              { id: 'off', label: t('intro.off') },
+              { id: 'on', label: t('intro.on') }
+            ],
+            value: tipsEnabled ? 'on' : 'off',
+            onChange: (id) => changeTipsEnabled(id === 'on'),
+            stacked: stackedLayout,
+            onEnter: () => hover('desktop.classicTipsDesc')
+          }),
+          jsx(BehaviorRow, {
+            title: t('desktop.classicTours'),
+            options: [
+              { id: 'off', label: t('intro.off') },
+              { id: 'on', label: t('intro.on') }
+            ],
+            value: toursEnabled ? 'on' : 'off',
+            onChange: (id) => changeToursEnabled(id === 'on'),
+            stacked: stackedLayout,
+            onEnter: () => hover('desktop.classicToursDesc')
+          })
+        ]
       })
 
   const secKeepAwake = keepAwakeSupported() && jsx(BehaviorRow, {
@@ -3488,10 +3701,11 @@ function AppearancePanel() {
     })
   })
 
-  // 两栏宽版平铺（54rem = 864px，无滚动条；主题 4×4 每格 ~95px 全名不截断；
-  // 每列「短开关在上 → 多档/复合块在下」，窗口透明常驻不跳动，开场标识锚定右下角）
+  // 两栏平衡：左列放「外观 + 布局」的重块（主题网格、强调色、背景图案胶囊），
+  // 右列放「对话 + 设备 + 自建」的轻行（单行开关、滑杆）。
+  // 主题网格 4×4 约 220px，左列天然更高，所以单行项尽量往右列挪。
   return jsxs('div', {
-    className: 'flex flex-col p-3',
+    className: 'hub-appearance-panel flex flex-col p-3',
     style: {
       width: 'min(54rem, calc(100vw - 24px))',
       opacity: peeking ? 0.25 : 1,
@@ -3500,9 +3714,9 @@ function AppearancePanel() {
     children: [
       secTitle,
       jsxs('div', {
-        className: 'flex flex-row',
+        className: 'flex flex-row items-start',
         children: [
-          // 左列：主题(4×4全名) + [强调色] ｜ 2档短开关（规整排列）｜ 3档及长选项自然落在下方
+          // ── 左列：外观（主题/强调色/背景）→ 布局（间距/阅读宽度/界面模式）──
           jsxs('div', {
             className: 'flex min-w-0 flex-1 flex-col',
             style: { paddingRight: '12px' },
@@ -3510,9 +3724,27 @@ function AppearancePanel() {
               secTheme,
               shellPortal && secAccent,
               jsx(SectionDivider, {}),
+              // 背景图案与聊天背景按官方口径各自独立，不再互斥：
+              // 官方 overview 的「背景图案」看 ownsArtwork（仅默认主题），
+              // 高级页的「聊天背景」无条件（appearance-settings.tsx:1383）。
+              shellPortal && ownsArtwork && secArtwork,
+              secBackdrop,
+              jsx(SectionDivider, {}),
               ...(shellPortal
-                ? [secPortalSpacing, !ownsArtwork && secBackdrop, secInterfaceMode, secPolish, secLogo]
-                : [secBackdrop, secInterfaceMode, secAppActions, secPopout]),
+                ? [secPortalSpacing, secReadingWidth, secInterfaceMode]
+                : [secInterfaceMode, secAppActions, secPopout, secTabStrip, secDensity]),
+              secTextDirection,
+              secEmbeds
+            ]
+          }),
+          // ── 右列：对话显示 → 桌面体验 → 自建功能 → 缩放 + 欢迎界面 ──
+          jsxs('div', {
+            className: 'flex min-w-0 flex-1 flex-col border-l border-(--ui-stroke-secondary)',
+            style: { paddingLeft: '12px' },
+            children: [
+              secBubble,
+              secTranslucency,
+              jsx(SectionDivider, {}),
               secToolView,
               secHideDiffs,
               secReasoning,
@@ -3520,37 +3752,22 @@ function AppearancePanel() {
               secReactions,
               secVibeHearts,
               jsx(SectionDivider, {}),
-              ...(shellPortal
-                ? [secReadingWidth, secTextDirection, secEmbeds, secKeepAwake, ownsArtwork && secArtwork]
-                : [secTextDirection, secEmbeds, secKeepAwake, secTabStrip, secDensity])
-            ]
-          }),
-          // 右列：轻量开关与气泡滑杆在上 ｜ 复合多行块（窗口透明常驻不跳动 / 纸纹模拟）｜ 开场标识稳居右下角
-          jsxs('div', {
-            className: 'flex min-w-0 flex-1 flex-col border-l border-(--ui-stroke-secondary)',
-            style: { paddingLeft: '12px' },
-            children: [
-              secBubble,
-              secFont,
               secPet,
               secModelPricing,
               secTips,
+              secKeepAwake,
               secTray,
               jsx(SectionDivider, {}),
-              secTranslucency,
-              secPaper,
-              jsxs('div', {
-                style: { marginTop: 'auto' },
-                children: [
-                  jsx(SectionDivider, {}),
-                  secIntro
-                ]
-              })
+              // 自建功能：与官方项以分隔线分开
+              ...(shellPortal ? [secFont, secPaper, secPolish, secComposerWidth, secLogo] : [secFont, secPaper]),
+              jsx(SectionDivider, {}),
+              // 欢迎界面 + 缩放接在末尾（去掉紧贴底部的 marginTop:auto）
+              secIntro,
+              secScale
             ]
           })
         ]
       }),
-      secScale,
       secFooter
     ]
   })
@@ -3589,6 +3806,10 @@ export default {
       if (ctx.storage.get(POLISH_KEY, false)) injectComposerPolish()
       // Logo 替换：默认关；开着才挂样式
       if (ctx.storage.get(LOGO_KEY, false)) injectLogoSwap()
+      // 面板控件配色（仅全新界面）：官方 portal 分段控件样式只挂在 [data-page-surface] 下
+      injectPanelStyle()
+      // 输入框宽度：默认档不注入任何东西
+      applyComposerWidth(readComposerWidth())
       // 官方聊天字体编辑监听常驻：开关开着时官方 inline 变化 → applyFont 让位/恢复
       watchOfficialChatFont()
       // 消息气泡：兜插件重载场景，按官方键恢复 CSS 变量（官方 app 启动已自恢复，幂等）
@@ -3646,7 +3867,9 @@ export default {
         removePaper()
         removeFont()
         removeComposerPolish()
+        removeComposerWidth()
         removeLogoSwap()
+        removePanelStyle()
         unwatchOfficialChatFont()
         resetIntroOnDispose()
         if (typeof zoomUnsubscribeNative === 'function') zoomUnsubscribeNative()
