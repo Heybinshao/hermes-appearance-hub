@@ -3976,7 +3976,7 @@ export default {
       const statusbarData = () => ({
         id: 'hub',
         area: 'statusBar.right',
-        order: 100,
+        order: 120,
         data: {
           id: 'hub',                                    // 必填：右键显隐按此 id 持久化，缺了会存成 null 被过滤
           variant: 'menu',                              // → 核心 DropdownMenu
