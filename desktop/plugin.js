@@ -342,29 +342,31 @@ const INTRO_STYLE_ID = ID + '-intro-style'
 const INTRO_NATIVE_KEY = 'hermes.desktop.intro-splash.v1'  // 只写不改名，与原生设置页保持一致
 
 // ── 纸纹配方（四档直观递增：极轻 → 轻柔 → 适中 → 浓郁）──────────────
-// 亮度矩阵已把彩色噪声压成纯灰（见 makeTexture），所以这里只需管两件事：
-//   gain  = 纹理对比度（纤维的锐利程度）
-//   opacity = 覆盖强度（整体深浅）—— 这是真正决定档位观感的旋钮
-// offset 只用来把暗部压到 0（避免整片灰雾），不承担明暗调节。
-// 实测（浅色 multiply on #fcfcfd / 暗色 screen on #1c1e21，色度恒为 0）：
-//   浅色四档 Δ亮度 2.1% / 3.9% / 5.9% / 8.0%，白纸不发灰
-//   暗色四档 提亮 0.9% / 1.8% / 3.1% / 4.6%，暗底不泛白
+// 纹理由 alpha 承载：RGB 恒定（浅色=黑走 multiply / 暗色=白走 screen），
+// alpha = gain × luma + offset。这样纹理强度只由 alpha 曲线决定，可精确控制，
+// 且天然无色相（实测 chroma ≤1，即亚像素抗锯齿噪声）。
+//   gain  = alpha 曲线的斜率（纤维锐度）
+//   offset = 暗部截断位置（越负 → 可见像素越少越细）
+//   opacity = 覆盖强度（决定档位深浅，主旋钮）
+// 实测（浅色 ink on #fcfcfd / 暗色 white on #1c1e21）：
+//   浅色四档 Δ亮度 0.9% / 1.5% / 2.3% / 3.5%，sd 3.0 / 4.9 / 7.5 / 11.3
+//   暗色四档 提亮 1.0% / 2.0% / 2.9% / 3.7%，sd 2.6 / 5.9 / 8.5 / 11.2
 const PAPER_RECIPE_MIGRATE = { light: 'faint', subtle: 'soft', classic: 'medium', top: 'rich', ground: 'rich' }
 const normalizePaperRecipe = (v, table) => {
   const mapped = PAPER_RECIPE_MIGRATE[v] || v
   return table[mapped] ? mapped : 'faint'
 }
 const DARK_RECIPES = {
-  faint:  { labelKey: 'paper.tiers.faint',  baseFreq: 0.70, octaves: 3, gain: 2.6, offset: -0.90, blur: null, opacity: 0.045 },
-  soft:   { labelKey: 'paper.tiers.soft',   baseFreq: 0.70, octaves: 3, gain: 2.6, offset: -0.90, blur: null, opacity: 0.075 },
-  medium: { labelKey: 'paper.tiers.medium', baseFreq: 0.70, octaves: 3, gain: 2.6, offset: -0.90, blur: null, opacity: 0.110 },
-  rich:   { labelKey: 'paper.tiers.rich',   baseFreq: 0.70, octaves: 3, gain: 2.6, offset: -0.90, blur: null, opacity: 0.160 }
+  faint:  { labelKey: 'paper.tiers.faint',  baseFreq: 0.70, octaves: 3, gain: 2.5, offset: -1.2, blur: null, opacity: 0.08 },
+  soft:   { labelKey: 'paper.tiers.soft',   baseFreq: 0.70, octaves: 3, gain: 2.5, offset: -1.2, blur: null, opacity: 0.18 },
+  medium: { labelKey: 'paper.tiers.medium', baseFreq: 0.70, octaves: 3, gain: 2.5, offset: -1.2, blur: null, opacity: 0.26 },
+  rich:   { labelKey: 'paper.tiers.rich',   baseFreq: 0.70, octaves: 3, gain: 2.5, offset: -1.2, blur: null, opacity: 0.34 }
 }
 const LIGHT_RECIPES = {
-  faint:  { labelKey: 'paper.tiers.faint',  baseFreq: 0.70, octaves: 4, gain: 2.8, offset: -0.30, blur: null, opacity: 0.055 },
-  soft:   { labelKey: 'paper.tiers.soft',   baseFreq: 0.70, octaves: 4, gain: 2.8, offset: -0.30, blur: null, opacity: 0.105 },
-  medium: { labelKey: 'paper.tiers.medium', baseFreq: 0.70, octaves: 4, gain: 2.8, offset: -0.30, blur: null, opacity: 0.160 },
-  rich:   { labelKey: 'paper.tiers.rich',   baseFreq: 0.70, octaves: 4, gain: 2.8, offset: -0.30, blur: null, opacity: 0.215 }
+  faint:  { labelKey: 'paper.tiers.faint',  baseFreq: 0.70, octaves: 4, gain: 2.5, offset: -1.2, blur: null, opacity: 0.08 },
+  soft:   { labelKey: 'paper.tiers.soft',   baseFreq: 0.70, octaves: 4, gain: 2.5, offset: -1.2, blur: null, opacity: 0.13 },
+  medium: { labelKey: 'paper.tiers.medium', baseFreq: 0.70, octaves: 4, gain: 2.5, offset: -1.2, blur: null, opacity: 0.20 },
+  rich:   { labelKey: 'paper.tiers.rich',   baseFreq: 0.70, octaves: 4, gain: 2.5, offset: -1.2, blur: null, opacity: 0.30 }
 }
 const DARK_RECIPE_KEY = 'paper.darkRecipe'
 const LIGHT_RECIPE_KEY = 'paper.lightRecipe'
@@ -707,23 +709,24 @@ let ctxRef = null
 let paperObserver = null
 
 // ── 纸纹 ────────────────────────────────────────────────────────
-// feTurbulence 默认输出彩色噪声（RGB 三通道各自独立），直接拿 gain 逐通道放大
-// 会把颜色一起放大 —— 这就是「浓郁档彩噪很重」的根因（实测 rich 档平均色度 65.6、
-// 最大色度 255，即存在纯饱和色像素）。
-// 纸纹不需要任何色相：用亮度矩阵把三通道压成同一个灰度值再施加 gain/offset，
-// 输出天然 chroma=0，纹理对比度不变（实测 rich 档 220.1 → 226.8）。
+// feTurbulence 默认输出彩色噪声（RGB 三通道各自独立），逐通道乘 gain 会把颜色一起
+// 放大 —— 这就是「浓郁档彩噪很重」的根因（实测旧版 rich 档平均色度 65.6、最大 255，
+// 即存在纯饱和色像素；暗色更重，142.3）。
+// 纸纹不需要任何色相，所以让纹理由 ALPHA 承载、RGB 恒定：
+//   浅色 → RGB=0（黑），配合 multiply 压暗纸面
+//   暗色 → RGB=1（白），配合 screen 提亮
+//   alpha = gain × luma + offset（暗部截断为 0 ⇒ 只剩细纤维，不成灰雾）
+// 这样 chroma 恒为 0（实测 ≤1 的亚像素抗锯齿噪声），且纹理强度只由 alpha 曲线决定，
+// 可以精确调到目标强度，不会出现「改完几乎看不见」。
 const LUMA = [0.2126, 0.7152, 0.0722]
 
-function makeTexture(baseFreq, octaves, gain, offset, blur) {
-  let colorMatrix
-  if (gain != null) {
-    const [r, g, b] = LUMA.map((w) => (gain * w).toFixed(5))
-    // 三行相同：R' = G' = B' = gain * luma + offset ⇒ 纯灰，无色偏
-    const row = `${r} ${g} ${b} 0 ${offset}`
-    colorMatrix = `<feColorMatrix type='matrix' values='${row} ${row} ${row} 0 0 0 1 0'/>`
-  } else {
-    colorMatrix = "<feColorMatrix type='saturate' values='0'/>"
-  }
+function makeTexture(baseFreq, octaves, gain, offset, blur, inkMode) {
+  // inkMode=true（浅色）→ 黑纤维；false（暗色）→ 白纤维
+  const rgb = inkMode ? 0 : 1
+  const [wr, wg, wb] = LUMA.map((w) => (gain * w).toFixed(5))
+  // 前三行：R'=G'=B'=rgb（恒定，无色相）；第四行：A'=gain*luma+offset
+  const colorMatrix =
+    `<feColorMatrix type='matrix' values='0 0 0 0 ${rgb} 0 0 0 0 ${rgb} 0 0 0 0 ${rgb} ${wr} ${wg} ${wb} 0 ${offset}'/>`
   const blurFilter =
     blur != null ? "<feGaussianBlur stdDeviation='" + blur + "'/>" : ''
   const svg =
@@ -748,13 +751,15 @@ function applyPaperMode() {
   if (dark) {
     const key = normalizePaperRecipe(ctxRef ? ctxRef.storage.get(DARK_RECIPE_KEY, 'faint') : 'faint', DARK_RECIPES)
     const r = DARK_RECIPES[key] || DARK_RECIPES.faint
-    layer.style.backgroundImage = makeTexture(r.baseFreq, r.octaves, r.gain, r.offset, r.blur)
+    // 暗色：白色纤维 + screen（inkMode=false）
+    layer.style.backgroundImage = makeTexture(r.baseFreq, r.octaves, r.gain, r.offset, r.blur, false)
     layer.style.opacity = String(r.opacity)
     layer.style.mixBlendMode = 'screen'
   } else {
     const key = normalizePaperRecipe(ctxRef ? ctxRef.storage.get(LIGHT_RECIPE_KEY, 'faint') : 'faint', LIGHT_RECIPES)
     const r = LIGHT_RECIPES[key] || LIGHT_RECIPES.faint
-    layer.style.backgroundImage = makeTexture(r.baseFreq, r.octaves, r.gain, r.offset, r.blur)
+    // 浅色：黑色纤维 + multiply（inkMode=true）
+    layer.style.backgroundImage = makeTexture(r.baseFreq, r.octaves, r.gain, r.offset, r.blur, true)
     layer.style.opacity = String(r.opacity)
     layer.style.mixBlendMode = 'multiply'
   }
