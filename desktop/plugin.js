@@ -1866,6 +1866,28 @@ function readTipsAndTours() {
   } catch { return true }
 }
 
+// 单键读：官方两个键独立（经典界面「应用内提示」与「引导导览」各占一行），
+// 合并成 OR 会让任意一边关闭都误判成关。
+function readBoolShared(key, fallback) {
+  const v = readOfficial(key, undefined)
+  if (typeof v === 'boolean') return v
+  if (v === 'true') return true
+  if (v === 'false') return false
+  try {
+    const raw = localStorage.getItem(key)
+    if (raw === 'true') return true
+    if (raw === 'false') return false
+  } catch {}
+  return fallback
+}
+
+function writeBoolShared(key, on) {
+  const val = String(Boolean(on))
+  const bridge = sharedPrefBridge()
+  if (bridge) return bridge.write({ values: { [key]: val } }).then(() => true).catch(() => false)
+  return writeSharedPref(key, val)
+}
+
 function writeTipsAndTours(on) {
   const val = String(on)
   const bridge = sharedPrefBridge()
@@ -2402,7 +2424,10 @@ function AppearancePanel() {
   const [reactionsEnabled, setReactionsState] = useState(() => readOnOffKey(REACTIONS_KEY, false))
   const [vibeHeartsEnabled, setVibeHeartsState] = useState(() => readOnOffKey(VIBE_HEARTS_KEY, true))
   const [modelPricing, setModelPricingState] = useState(() => readBoolKey(MODEL_PRICING_KEY, false))
-  const [tipsEnabled, setTipsEnabledState] = useState(() => readTipsAndTours())
+  // 提示与导览是两个独立官方键（hermes.desktop.tips.v1 / tours.v1），必须分开读写；
+  // 全新界面那一行把两个都写（照抄官方 overview），经典界面各占一行。
+  const [tipsEnabled, setTipsEnabledState] = useState(() => readBoolShared(TIPS_KEY, true))
+  const [toursEnabled, setToursEnabledState] = useState(() => readBoolShared(TOURS_KEY, true))
   const [keepAwakeMode, setKeepAwakeModeState] = useState(() => readKeepAwakeMode())
   const [popoutEnabled, setPopoutState] = useState(() => readBoolKey(POPOUT_KEY, true))
   const [appActionsSide, setAppActionsState] = useState(() =>
@@ -2476,7 +2501,12 @@ function AppearancePanel() {
   }
   const changeTipsEnabled = (on) => {
     setTipsEnabledState(on)
-    void writeTipsAndTours(on)
+    void writeBoolShared(TIPS_KEY, on)
+    haptic('tap')
+  }
+  const changeToursEnabled = (on) => {
+    setToursEnabledState(on)
+    void writeBoolShared(TOURS_KEY, on)
     haptic('tap')
   }
   const changeKeepAwake = (mode) => {
@@ -2684,7 +2714,8 @@ function AppearancePanel() {
       else if (e.key === PORTAL_ARTWORK_KEY) setPortalArtworkChoiceState(readPortalArtworkChoice())
       else if (e.key === INTERFACE_MODE_KEY) setInterfaceModeState(readInterfaceMode())
       else if (e.key === TEXT_DIR_KEY) setTextDirectionState(readTextDirection())
-      else if (e.key === TIPS_KEY || e.key === TOURS_KEY) setTipsEnabledState(readTipsAndTours())
+      else if (e.key === TIPS_KEY) setTipsEnabledState(readBoolShared(TIPS_KEY, true))
+      else if (e.key === TOURS_KEY) setToursEnabledState(readBoolShared(TOURS_KEY, true))
       else if (e.key === KEEP_AWAKE_KEY) setKeepAwakeModeState(readKeepAwakeMode())
       else if (e.key === APP_ACTIONS_KEY) setAppActionsState(readSimpleKey(APP_ACTIONS_KEY, 'right', ['left', 'right']))
       else if (e.key === TRANSLUCENCY_KEY) syncTranslucency()
