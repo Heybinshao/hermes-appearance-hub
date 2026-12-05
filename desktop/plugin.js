@@ -892,10 +892,13 @@ function removeFont() {
 // 官方 portal 输入框：卡片底边一条 2px 光谱横线（.portal-composer-edge），底角直角。
 // 开 = 藏掉横线、底角恢复 --portal-radius-panel；关 = 整段样式摘除，回到官方原样。
 // 只作用聊天主区的输入框（[data-chat-surface]）；HUD 那条本来就是圆角，不碰。
+// 底内边距保留 7px：官方 9px 是「7px 留白 + 2px 光谱线」，线藏掉后若归零，
+// 36px 高的控件行就贴底，整排按钮比卡片中线低 ~3.5px（看着不居中）；
+// 给 7px 与顶部对称，行才落在卡片正中。
 const POLISH_KEY = 'composerPolish.enabled'
 const POLISH_STYLE_ID = ID + '-composer-polish'
 const POLISH_CSS =
-  ":root[data-shell='portal'] [data-chat-surface] [data-slot='composer-surface']:has(> .portal-composer-edge){padding-bottom:0 !important}" +
+  ":root[data-shell='portal'] [data-chat-surface] [data-slot='composer-surface']:has(> .portal-composer-edge){padding-bottom:7px !important}" +
   ":root[data-shell='portal'] [data-chat-surface] [data-slot='composer-surface']{border-radius:var(--portal-radius-panel,9px) !important}" +
   ":root[data-shell='portal'] [data-chat-surface] .portal-composer-edge{display:none !important}" +
   ":root[data-shell='portal'] [data-chat-surface] .portal-composer-edge + [aria-hidden]{bottom:0 !important}"
