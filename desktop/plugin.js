@@ -15,7 +15,7 @@
  *       不自定义 Popover —— 与核心状态栏工具同一条渲染路径，最稳。
  */
 import { haptic, host, icons, SegmentedControl, Input, Textarea, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, usePluginI18n, useI18n, useTheme, requestTheme, THEMES_AREA } from '@hermes/plugin-sdk'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useMemo } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 
 // ── i18n 文案树（跟随 app 的 display.language，解析链：当前 locale → en → 键名）──
@@ -703,7 +703,43 @@ const INTRO_OPTIONS = [
 ]
 
 let ctxRef = null
-let paperObserver = null
+// ── 统一 <html /> 属性观测器（合并纸纹 / 字体 / 语言 3 个 MutationObserver）──
+const rootAttrSubs = { mode: new Set(), style: new Set(), lang: new Set() }
+let rootAttrObserver = null
+function ensureRootAttrObserver() {
+  if (rootAttrObserver) return
+  rootAttrObserver = new MutationObserver((records) => {
+    let mode = false, style = false, lang = false
+    for (let i = 0; i < records.length; i++) {
+      const a = records[i].attributeName
+      if (a === 'class' || a === 'data-hermes-mode') mode = true
+      else if (a === 'style') style = true
+      else if (a === 'lang') lang = true
+    }
+    if (mode) rootAttrSubs.mode.forEach((fn) => fn())
+    if (style) rootAttrSubs.style.forEach((fn) => fn())
+    if (lang) rootAttrSubs.lang.forEach((fn) => fn())
+  })
+  rootAttrObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['class', 'data-hermes-mode', 'style', 'lang']
+  })
+}
+function subRootAttr(channel, fn) {
+  rootAttrSubs[channel].add(fn)
+  ensureRootAttrObserver()
+  return () => {
+    rootAttrSubs[channel].delete(fn)
+    if (!rootAttrSubs.mode.size && !rootAttrSubs.style.size && !rootAttrSubs.lang.size && rootAttrObserver) {
+      rootAttrObserver.disconnect()
+      rootAttrObserver = null
+    }
+  }
+}
+
+let unsubPaperMode = null
+let lastPaperSig = ''
+const PAPER_TEX_CACHE = new Map()
 
 // ── 纸纹 ────────────────────────────────────────────────────────
 // feTurbulence 默认输出彩色噪声（RGB 三通道各自独立），逐通道乘 gain 会把颜色一起
@@ -718,6 +754,9 @@ let paperObserver = null
 const LUMA = [0.2126, 0.7152, 0.0722]
 
 function makeTexture(r, inkMode) {
+  const cacheKey = (inkMode ? 'L' : 'D') + ':' + r.baseFreq + ':' + r.octaves + ':' + r.gain + ':' + r.offset + ':' + (r.blur ?? '')
+  const cached = PAPER_TEX_CACHE.get(cacheKey)
+  if (cached) return cached
   // inkMode=true（浅色）→ 黑颗粒；false（暗色）→ 白颗粒
   const rgb = inkMode ? 0 : 1
   const [wr, wg, wb] = LUMA.map((w) => (r.gain * w).toFixed(5))
@@ -735,31 +774,27 @@ function makeTexture(r, inkMode) {
     '</filter>' +
     "<rect width='100%' height='100%' filter='url(#n)'/>" +
     '</svg>'
-  return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")'
+  const url = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")'
+  PAPER_TEX_CACHE.set(cacheKey, url)
+  return url
 }
 
-function applyPaperMode() {
+function applyPaperMode(force) {
   const layer = document.getElementById(PAPER_LAYER_ID)
   if (!layer) return
   const html = document.documentElement
   const dark =
     html.classList.contains('dark') || html.dataset.hermesMode === 'dark'
-
-  if (dark) {
-    const key = normalizePaperRecipe(ctxRef ? ctxRef.storage.get(DARK_RECIPE_KEY, 'faint') : 'faint', DARK_RECIPES)
-    const r = DARK_RECIPES[key] || DARK_RECIPES.faint
-    // 暗色：白色纤维 + screen（inkMode=false）
-    layer.style.backgroundImage = makeTexture(r, false)
-    layer.style.opacity = String(r.opacity)
-    layer.style.mixBlendMode = 'screen'
-  } else {
-    const key = normalizePaperRecipe(ctxRef ? ctxRef.storage.get(LIGHT_RECIPE_KEY, 'faint') : 'faint', LIGHT_RECIPES)
-    const r = LIGHT_RECIPES[key] || LIGHT_RECIPES.faint
-    // 浅色：黑色纤维 + multiply（inkMode=true）
-    layer.style.backgroundImage = makeTexture(r, true)
-    layer.style.opacity = String(r.opacity)
-    layer.style.mixBlendMode = 'multiply'
-  }
+  const recipes = dark ? DARK_RECIPES : LIGHT_RECIPES
+  const key = normalizePaperRecipe(ctxRef ? ctxRef.storage.get(dark ? DARK_RECIPE_KEY : LIGHT_RECIPE_KEY, 'faint') : 'faint', recipes)
+  const sig = (dark ? 'D:' : 'L:') + key
+  if (!force && sig === lastPaperSig) return
+  lastPaperSig = sig
+  const r = recipes[key] || recipes.faint
+  // 暗色：白色纤维 + screen（inkMode=false）；浅色：黑色纤维 + multiply（inkMode=true）
+  layer.style.backgroundImage = makeTexture(r, !dark)
+  layer.style.opacity = String(r.opacity)
+  layer.style.mixBlendMode = dark ? 'screen' : 'multiply'
 }
 
 function injectPaper() {
@@ -783,23 +818,20 @@ function injectPaper() {
     'background-size:256px 256px'
   ].join(';')
 
-  applyPaperMode()
+  applyPaperMode(true)
 
-  if (!paperObserver) {
-    paperObserver = new MutationObserver(applyPaperMode)
-    paperObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['class', 'data-hermes-mode']
-    })
+  if (!unsubPaperMode) {
+    unsubPaperMode = subRootAttr('mode', () => applyPaperMode(false))
   }
 }
 
 function removePaper() {
   const layer = document.getElementById(PAPER_LAYER_ID)
   if (layer) layer.remove()
-  if (paperObserver) {
-    paperObserver.disconnect()
-    paperObserver = null
+  lastPaperSig = ''
+  if (unsubPaperMode) {
+    unsubPaperMode()
+    unsubPaperMode = null
   }
 }
 
@@ -855,13 +887,13 @@ function applyFont() {
 // 段不变（仅主题栈随切主题重绘）→ 不动 winner，hub 的接管不被误夺。
 // 冷启动：register 可能早于官方首绘，首次观测只播种基线不裁决（否则首绘被当成
 // 编辑，误夺默认 hub 的所有权）；关态也持续维护基线，保证开关联动判定有参照。
-let fontObserver = null
+let unsubFontStyle = null
 let officialFontSeeded = false
 function watchOfficialChatFont() {
-  if (fontObserver) return
+  if (unsubFontStyle) return
   officialFontSeeded = false
   officialUserFontLast = null
-  fontObserver = new MutationObserver(() => {
+  unsubFontStyle = subRootAttr('style', () => {
     const cur = officialUserFont()
     if (!officialFontSeeded) { officialUserFontLast = cur; officialFontSeeded = true; return }
     if (cur === officialUserFontLast) return
@@ -877,10 +909,9 @@ function watchOfficialChatFont() {
       applyFont()
     }
   })
-  fontObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] })
 }
 function unwatchOfficialChatFont() {
-  if (fontObserver) { fontObserver.disconnect(); fontObserver = null }
+  if (unsubFontStyle) { unsubFontStyle(); unsubFontStyle = null }
 }
 
 function removeFont() {
@@ -1812,54 +1843,31 @@ function shellGateOk() {
 }
 
 // 读侧以本窗口共享偏好缓存为准（同步层在 app 启动前已从机器存储灌满）
-function readShellPortal() {
-  try { return localStorage.getItem(SHELL_KEY) !== 'false' } catch { return true }
-}
-
-function writeShellPortal(on) {
-  return writeSharedPref(SHELL_KEY, String(on))
-}
-
-function readPortalAccent() {
+function readEnumShared(key, fallback, valid) {
   try {
-    const raw = localStorage.getItem(PORTAL_ACCENT_KEY)
-    return PORTAL_ACCENTS.some((a) => a.id === raw) ? raw : 'blue'
-  } catch { return 'blue' }
+    const raw = localStorage.getItem(key)
+    return valid.includes(raw) ? raw : fallback
+  } catch { return fallback }
 }
+const writeEnumShared = (key, value, defaultVal) =>
+  writeSharedPref(key, value === defaultVal ? null : value)
 
-function writePortalAccent(accent) {
-  return writeSharedPref(PORTAL_ACCENT_KEY, accent === 'blue' ? null : accent)
-}
-
-function readPortalDensity() {
-  try { return localStorage.getItem(PORTAL_DENSITY_KEY) === 'compact' ? 'compact' : 'comfortable' } catch { return 'comfortable' }
-}
-
-function writePortalDensity(density) {
-  return writeSharedPref(PORTAL_DENSITY_KEY, density === 'comfortable' ? null : 'compact')
-}
-
-function readPortalWidth() {
-  try {
-    const raw = localStorage.getItem(PORTAL_WIDTH_KEY)
-    return raw === 'wide' || raw === 'full' ? raw : 'comfortable'
-  } catch { return 'comfortable' }
-}
-
-function writePortalWidth(width) {
-  return writeSharedPref(PORTAL_WIDTH_KEY, width === 'comfortable' ? null : width)
-}
+const PORTAL_ACCENT_IDS = PORTAL_ACCENTS.map((a) => a.id)
+const readShellPortal = () => { try { return localStorage.getItem(SHELL_KEY) !== 'false' } catch { return true } }
+const writeShellPortal = (on) => writeSharedPref(SHELL_KEY, String(on))
+const readPortalAccent = () => readEnumShared(PORTAL_ACCENT_KEY, 'blue', PORTAL_ACCENT_IDS)
+const writePortalAccent = (v) => writeEnumShared(PORTAL_ACCENT_KEY, v, 'blue')
+const readPortalDensity = () => readEnumShared(PORTAL_DENSITY_KEY, 'comfortable', ['compact'])
+const writePortalDensity = (v) => writeEnumShared(PORTAL_DENSITY_KEY, v, 'comfortable')
+const readPortalWidth = () => readEnumShared(PORTAL_WIDTH_KEY, 'comfortable', ['wide', 'full'])
+const writePortalWidth = (v) => writeEnumShared(PORTAL_WIDTH_KEY, v, 'comfortable')
+const readInterfaceMode = () => readEnumShared(INTERFACE_MODE_KEY, 'advanced', ['simple'])
+const writeInterfaceMode = (v) => writeEnumShared(INTERFACE_MODE_KEY, v, 'advanced')
+const readTextDirection = () => readEnumShared(TEXT_DIR_KEY, 'auto', ['ltr', 'rtl'])
+const writeTextDirection = (v) => writeEnumShared(TEXT_DIR_KEY, v, 'auto')
 
 function readPortalArtworkChoice() {
-  try {
-    const raw = localStorage.getItem(PORTAL_ARTWORK_KEY)
-    return raw || 'none'
-  } catch { return 'none' }
-}
-
-function readPortalArtworkOn() {
-  const c = readPortalArtworkChoice()
-  return c !== 'none'
+  try { return localStorage.getItem(PORTAL_ARTWORK_KEY) || 'none' } catch { return 'none' }
 }
 
 function writePortalArtworkChoice(choice) {
@@ -1879,25 +1887,6 @@ function writePortalArtworkOn(on) {
   }
   const saved = ctxRef ? ctxRef.storage.get(PORTAL_ARTWORK_LAST_KEY, '') : ''
   return writeSharedPref(PORTAL_ARTWORK_KEY, saved && saved !== 'none' ? saved : 'rotate')
-}
-
-function readInterfaceMode() {
-  try { return localStorage.getItem(INTERFACE_MODE_KEY) === 'simple' ? 'simple' : 'advanced' } catch { return 'advanced' }
-}
-
-function writeInterfaceMode(mode) {
-  return writeSharedPref(INTERFACE_MODE_KEY, mode === 'advanced' ? null : 'simple')
-}
-
-function readTextDirection() {
-  try {
-    const raw = localStorage.getItem(TEXT_DIR_KEY)
-    return raw === 'ltr' || raw === 'rtl' ? raw : 'auto'
-  } catch { return 'auto' }
-}
-
-function writeTextDirection(dir) {
-  return writeSharedPref(TEXT_DIR_KEY, dir === 'auto' ? null : dir)
 }
 
 function readTipsAndTours() {
@@ -2480,6 +2469,50 @@ function migrateRetiredThemeChoice() {
 }
 
 // ── 面板 ──────────────────────────────────────────────────────────
+// 底部说明带独立组件：悬停各行只重绘这 1 行文字，避免整张面板 1400 行全量重渲染
+function FooterBar({ bus, t }) {
+  const [hovered, setHovered] = useState(null)
+  useEffect(() => {
+    bus.current.sub = setHovered
+    return () => { bus.current.sub = null }
+  }, [bus])
+  const text = hovered && typeof hovered === 'object' ? hovered.raw : t(hovered || 'footer.tip')
+  return jsx('div', {
+    className: 'mt-1 flex items-center gap-2 border-t border-(--ui-stroke-secondary) px-2 pt-2',
+    children: jsx('div', {
+      style: { minHeight: '2rem', lineHeight: 1.25, display: 'flex', alignItems: 'center' },
+      className: 'min-w-0 flex-1 text-[0.625rem] leading-tight text-(--ui-text-quaternary)',
+      children: text
+    })
+  })
+}
+
+function SliderControl({ value, onChange, disabled, peekProps, ariaLabel }) {
+  return jsxs('div', {
+    className: 'flex min-w-0 items-center gap-2',
+    children: [
+      jsx('input', {
+        type: 'range',
+        min: 0,
+        max: 100,
+        step: 1,
+        value,
+        disabled,
+        onChange: (e) => onChange(Number(e.target.value)),
+        ...peekProps,
+        style: SLIDER_STYLE,
+        className: 'min-w-0 flex-1 cursor-pointer',
+        'aria-label': ariaLabel
+      }),
+      jsx('span', {
+        style: { width: '32px', flexShrink: 0 },
+        className: 'text-right text-[0.625rem] tabular-nums text-(--ui-text-tertiary)',
+        children: value + '%'
+      })
+    ]
+  })
+}
+
 function AppearancePanel() {
   // 响应式翻译器：locale 切换即重渲染（模块级 OPTIONS 的 labelKey 也在此统一取词）
   const t = usePluginI18n(ID)
@@ -2571,91 +2604,28 @@ function AppearancePanel() {
     onBlur: () => setPeeking(false)
   }
 
-  const changeToolViewMode = (id) => {
-    setToolViewModeState(id)
-    writeToolViewMode(id)
-    haptic('tap')
-  }
-  const changeHideDiffs = (on) => {
-    setHideDiffsState(on)
-    writeBoolKey(HIDE_DIFFS_KEY, on)
-    haptic('tap')
-  }
-  const changeReasoning = (on) => {
-    setReasoningState(on)
-    writeBoolKey(REASONING_KEY, on)
-    haptic('tap')
-  }
+  const tap = (setter, writer) => (v) => { setter(v); writer(v); haptic('tap') }
+  const changeToolViewMode = tap(setToolViewModeState, writeToolViewMode)
+  const changeHideDiffs = tap(setHideDiffsState, (on) => writeBoolKey(HIDE_DIFFS_KEY, on))
+  const changeReasoning = tap(setReasoningState, (on) => writeBoolKey(REASONING_KEY, on))
   const changeTimelineVisible = (visible) => {
     setHideTimelineState(!visible)
     writeBoolKey(HIDE_TIMELINE_KEY, !visible)
     haptic('tap')
   }
-  const changeEmbedMode = (id) => {
-    setEmbedModeState(id)
-    writeSimpleKey(EMBED_MODE_KEY, id)
-    haptic('tap')
-  }
-  const changeReactions = (on) => {
-    setReactionsState(on)
-    writeOnOffKey(REACTIONS_KEY, on)
-    haptic('tap')
-  }
-  const changeVibeHearts = (on) => {
-    setVibeHeartsState(on)
-    writeOnOffKey(VIBE_HEARTS_KEY, on)
-    haptic('tap')
-  }
-  const changeModelPricing = (on) => {
-    setModelPricingState(on)
-    writeBoolKey(MODEL_PRICING_KEY, on)
-    haptic('tap')
-  }
-  const changeTipsEnabled = (on) => {
-    setTipsEnabledState(on)
-    void writeBoolShared(TIPS_KEY, on)
-    haptic('tap')
-  }
-  const changeToursEnabled = (on) => {
-    setToursEnabledState(on)
-    void writeBoolShared(TOURS_KEY, on)
-    haptic('tap')
-  }
-  const changeKeepAwake = (mode) => {
-    setKeepAwakeModeState(mode)
-    writeKeepAwakeMode(mode)
-    haptic('tap')
-  }
-  const changeTextDirection = (dir) => {
-    setTextDirectionState(dir)
-    void writeTextDirection(dir)
-    haptic('tap')
-  }
-  const changePopout = (on) => {
-    setPopoutState(on)
-    writeBoolKey(POPOUT_KEY, on)
-    haptic('tap')
-  }
-  const changeAppActions = (id) => {
-    setAppActionsState(id)
-    writeSimpleKey(APP_ACTIONS_KEY, id)
-    haptic('tap')
-  }
-  const changePortalAccent = (accent) => {
-    setPortalAccentState(accent)
-    void writePortalAccent(accent)
-    haptic('tap')
-  }
-  const changePortalDensity = (id) => {
-    setPortalDensityState(id)
-    void writePortalDensity(id)
-    haptic('tap')
-  }
-  const changePortalWidth = (id) => {
-    setPortalWidthState(id)
-    void writePortalWidth(id)
-    haptic('tap')
-  }
+  const changeEmbedMode = tap(setEmbedModeState, (id) => writeSimpleKey(EMBED_MODE_KEY, id))
+  const changeReactions = tap(setReactionsState, (on) => writeOnOffKey(REACTIONS_KEY, on))
+  const changeVibeHearts = tap(setVibeHeartsState, (on) => writeOnOffKey(VIBE_HEARTS_KEY, on))
+  const changeModelPricing = tap(setModelPricingState, (on) => writeBoolKey(MODEL_PRICING_KEY, on))
+  const changeTipsEnabled = tap(setTipsEnabledState, (on) => { void writeBoolShared(TIPS_KEY, on) })
+  const changeToursEnabled = tap(setToursEnabledState, (on) => { void writeBoolShared(TOURS_KEY, on) })
+  const changeKeepAwake = tap(setKeepAwakeModeState, writeKeepAwakeMode)
+  const changeTextDirection = tap(setTextDirectionState, (dir) => { void writeTextDirection(dir) })
+  const changePopout = tap(setPopoutState, (on) => writeBoolKey(POPOUT_KEY, on))
+  const changeAppActions = tap(setAppActionsState, (id) => writeSimpleKey(APP_ACTIONS_KEY, id))
+  const changePortalAccent = tap(setPortalAccentState, (a) => { void writePortalAccent(a) })
+  const changePortalDensity = tap(setPortalDensityState, (id) => { void writePortalDensity(id) })
+  const changePortalWidth = tap(setPortalWidthState, (id) => { void writePortalWidth(id) })
   const togglePortalArtwork = (on) => {
     const saved = ctxRef ? ctxRef.storage.get(PORTAL_ARTWORK_LAST_KEY, '') : ''
     const next = on ? (saved && saved !== 'none' ? saved : 'rotate') : 'none'
@@ -2663,16 +2633,8 @@ function AppearancePanel() {
     void writePortalArtworkOn(on)
     haptic('tap')
   }
-  const pickPortalArtwork = (choice) => {
-    setPortalArtworkChoiceState(choice)
-    void writePortalArtworkChoice(choice)
-    haptic('tap')
-  }
-  const changeInterfaceMode = (id) => {
-    setInterfaceModeState(id)
-    void writeInterfaceMode(id)
-    haptic('tap')
-  }
+  const pickPortalArtwork = tap(setPortalArtworkChoiceState, (c) => { void writePortalArtworkChoice(c) })
+  const changeInterfaceMode = tap(setInterfaceModeState, (id) => { void writeInterfaceMode(id) })
   const togglePet = (on) => {
     if (!petState.available || petState.busy) return
     const prev = petState
@@ -2713,11 +2675,13 @@ function AppearancePanel() {
       scope: resolveBookField(book, 'scope', dark)
     }
   }
-  const [translucencyMode, setTranslucencyModeState] = useState(() => readTranslucencyState(resolvedDark()).mode)
-  const [intensity, setIntensityState] = useState(() => readTranslucencyState(resolvedDark()).intensity)
-  const [fade, setFadeState] = useState(() => readTranslucencyState(resolvedDark()).fade)
-  const [glassMaterial, setGlassMaterialState] = useState(() => readTranslucencyState(resolvedDark()).material)
-  const [glassScope, setGlassScopeState] = useState(() => readTranslucencyState(resolvedDark()).scope)
+  const initTrans = useRef(null)
+  if (!initTrans.current) initTrans.current = readTranslucencyState(resolvedDark())
+  const [translucencyMode, setTranslucencyModeState] = useState(initTrans.current.mode)
+  const [intensity, setIntensityState] = useState(initTrans.current.intensity)
+  const [fade, setFadeState] = useState(initTrans.current.fade)
+  const [glassMaterial, setGlassMaterialState] = useState(initTrans.current.material)
+  const [glassScope, setGlassScopeState] = useState(initTrans.current.scope)
   const intensityTimer = useRef(null)
   const fadeTimer = useRef(null)
   useEffect(() => () => { clearTimeout(intensityTimer.current); clearTimeout(fadeTimer.current) }, [])
@@ -2743,15 +2707,15 @@ function AppearancePanel() {
   const [introHeadline, setIntroHeadline] = useState(() => ctxRef.storage.get(INTRO_HEADLINE_KEY, 'HERMES AGENT'))
   const [introTagline, setIntroTagline] = useState(() => ctxRef.storage.get(INTRO_TAGLINE_KEY, ''))
 
-  // ── 底部说明带联动：支持 i18n key 或 { raw: string }（如悬停具体主题时直出主题简介）──
-  const [hovered, setHovered] = useState(null)
-  const hoverTimer = useRef(null)
-  useEffect(() => () => clearTimeout(hoverTimer.current), [])
+  // ── 底部说明带联动（独立 FooterBar 订阅，悬停不触发整张面板重渲染）──
+  const hoverBus = useRef({ sub: null, timer: null })
+  useEffect(() => () => clearTimeout(hoverBus.current.timer), [])
   const hover = (target) => {
-    clearTimeout(hoverTimer.current)
-    hoverTimer.current = setTimeout(() => setHovered(target), 120)
+    clearTimeout(hoverBus.current.timer)
+    hoverBus.current.timer = setTimeout(() => {
+      if (hoverBus.current.sub) hoverBus.current.sub(target)
+    }, 120)
   }
-  const footerText = hovered && typeof hovered === 'object' ? hovered.raw : t(hovered || 'footer.tip')
 
   // 面板挂载后拉取宠物状态与托盘状态
   useEffect(() => {
@@ -3102,6 +3066,26 @@ function AppearancePanel() {
     ]
   })
 
+  const orderedThemes = useMemo(() => sortedThemes(availableThemes), [availableThemes])
+  const OFF_ON = useMemo(() => [{ id: 'off', label: t('intro.off') }, { id: 'on', label: t('intro.on') }], [t])
+  const onOffRow = (title, value, onToggle, descKey, extra) => jsx(BehaviorRow, {
+    title,
+    options: (extra && extra.options) || OFF_ON,
+    value: value ? 'on' : 'off',
+    onChange: (id) => onToggle(id === 'on'),
+    disabled: extra && extra.disabled,
+    stacked: extra && extra.stacked != null ? extra.stacked : stackedLayout,
+    onEnter: () => hover(descKey)
+  })
+  const segRow = (title, opts, value, onChange, descKey, stacked) => jsx(BehaviorRow, {
+    title,
+    options: opts.map((o) => ({ ...o, label: label(o) })),
+    value,
+    onChange,
+    stacked: stacked != null ? stacked : stackedLayout,
+    onEnter: () => hover(descKey)
+  })
+
   // 主题（4×4 满行网格：纯文字完整全名，无多余圆点；悬停底部直出该主题简介）
   const secTheme = jsxs('div', {
     onMouseEnter: () => hover('theme.gridDesc'),
@@ -3110,7 +3094,7 @@ function AppearancePanel() {
       jsx('div', { className: 'min-w-0 text-[0.75rem] leading-tight', children: t('theme.gridTitle') }),
       jsx('div', {
         style: { display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '4px', padding: '0' },
-        children: sortedThemes(availableThemes).map((th) =>
+        children: orderedThemes.map((th) =>
           jsx('button', {
             type: 'button',
             title: th.label + (th.description ? ' — ' + th.description : ''),
@@ -3170,23 +3154,8 @@ function AppearancePanel() {
   })
 
   // Portal 布局项
-  const secPortalSpacing = jsx(BehaviorRow, {
-    title: t('spacing.title'),
-    options: PORTAL_DENSITY_OPTIONS.map((o) => ({ ...o, label: label(o) })),
-    value: portalDensity,
-    onChange: changePortalDensity,
-    stacked: stackedLayout,
-    onEnter: () => hover('spacing.desc')
-  })
-
-  const secReadingWidth = jsx(BehaviorRow, {
-    title: t('readingWidth.title'),
-    options: PORTAL_WIDTH_OPTIONS.map((o) => ({ ...o, label: label(o) })),
-    value: portalWidth,
-    onChange: changePortalWidth,
-    stacked: stackedLayout,
-    onEnter: () => hover('readingWidth.desc')
-  })
+  const secPortalSpacing = segRow(t('spacing.title'), PORTAL_DENSITY_OPTIONS, portalDensity, changePortalDensity, 'spacing.desc')
+  const secReadingWidth = segRow(t('readingWidth.title'), PORTAL_WIDTH_OPTIONS, portalWidth, changePortalWidth, 'readingWidth.desc')
 
   // Portal 背景画：开关 + 开启时展开紧凑选画胶囊（轮换 + 当前明暗全部可用画作）
   const secArtwork = jsxs('div', {
@@ -3233,14 +3202,7 @@ function AppearancePanel() {
     ]
   })
 
-  const secInterfaceMode = jsx(BehaviorRow, {
-    title: t('interfaceMode.title'),
-    options: INTERFACE_MODE_OPTIONS.map((o) => ({ ...o, label: label(o) })),
-    value: interfaceMode,
-    onChange: changeInterfaceMode,
-    stacked: stackedLayout,
-    onEnter: () => hover('interfaceMode.desc')
-  })
+  const secInterfaceMode = segRow(t('interfaceMode.title'), INTERFACE_MODE_OPTIONS, interfaceMode, changeInterfaceMode, 'interfaceMode.desc')
 
   const secTextDirection = jsx(BehaviorRow, {
     title: tShell('textDirection.title', 'textDirection.classicTitle'),
@@ -3260,109 +3222,34 @@ function AppearancePanel() {
   })
 
   // Classic 布局项
-  const secBackdrop = jsx(BehaviorRow, {
-    title: t('backdrop.title'),
-    options: [
-      { id: 'off', label: t('backdrop.off') },
-      { id: 'on', label: t('backdrop.on') }
-    ],
-    value: backdrop ? 'on' : 'off',
-    onChange: (id) => toggleBackdrop(id === 'on'),
-    stacked: false,
-    onEnter: () => hover('backdrop.desc')
+  const secBackdrop = onOffRow(t('backdrop.title'), backdrop, toggleBackdrop, 'backdrop.desc', {
+    options: [{ id: 'off', label: t('backdrop.off') }, { id: 'on', label: t('backdrop.on') }],
+    stacked: false
   })
-
-  const secTabStrip = jsx(BehaviorRow, {
-    title: t('tabstrip.title'),
-    options: TABSTRIP_OPTIONS.map((o) => ({ ...o, label: label(o) })),
-    value: tabStrip,
-    onChange: setTabStrip,
-    stacked: stackedLayout,
-    onEnter: () => hover('tabstrip.desc')
-  })
-
+  const secTabStrip = segRow(t('tabstrip.title'), TABSTRIP_OPTIONS, tabStrip, setTabStrip, 'tabstrip.desc')
   const secAppActions = jsx(BehaviorRow, {
     title: t('behavior.appActions'),
-    options: [
-      { id: 'left', label: t('behavior.left') },
-      { id: 'right', label: t('behavior.right') }
-    ],
+    options: [{ id: 'left', label: t('behavior.left') }, { id: 'right', label: t('behavior.right') }],
     value: appActionsSide,
     onChange: changeAppActions,
     stacked: stackedLayout,
     onEnter: () => hover('behavior.appActionsDesc')
   })
-
-  const secDensity = jsx(BehaviorRow, {
-    title: t('density.title'),
-    options: DENSITY_OPTIONS.map((o) => ({ ...o, label: label(o) })),
-    value: density,
-    onChange: setDensity,
-    stacked: locale === 'en',
-    onEnter: () => hover('density.desc')
-  })
-
-  const secPopout = jsx(BehaviorRow, {
-        title: t('behavior.popout'),
-        options: [
-          { id: 'off', label: t('intro.off') },
-          { id: 'on', label: t('intro.on') }
-        ],
-        value: popoutEnabled ? 'on' : 'off',
-        onChange: (id) => changePopout(id === 'on'),
-        stacked: stackedLayout,
-        onEnter: () => hover('behavior.popoutDesc')
-      })
+  const secDensity = segRow(t('density.title'), DENSITY_OPTIONS, density, setDensity, 'density.desc', locale === 'en')
+  const secPopout = onOffRow(t('behavior.popout'), popoutEnabled, changePopout, 'behavior.popoutDesc')
 
   // 对话显示（双壳通用）
   const secToolView = jsx(BehaviorRow, {
     title: t('behavior.toolView'),
-    options: [
-      { id: 'product', label: t('behavior.product') },
-      { id: 'technical', label: t('behavior.technical') }
-    ],
+    options: [{ id: 'product', label: t('behavior.product') }, { id: 'technical', label: t('behavior.technical') }],
     value: toolViewMode,
     onChange: changeToolViewMode,
     stacked: stackedLayout,
     onEnter: () => hover('behavior.toolViewDesc')
   })
-
-  const secHideDiffs = jsx(BehaviorRow, {
-        title: t('behavior.hideDiffs'),
-        options: [
-          { id: 'off', label: t('intro.off') },
-          { id: 'on', label: t('intro.on') }
-        ],
-        value: hideDiffs ? 'on' : 'off',
-        onChange: (id) => changeHideDiffs(id === 'on'),
-        stacked: stackedLayout,
-        onEnter: () => hover('behavior.hideDiffsDesc')
-      })
-
-  const secReasoning = jsx(BehaviorRow, {
-        title: t('behavior.reasoning'),
-        options: [
-          { id: 'off', label: t('intro.off') },
-          { id: 'on', label: t('intro.on') }
-        ],
-        value: reasoningCollapsed ? 'on' : 'off',
-        onChange: (id) => changeReasoning(id === 'on'),
-        stacked: stackedLayout,
-        onEnter: () => hover('behavior.reasoningDesc')
-      })
-
-  const secTimeline = jsx(BehaviorRow, {
-    title: tShell('behavior.timeline', 'behavior.classicTimeline'),
-    options: [
-      { id: 'off', label: t('intro.off') },
-      { id: 'on', label: t('intro.on') }
-    ],
-    value: hideTimeline ? 'off' : 'on',
-    onChange: (id) => changeTimelineVisible(id === 'on'),
-    stacked: stackedLayout,
-    onEnter: () => hover('behavior.timelineDesc')
-  })
-
+  const secHideDiffs = onOffRow(t('behavior.hideDiffs'), hideDiffs, changeHideDiffs, 'behavior.hideDiffsDesc')
+  const secReasoning = onOffRow(t('behavior.reasoning'), reasoningCollapsed, changeReasoning, 'behavior.reasoningDesc')
+  const secTimeline = onOffRow(tShell('behavior.timeline', 'behavior.classicTimeline'), !hideTimeline, changeTimelineVisible, 'behavior.timelineDesc')
   const secEmbeds = jsx(BehaviorRow, {
     title: t('behavior.embeds'),
     options: [
@@ -3375,30 +3262,13 @@ function AppearancePanel() {
     stacked: stackedLayout,
     onEnter: () => hover('behavior.embedsDesc')
   })
-
-  const secReactions = jsx(BehaviorRow, {
-        title: t('behavior.reactions'),
-        options: [
-          { id: 'off', label: t('intro.off') },
-          { id: 'on', label: t('intro.on') }
-        ],
-        value: reactionsEnabled ? 'on' : 'off',
-        onChange: (id) => changeReactions(id === 'on'),
-        stacked: stackedLayout,
-        onEnter: () => hover('behavior.reactionsDesc')
-      })
-
-  const secVibeHearts = jsx(BehaviorRow, {
-        title: tShell('behavior.vibeHearts', 'behavior.classicVibeHearts'),
-        options: [
-          { id: 'off', label: t('intro.off') },
-          { id: 'on', label: t('intro.on') }
-        ],
-        value: vibeHeartsEnabled ? 'on' : 'off',
-        onChange: (id) => changeVibeHearts(id === 'on'),
-        stacked: stackedLayout,
-        onEnter: () => hover(shellPortal ? 'behavior.vibeHeartsDesc' : 'behavior.classicVibeHeartsDesc')
-      })
+  const secReactions = onOffRow(t('behavior.reactions'), reactionsEnabled, changeReactions, 'behavior.reactionsDesc')
+  const secVibeHearts = onOffRow(
+    tShell('behavior.vibeHearts', 'behavior.classicVibeHearts'),
+    vibeHeartsEnabled,
+    changeVibeHearts,
+    shellPortal ? 'behavior.vibeHeartsDesc' : 'behavior.classicVibeHeartsDesc'
+  )
 
   // 右列：消息气泡 / 窗口透明 / 霞鹜文楷 / 纸纹模拟 / 开场标识 / Portal 定制 / 桌面体验
   const secBubble = jsxs('div', {
@@ -3406,28 +3276,10 @@ function AppearancePanel() {
     className: 'flex items-center gap-2.5 rounded-md px-2 py-1.5 hover:bg-(--chrome-action-hover)',
     children: [
       jsx('div', { className: 'min-w-0 flex-1 text-[0.75rem] leading-tight', children: t('bubble.title') }),
-      jsxs('div', {
-        className: 'ml-auto flex min-w-0 items-center gap-2',
+      jsx('div', {
+        className: 'ml-auto min-w-0',
         style: { width: '160px', flexShrink: 0 },
-        children: [
-          jsx('input', {
-            type: 'range',
-            min: 0,
-            max: 100,
-            step: 1,
-            value: bubble,
-            onChange: (e) => changeBubble(Number(e.target.value)),
-            ...peekProps,
-            style: SLIDER_STYLE,
-            className: 'min-w-0 flex-1 cursor-pointer',
-            'aria-label': t('bubble.title')
-          }),
-          jsx('span', {
-            style: { width: '32px', flexShrink: 0 },
-            className: 'text-right text-[0.625rem] tabular-nums text-(--ui-text-tertiary)',
-            children: bubble + '%'
-          })
-        ]
+        children: jsx(SliderControl, { value: bubble, onChange: changeBubble, peekProps, ariaLabel: t('bubble.title') })
       })
     ]
   })
@@ -3441,10 +3293,7 @@ function AppearancePanel() {
         children: [
           jsx('div', { className: 'min-w-0 flex-1 text-[0.75rem] leading-tight', children: t('translucency.title') }),
           jsx(SegmentedControl, {
-            options: [
-              { id: 'clear', label: t('translucency.clear') },
-              { id: 'glass', label: t('translucency.glass') }
-            ],
+            options: [{ id: 'clear', label: t('translucency.clear') }, { id: 'glass', label: t('translucency.glass') }],
             value: translucencyMode,
             onChange: changeTranslucencyMode,
             style: { width: '160px', flexShrink: 0 }
@@ -3453,62 +3302,17 @@ function AppearancePanel() {
       }),
       jsx(ControlRow, {
         label: translucencyMode === 'glass' ? t('translucency.tint') : t('translucency.intensityLabel'),
-        children: jsxs('div', {
-          className: 'flex min-w-0 items-center gap-2',
-          children: [
-            jsx('input', {
-              type: 'range',
-              min: 0,
-              max: 100,
-              step: 1,
-              value: intensity,
-              onChange: (e) => changeIntensity(Number(e.target.value)),
-              ...peekProps,
-              style: SLIDER_STYLE,
-              className: 'min-w-0 flex-1 cursor-pointer',
-              'aria-label': '透明强度'
-            }),
-            jsx('span', {
-              style: { width: '32px', flexShrink: 0 },
-              className: 'text-right text-[0.625rem] tabular-nums text-(--ui-text-tertiary)',
-              children: intensity + '%'
-            })
-          ]
-        })
+        children: jsx(SliderControl, { value: intensity, onChange: changeIntensity, peekProps, ariaLabel: '透明强度' })
       }),
       // 玻璃专属三行常驻（与纸纹配方、开场标识同一防跳动原则）：
       // 切到「透明」时置灰锁定但不卸载，窗口透明模式切换永远 0px 高度抖动。
       jsxs('div', {
         className: 'flex flex-col gap-1',
-        style: translucencyMode === 'glass'
-          ? undefined
-          : { opacity: 0.4, pointerEvents: 'none' },
+        style: translucencyMode === 'glass' ? undefined : { opacity: 0.4, pointerEvents: 'none' },
         children: [
           jsx(ControlRow, {
             label: t('translucency.fade'),
-            children: jsxs('div', {
-              className: 'flex min-w-0 items-center gap-2',
-              children: [
-                jsx('input', {
-                  type: 'range',
-                  min: 0,
-                  max: 100,
-                  step: 1,
-                  value: fade,
-                  disabled: translucencyMode !== 'glass',
-                  onChange: (e) => changeFade(Number(e.target.value)),
-                  ...peekProps,
-                  style: SLIDER_STYLE,
-                  className: 'min-w-0 flex-1 cursor-pointer',
-                  'aria-label': '淡出'
-                }),
-                jsx('span', {
-                  style: { width: '32px', flexShrink: 0 },
-                  className: 'text-right text-[0.625rem] tabular-nums text-(--ui-text-tertiary)',
-                  children: fade + '%'
-                })
-              ]
-            })
+            children: jsx(SliderControl, { value: fade, onChange: changeFade, disabled: translucencyMode !== 'glass', peekProps, ariaLabel: '淡出' })
           }),
           jsx(ControlRow, {
             label: t('translucency.materialTitle'),
@@ -3535,17 +3339,7 @@ function AppearancePanel() {
     ]
   })
 
-  const secFont = jsx(BehaviorRow, {
-        title: t('font.title'),
-        options: [
-          { id: 'off', label: t('intro.off') },
-          { id: 'on', label: t('intro.on') }
-        ],
-        value: font ? 'on' : 'off',
-        onChange: (id) => toggleFont(id === 'on'),
-        stacked: stackedLayout,
-        onEnter: () => hover('font.desc')
-      })
+  const secFont = onOffRow(t('font.title'), font, toggleFont, 'font.desc')
 
   // 纸纹（子行统一走 ControlRow 52px 对齐 + 当前明暗生效行标签提亮）
   const secPaper = jsxs('div', {
@@ -3666,187 +3460,60 @@ function AppearancePanel() {
   })
 
   // Portal 专属自建美化开关（仅全新界面显示）
-  const secPolish = jsx(BehaviorRow, {
-    title: t('polish.title'),
-    options: [
-      { id: 'off', label: t('polish.off') },
-      { id: 'on', label: t('polish.on') }
-    ],
-    value: composerPolish ? 'on' : 'off',
-    onChange: (id) => toggleComposerPolish(id === 'on'),
-    stacked: stackedLayout,
-    onEnter: () => hover('polish.desc')
+  const secPolish = onOffRow(t('polish.title'), composerPolish, toggleComposerPolish, 'polish.desc', {
+    options: [{ id: 'off', label: t('polish.off') }, { id: 'on', label: t('polish.on') }]
   })
-
-  const secComposerWidth = shellPortal && jsx(BehaviorRow, {
-    title: t('composerWidth.title'),
-    options: COMPOSER_WIDTH_OPTIONS.map((o) => ({ ...o, label: label(o) })),
-    value: composerWidth,
-    onChange: changeComposerWidth,
-    stacked: stackedLayout,
-    onEnter: () => hover('composerWidth.desc')
-  })
-
-  const secLogo = jsx(BehaviorRow, {
-    title: t('logo.title'),
-    options: [
-      { id: 'off', label: t('logo.off') },
-      { id: 'on', label: t('logo.on') }
-    ],
-    value: logoSwap ? 'on' : 'off',
-    onChange: (id) => toggleLogoSwap(id === 'on'),
-    stacked: stackedLayout,
-    onEnter: () => hover('logo.desc')
+  const secComposerWidth = shellPortal && segRow(t('composerWidth.title'), COMPOSER_WIDTH_OPTIONS, composerWidth, changeComposerWidth, 'composerWidth.desc')
+  const secLogo = onOffRow(t('logo.title'), logoSwap, toggleLogoSwap, 'logo.desc', {
+    options: [{ id: 'off', label: t('logo.off') }, { id: 'on', label: t('logo.on') }]
   })
 
   // 桌面体验（宠物 / 模型价格 / 提示与引导 / 最小化到托盘）
-  const secPet = jsx(BehaviorRow, {
-    title: t('desktop.pet'),
-    options: [
-      { id: 'off', label: t('intro.off') },
-      { id: 'on', label: t('intro.on') }
-    ],
-    value: petState.enabled ? 'on' : 'off',
-    onChange: (id) => togglePet(id === 'on'),
-    disabled: !petState.available || petState.busy,
-    stacked: stackedLayout,
-    onEnter: () => hover(petState.available ? 'desktop.petDesc' : 'desktop.petUnavailable')
+  const secPet = onOffRow(t('desktop.pet'), petState.enabled, togglePet, petState.available ? 'desktop.petDesc' : 'desktop.petUnavailable', {
+    disabled: !petState.available || petState.busy
   })
-
-  const secModelPricing = jsx(BehaviorRow, {
-        title: t('desktop.pricing'),
-        options: [
-          { id: 'off', label: t('intro.off') },
-          { id: 'on', label: t('intro.on') }
-        ],
-        value: modelPricing ? 'on' : 'off',
-        onChange: (id) => changeModelPricing(id === 'on'),
-        stacked: stackedLayout,
-        onEnter: () => hover('desktop.pricingDesc')
-      })
+  const secModelPricing = onOffRow(t('desktop.pricing'), modelPricing, changeModelPricing, 'desktop.pricingDesc')
 
   // 提示与导览：官方两壳不同。全新界面是一行「提示与引导导览」，
-  // 一个开关同时写 tips 和 tours 两个键（appearance-overview.tsx:120 原文
-  // checked={tipsEnabled || toursEnabled}）；经典界面拆成「应用内提示」+
-  // 「引导导览」两行，两键分别读写（zh.ts:832/836）。
+  // 一个开关同时写 tips 和 tours 两个键；经典界面拆成「应用内提示」+「引导导览」两行。
   const secTips = shellPortal
-    ? jsx(BehaviorRow, {
-        title: t('desktop.tips'),
-        options: [
-          { id: 'off', label: t('intro.off') },
-          { id: 'on', label: t('intro.on') }
-        ],
-        value: tipsEnabled || toursEnabled ? 'on' : 'off',
-        onChange: (id) => {
-          const on = id === 'on'
-          changeTipsEnabled(on)
-          changeToursEnabled(on)
-        },
-        stacked: stackedLayout,
-        onEnter: () => hover('desktop.tipsDesc')
-      })
+    ? onOffRow(t('desktop.tips'), tipsEnabled || toursEnabled, (on) => { changeTipsEnabled(on); changeToursEnabled(on) }, 'desktop.tipsDesc')
     : jsxs('div', {
         className: 'flex flex-col',
         children: [
-          jsx(BehaviorRow, {
-            title: t('desktop.classicTips'),
-            options: [
-              { id: 'off', label: t('intro.off') },
-              { id: 'on', label: t('intro.on') }
-            ],
-            value: tipsEnabled ? 'on' : 'off',
-            onChange: (id) => changeTipsEnabled(id === 'on'),
-            stacked: stackedLayout,
-            onEnter: () => hover('desktop.classicTipsDesc')
-          }),
-          jsx(BehaviorRow, {
-            title: t('desktop.classicTours'),
-            options: [
-              { id: 'off', label: t('intro.off') },
-              { id: 'on', label: t('intro.on') }
-            ],
-            value: toursEnabled ? 'on' : 'off',
-            onChange: (id) => changeToursEnabled(id === 'on'),
-            stacked: stackedLayout,
-            onEnter: () => hover('desktop.classicToursDesc')
-          })
+          onOffRow(t('desktop.classicTips'), tipsEnabled, changeTipsEnabled, 'desktop.classicTipsDesc'),
+          onOffRow(t('desktop.classicTours'), toursEnabled, changeToursEnabled, 'desktop.classicToursDesc')
         ]
       })
 
-  const secKeepAwake = keepAwakeSupported() && jsx(BehaviorRow, {
-    title: t('desktop.keepAwake'),
-    options: KEEP_AWAKE_OPTIONS.map((o) => ({ ...o, label: label(o) })),
-    value: keepAwakeMode,
-    onChange: changeKeepAwake,
-    stacked: stackedLayout,
-    onEnter: () => hover('desktop.keepAwakeDesc')
+  const secKeepAwake = keepAwakeSupported() && segRow(t('desktop.keepAwake'), KEEP_AWAKE_OPTIONS, keepAwakeMode, changeKeepAwake, 'desktop.keepAwakeDesc')
+  const secTray = trayBridge && onOffRow(t('desktop.tray'), trayState.enabled, toggleTray, 'desktop.trayDesc', {
+    disabled: !trayState.available || trayState.busy
   })
 
-  const secTray = trayBridge && jsx(BehaviorRow, {
-        title: t('desktop.tray'),
-        options: [
-          { id: 'off', label: t('intro.off') },
-          { id: 'on', label: t('intro.on') }
-        ],
-        value: trayState.enabled ? 'on' : 'off',
-        onChange: (id) => toggleTray(id === 'on'),
-        disabled: !trayState.available || trayState.busy,
-        stacked: stackedLayout,
-        onEnter: () => hover('desktop.trayDesc')
+  // 缩放：竖排两行（界面缩放 / 聊天文字大小），flexShrink:0 保底不被压缩
+  const scaleRow = (titleKey, descKey, options, value, onChange) => jsxs('div', {
+    onMouseEnter: () => hover(descKey),
+    className: 'flex items-center gap-2 rounded-md px-2 py-1.5 hover:bg-(--chrome-action-hover)',
+    children: [
+      jsx('div', { className: 'min-w-0 flex-1 text-[0.75rem] leading-tight', children: t(titleKey) }),
+      jsx('div', {
+        style: { flexShrink: 0, transform: 'scale(0.9)', transformOrigin: 'right center' },
+        children: jsx(SegmentedControl, { options, value, onChange, 'aria-label': t(titleKey) })
       })
-
-  // 缩放区块（宽三栏下并排一行：左界面缩放 ｜ 右聊天文字大小，省高且对称）
-  // 缩放：竖排两行（界面缩放 / 聊天文字大小）。
-  // 原来是通栏横排两列，放进窄右列后每列只剩半列宽，文字竖排、控件重叠。
-  // flexShrink:0 —— 被 secIntro 的 flex-1 顶到底部时保持自身高度不被压缩
+    ]
+  })
   const secScale = jsxs('div', {
     className: 'flex flex-col',
     style: { flexShrink: 0, marginTop: '4px', paddingTop: '4px', borderTop: '1px solid var(--ui-stroke-secondary)' },
     children: [
-      jsxs('div', {
-        onMouseEnter: () => hover('zoom.desc'),
-        className: 'flex items-center gap-2 rounded-md px-2 py-1.5 hover:bg-(--chrome-action-hover)',
-        children: [
-          jsx('div', { className: 'min-w-0 flex-1 text-[0.75rem] leading-tight', children: t('zoom.title') }),
-          jsx('div', {
-            style: { flexShrink: 0, transform: 'scale(0.9)', transformOrigin: 'right center' },
-            children: jsx(SegmentedControl, {
-              options: ZOOM_OPTIONS,
-              value: zoom,
-              onChange: setZoom,
-              'aria-label': t('zoom.title')
-            })
-          })
-        ]
-      }),
-      jsxs('div', {
-        onMouseEnter: () => hover('chatScale.desc'),
-        className: 'flex items-center gap-2 rounded-md px-2 py-1.5 hover:bg-(--chrome-action-hover)',
-        children: [
-          jsx('div', { className: 'min-w-0 flex-1 text-[0.75rem] leading-tight', children: t('chatScale.title') }),
-          jsx('div', {
-            style: { flexShrink: 0, transform: 'scale(0.9)', transformOrigin: 'right center' },
-            children: jsx(SegmentedControl, {
-              options: CHAT_SCALE_OPTIONS,
-              value: chatScale,
-              onChange: setChatScale,
-              'aria-label': t('chatScale.title')
-            })
-          })
-        ]
-      })
+      scaleRow('zoom.title', 'zoom.desc', ZOOM_OPTIONS, zoom, setZoom),
+      scaleRow('chatScale.title', 'chatScale.desc', CHAT_SCALE_OPTIONS, chatScale, setChatScale)
     ]
   })
 
-  // 底部说明带：悬停联动（支持 i18n key 与主题实时简介）
-  const secFooter = jsx('div', {
-    className: 'mt-1 flex items-center gap-2 border-t border-(--ui-stroke-secondary) px-2 pt-2',
-    children: jsx('div', {
-      style: { minHeight: '2rem', lineHeight: 1.25, display: 'flex', alignItems: 'center' },
-      className: 'min-w-0 flex-1 text-[0.625rem] leading-tight text-(--ui-text-quaternary)',
-      children: footerText
-    })
-  })
+  // 底部说明带：独立组件，悬停零整面板重绘
+  const secFooter = jsx(FooterBar, { bus: hoverBus, t })
 
   // 两栏平衡：左列放「外观 + 布局」的重块（主题网格、强调色、背景图案胶囊），
   // 右列放「对话 + 设备 + 自建」的轻行（单行开关、滑杆）。
@@ -4009,10 +3676,11 @@ export default {
       // 反向同步（哪怕 hub 弹窗此刻没开，下次打开也已是最新值）。
       startNativeZoomWatch()
 
+      let unsubLang = null
       // 卸载/重载时清理注入，不留残留
       ctx.onDispose(() => {
         if (typeof unwatchIntro === 'function') unwatchIntro()
-        langObserver.disconnect()
+        if (unsubLang) unsubLang()
         removePaper()
         removeFont()
         removeComposerPolish()
@@ -4062,13 +3730,12 @@ export default {
       ctx.register(statusbarData())
 
       let lastStatusbarLang = document.documentElement.lang
-      const langObserver = new MutationObserver(() => {
+      unsubLang = subRootAttr('lang', () => {
         const lang = document.documentElement.lang
         if (!lang || lang === lastStatusbarLang) return
         lastStatusbarLang = lang
         ctx.register(statusbarData())
       })
-      langObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] })
     } catch (e) {
       host.notify({ kind: 'error', message: ti18n('notify.failed') + (e && e.message) })
     }
