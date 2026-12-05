@@ -1,14 +1,13 @@
-# hermes-appearance-hub-line · agent 工作约定
+# hermes-appearance-hub · agent 工作约定
 
-**这是什么**：外观整合插件的**工作副本**。`line` 分支是自用主线，运行现场由它生成。
+**这是什么**：外观整合插件的唯一源码仓，默认分支 `main` 即主线，运行现场由它生成。
 
-## 三条路径别搞混
+## 两条路径别搞混
 
 | 路径 | 角色 |
 |---|---|
-| `~/Projects/hermes-appearance-hub-line/desktop/plugin.js` | **源**（改这里） |
+| `~/Projects/catalog-prep/hermes-appearance-hub/desktop/plugin.js` | **源**（改这里，`main` 分支） |
 | `~/.hermes/desktop-plugins/hermes-appearance-hub/plugin.js` | **运行现场**（只由脚本写，不手改） |
-| `~/Projects/catalog-prep/hermes-appearance-hub` | **主仓**（默认分支检出；本目录是它的 linked worktree） |
 
 ## 产物落点与构建
 
@@ -31,16 +30,12 @@ node scripts/build-live.mjs
 
 - **不直接 `cp` 仓库文件到现场**——会抹掉 LIVE-ONLY 段，输入框字体立刻失效。
 - **不原地手改现场**——仓库与现场会双向分叉，越迭代越乱。
-- 不在 `catalog-prep/hermes-appearance-hub`（主仓）里改功能，那边是主仓检出，改功能一律在本目录。
 - 判现场身份用 **blob 哈希对位**，不凭分支名新旧。
 
-## 分支分工
+## 分支说明
 
-| 分支 | 用途 |
-|---|---|
-| `line` | 自用主线，现场跑的就是它（当前所在） |
-| `main` | 与 line 同步（同一 commit），仓库默认分支，供 GitHub 首页与官方目录读取 |
+- `main`：唯一主线与默认分支，同时供本地构建与 GitHub 首页 / 官方目录读取。
 
-> `v4` 合规迁移分支已于 2026-12 废弃删除——官方 portal 壳字体改由 `--dt-font-chosen` 派生（`type.css` 里 `--portal-font-display: var(--dt-font-chosen, 'Oswald')`），line 已覆盖该能力。原 commit 保留在 tag `archive/v4-spike`，需要时 `git checkout archive/v4-spike` 可回溯。
+> 历史分支说明：旧 `line` worktree 已合并进 `main` 并清理；`v4` 合规迁移分支已于 2026-12 废弃删除（原 commit 保留在 tag `archive/v4-spike`，需要时 `git checkout archive/v4-spike` 可回溯）。
 
 细节 → 参考库 `Hermes/07｜桌面插件开发实战.md`「外观插件仓 hermes-appearance-hub 工作流」节
