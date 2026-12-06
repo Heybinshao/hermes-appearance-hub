@@ -872,13 +872,18 @@ function applyFont() {
   // 默认 hub：等价 v3.0.0 前行为，老用户零打扰。mono/kbd/tooltip 恒随开关（官方链不碰）。
   const winner = ctxRef ? ctxRef.storage.get(FONT_WINNER_KEY, 'hub') : 'hub'
   const sansDecl = winner === 'hub' ? '--dt-font-sans:' + FONT_SANS + ' !important;' : ''
+  // 过渡补丁（官方修好 :lang() 分支即退役）——composer 输入框字体覆盖
+  const composerDecl = winner === 'hub'
+    ? '[data-slot="composer-rich-input"]{font-family:var(--hub-ui-font) !important}'
+    : ''
   const chosenDecl = winner === 'hub' ? '--dt-font-chosen:"LXGW WenKai" !important;' : ''
   style.textContent =
     ':root{' + sansDecl + chosenDecl +
     '--dt-font-mono:' + FONT_MONO + ' !important;' +
     '--dt-font-kbd:' + FONT_SANS + ' !important;' +
     '--hub-ui-font:' + FONT_SANS + '}' +
-    '[data-slot="tooltip-content"] > span{font-family:var(--hub-ui-font) !important}'
+    '[data-slot="tooltip-content"] > span{font-family:var(--hub-ui-font) !important}' +
+    composerDecl
 }
 
 // 官方聊天字体编辑监听（常驻，register 挂、dispose 摘）：只认「用户字体段」变化——
