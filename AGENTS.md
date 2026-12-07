@@ -17,7 +17,7 @@
 node scripts/build-live.mjs
 ```
 
-脚本做三件事：读仓库版 → 把现场独有的 **LIVE-ONLY 段**（当前是 composer 输入框字体覆盖，绕官方 `:lang(zh)` 把 `--dt-font-sans` 挤到 fallback 末尾的 bug）插回去 → 写现场，每步带 assert。写盘后硬门禁 `node --check`。
+脚本做三件事：读仓库版 → 原样写现场 → 逐字节对账 + `node --check` 硬门禁。仓库自 2026-12 起是唯一真源（含 composer 输入框字体覆盖的过渡补丁，源码内注释「过渡补丁（官方修好 :lang() 分支即退役）」；该补丁退役时同步改脚本里的 `composerDecl` 计数断言）。现场不再有独有段，不要再引入 LIVE-ONLY 分叉。
 
 ## 怎么算完
 
@@ -28,7 +28,7 @@ node scripts/build-live.mjs
 
 ## 不能动
 
-- **不直接 `cp` 仓库文件到现场**——会抹掉 LIVE-ONLY 段，输入框字体立刻失效。
+- **不手跑裸 `cp`**——绕过语法门禁与逐字节对账；现场语法坏 = 整插件加载失败。同步只走 `node scripts/build-live.mjs`。
 - **不原地手改现场**——仓库与现场会双向分叉，越迭代越乱。
 - 判现场身份用 **blob 哈希对位**，不凭分支名新旧。
 
