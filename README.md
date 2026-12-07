@@ -132,17 +132,16 @@ cd hermes-appearance-hub
 node scripts/build-live.mjs
 ```
 
-`scripts/build-live.mjs` 把仓库里的 `desktop/plugin.js` 同步到本地运行现场
-（`~/.hermes/desktop-plugins/hermes-appearance-hub/`），并把现场独有的
-LIVE-ONLY 段插回去。
+`scripts/build-live.mjs` 把仓库里的 `desktop/plugin.js` 原样同步到本地运行现场
+（`~/.hermes/desktop-plugins/hermes-appearance-hub/`），并做逐字节对账与
+`node --check` 硬门禁。
 
-**为什么需要这个脚本**：运行现场带着仓库里没有的段落（当前是 composer
-输入框字体覆盖，绕官方 `:lang(zh)` 语言分支把 `--dt-font-sans` 挤到
-fallback 末尾的 bug）。直接 `cp` 仓库文件会把那段抹掉，导致输入框字体失效；
-而原地手改现场会让仓库与现场双向分叉。所以固定走：读仓库版 → 脚本化插入
-LIVE-ONLY 段 → 写现场，三步各带 assert——锚点对不上就中止、不写半个文件，
-写盘后必过 `node --check`（现场语法坏掉不是局部降级，是整插件加载失败、
-状态栏入口直接消失）。
+**为什么走脚本、不用裸 `cp`**：仓库自 2026-12 起是唯一真源，含 composer
+输入框字体覆盖的过渡补丁（源码内注释「过渡补丁（官方修好 :lang() 分支
+即退役）」）——早期它以「现场独有段」存在、由脚本插回，段并入仓库后该拼接
+逻辑退役。现在脚本只做：读仓库版 → 写现场 → 不一致或语法不过就报停
+（现场语法坏掉不是局部降级，是整插件加载失败、状态栏入口直接消失）；
+原地手改现场会让仓库与现场双向分叉，所以别手改、别裸 `cp`。
 
 改完刷新：磁盘插件 5 秒热加载，重开浮窗即可（改桌面端自身才需要 ⌘Q）。
 
