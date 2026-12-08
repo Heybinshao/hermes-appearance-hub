@@ -2089,124 +2089,125 @@ const USER_THEMES =
   "binshao": {
     "name": "binshao",
     "label": "Binshao",
-    "description": "暖纸色系移植版，明暗双模式；锁定专属暖棕/暖金配色，不响应强调色设置。",
+    "description": "Primary 2.11 暖纸与包豪斯四色体系，明暗双模式；保留原版红蓝黄绿语义配色，不响应强调色设置。",
     "colors": {
-      "background": "#eee6db",
-      "foreground": "#4f351c",
-      "card": "#ecdecb",
-      "cardForeground": "#4f351c",
-      "muted": "#f2ece3",
-      "mutedForeground": "#755d3e",
-      "popover": "#d9c2a3",
-      "popoverForeground": "#4f351c",
-      "primary": "#82674d",
+      "background": "#f8f5f1",
+      "foreground": "#432e14",
+      "card": "#f2ece3",
+      "cardForeground": "#432e14",
+      "muted": "#eee7dd",
+      "mutedForeground": "#655134",
+      "popover": "#fcfaf8",
+      "popoverForeground": "#432e14",
+      "primary": "#22729b",
       "primaryForeground": "#fcfaf8",
-      "secondary": "#f2ece3",
-      "secondaryForeground": "#4f351c",
-      "accent": "#f1ede7",
-      "accentForeground": "#4f351c",
+      "secondary": "#eee7dd",
+      "secondaryForeground": "#432e14",
+      "accent": "#f2ece3",
+      "accentForeground": "#432e14",
       "border": "#e4d7c3",
-      "input": "#d7c4a8",
-      "ring": "#82674d",
-      "midground": "#82674d",
+      "input": "#cfb696",
+      "ring": "#22729b",
+      "midground": "#22729b",
       "midgroundForeground": "#fcfaf8",
-      "composerRing": "#82674d",
+      "composerRing": "#22729b",
       "destructive": "#bf3f36",
       "destructiveForeground": "#fcfaf8",
-      "sidebarBackground": "#ebe3d6",
-      "sidebarBorder": "#cfb696",
-      "userBubble": "#ecdecb",
+      "sidebarBackground": "#eee7dd",
+      "sidebarBorder": "#e4d7c3",
+      "userBubble": "#ebe3d6",
       "userBubbleBorder": "#e4d7c3"
     },
     "darkColors": {
-      "background": "#352b22",
-      "foreground": "#f3e6d4",
-      "card": "#463729",
-      "cardForeground": "#f3e6d4",
+      "background": "#342b23",
+      "foreground": "#f0e4d5",
+      "card": "#3a3127",
+      "cardForeground": "#f0e4d5",
       "muted": "#2a231d",
-      "mutedForeground": "#d2b48a",
-      "popover": "#4f3f2d",
-      "popoverForeground": "#f3e6d4",
-      "primary": "#e0b56a",
-      "primaryForeground": "#1c1814",
+      "mutedForeground": "#c7b194",
+      "popover": "#41352a",
+      "popoverForeground": "#f0e4d5",
+      "primary": "#4db2d1",
+      "primaryForeground": "#1f1a14",
       "secondary": "#2a231d",
-      "secondaryForeground": "#f3e6d4",
-      "accent": "#ded1c2",
-      "accentForeground": "#1c1814",
+      "secondaryForeground": "#f0e4d5",
+      "accent": "#ddcab1",
+      "accentForeground": "#1f1a14",
       "border": "#6b563d",
-      "input": "#48392c",
-      "ring": "#e0b56a",
-      "midground": "#c9a06a",
-      "midgroundForeground": "#1c1814",
-      "composerRing": "#e0b56a",
-      "destructive": "#b82924",
+      "input": "#51402f",
+      "ring": "#4db2d1",
+      "midground": "#4197b9",
+      "midgroundForeground": "#1f1a14",
+      "composerRing": "#4db2d1",
+      "destructive": "#e02f29",
       "destructiveForeground": "#fcfaf8",
-      "sidebarBackground": "#1c1814",
-      "sidebarBorder": "#9a8060",
-      "userBubble": "#4f3f2d",
+      "sidebarBackground": "#2a231d",
+      "sidebarBorder": "#51402f",
+      "userBubble": "#4a3b2c",
       "userBubbleBorder": "#6b563d"
     },
     "terminal": {
-      "foreground": "#4f351c",
-      "cursor": "#82674d",
-      "selectionBackground": "rgba(248, 197, 46, 0.2)",
-      "black": "#3b2712",
-      "red": "#a62b22",
-      "green": "#216944",
-      "yellow": "#7a5800",
-      "blue": "#1b5e8a",
+      "foreground": "#432e14",
+      "cursor": "#22729b",
+      "selectionBackground": "rgba(248, 197, 46, 0.28)",
+      "black": "#432e14",
+      "red": "#bf3f36",
+      "green": "#1a7a4f",
+      "yellow": "#8c5d00",
+      "blue": "#22729b",
       "magenta": "#6c3f8a",
       "cyan": "#1d6373",
-      "white": "#6b563f",
-      "brightBlack": "#5f4932",
-      "brightRed": "#942119",
-      "brightGreen": "#1a5738",
-      "brightYellow": "#684a00",
-      "brightBlue": "#154f75",
-      "brightMagenta": "#5c3278",
-      "brightCyan": "#165261",
-      "brightWhite": "#4f351c"
+      "white": "#655134",
+      "brightBlack": "#7b6242",
+      "brightRed": "#9a2219",
+      "brightGreen": "#146340",
+      "brightYellow": "#754d00",
+      "brightBlue": "#0a4976",
+      "brightMagenta": "#593075",
+      "brightCyan": "#144e5c",
+      "brightWhite": "#432e14"
     },
     "darkTerminal": {
-      "foreground": "#f3e6d4",
-      "cursor": "#e0b56a",
-      "selectionBackground": "rgba(249, 207, 81, 0.2)",
-      "black": "#2b231d",
-      "red": "#f7786e",
-      "green": "#45bd86",
-      "yellow": "#e8b434",
-      "blue": "#5ebde0",
+      "foreground": "#f0e4d5",
+      "cursor": "#4db2d1",
+      "selectionBackground": "rgba(249, 207, 81, 0.24)",
+      "black": "#2a231d",
+      "red": "#f7685e",
+      "green": "#2ea873",
+      "yellow": "#e5aa1f",
+      "blue": "#4db2d1",
       "magenta": "#a79ef0",
       "cyan": "#74cbe0",
       "white": "#f0e4d5",
-      "brightBlack": "#a88f72",
-      "brightRed": "#fc948b",
-      "brightGreen": "#6ad4a2",
+      "brightBlack": "#a88d67",
+      "brightRed": "#fc887f",
+      "brightGreen": "#54c995",
       "brightYellow": "#f2cc68",
-      "brightBlue": "#82d0eb",
+      "brightBlue": "#78c8e2",
       "brightMagenta": "#c2bbf7",
       "brightCyan": "#96dce8",
       "brightWhite": "#faf2e6"
     },
     "customCSS": `
-/* ── Binshao: Portal redesigned shell alignment (light + dark) ───────
-   Aligned to Hermes Portal's canvas → sidebar → stage → card → composer/bubble
-   surface hierarchy while leaving Classic shell's solve-seeds.mjs chain untouched. */
+/* ── Binshao: Portal redesigned shell alignment (Primary 2.11.0-beta faithful) ───────
+   Preserves Primary 2.11.0-beta's warm sunlit paper & chestnut ink alongside its iconic
+   Bauhaus red/blue/yellow/green semantic accents (inline code, toggles, nav, typography). */
 :root[data-shell="portal"][data-custom-skin][data-hermes-theme="binshao"] {
-  /* Distinct warm-paper ladder: window (#dcd0be) < sidebar (#e5dac9) < stage (#f3ede3) < composer (#fcfaf6),
-     with tactile parchment cards (#e7dccb), user bubbles (#e3d5c0) and lifted ivory status chips (#f7f2ea). */
-  --portal-skin-window: #dcd0be;
-  --portal-sidebar-background: #e5dac9;
-  --portal-page-sidebar-background: #e5dac9;
-  --portal-sidebar-panel-background: #e5dac9;
-  --portal-surface-stage: #f3ede3;
-  --portal-page-background: #f3ede3;
-  --portal-surface-stage-veil: #f3ede3;
-  --portal-surface-stage-veil-conversation: #f3ede3;
-  --portal-composer-fill: #fcfaf6;
-  --portal-surface-elevated: #fcfaf6;
-  --portal-welcome-card: #fcfaf6;
-  --portal-surface-card: #e7dccb;
+  /* Authentic Primary 2.11 light paper ladder:
+     window (#e6dccb) < sidebar l-gray-40 (#eee7dd) < card l-gray-30 (#f2ece3)
+     < stage l-gray-20 (#f8f5f1) < composer/chip l-gray-10 (#fcfaf8), bubble l-gray-50 (#ebe3d6). */
+  --portal-skin-window: #e6dccb;
+  --portal-sidebar-background: #eee7dd;
+  --portal-page-sidebar-background: #eee7dd;
+  --portal-sidebar-panel-background: #eee7dd;
+  --portal-surface-stage: #f8f5f1;
+  --portal-page-background: #f8f5f1;
+  --portal-surface-stage-veil: #f8f5f1;
+  --portal-surface-stage-veil-conversation: #f8f5f1;
+  --portal-composer-fill: #fcfaf8;
+  --portal-surface-elevated: #fcfaf8;
+  --portal-welcome-card: #fcfaf8;
+  --portal-surface-card: #f2ece3;
   --portal-surface-alert: var(--portal-surface-card);
   --portal-stroke-alert: var(--portal-stroke-edge);
   --portal-surface-keycap: var(--portal-surface-control);
@@ -2214,147 +2215,151 @@ const USER_THEMES =
   --portal-stroke-floating-menu: var(--portal-stroke-edge);
   --portal-surface-canvas: var(--portal-surface-stage);
   --portal-surface-floating: var(--portal-surface-elevated);
-  --portal-text-primary: var(--ui-base);
+  --portal-text-primary: #432e14;
   --portal-composer-cta-fill: var(--portal-surface-brand);
   --portal-composer-cta-ink: var(--portal-text-on-brand);
   --portal-pr-open-ink: var(--portal-status-online);
   --portal-pr-closed-ink: var(--portal-text-danger);
-  --portal-settings-card: #e7dccb;
-  --portal-surface-collection: #eae0d1;
-  --portal-surface-card-inline: #eae0d1;
-  --portal-surface-chrome: #f7f2ea;
-  --portal-surface-chrome-hover: #fcfaf6;
-  --portal-surface-chrome-pressed: #e7dccb;
-  --portal-status-chip-fill: #f7f2ea;
-  --portal-surface-control: #e4d8c6;
-  --portal-surface-control-hover: #dcd0bc;
-  --portal-surface-control-pressed: #d3c4ae;
-  --portal-surface-field: #fcfaf6;
-  --portal-surface-select: #e4d8c6;
-  --portal-surface-row-hover: #e6dac8;
-  --portal-surface-selected: #ddd0bc;
-  --portal-surface-floating-hover: #ece3d5;
-  --portal-rail-fill-hover: #d1c3ae;
-  --portal-rail-fill-selected: #c8b8a0;
-  --portal-rail-ink-selected: #4f351c;
-  --portal-nav-brand-ink: #4f351c;
-  --portal-nav-ink-active: #4f351c;
-  --portal-nav-fill-hover: #d5c7b2;
-  --portal-nav-fill-selected: #ccbc9f;
-  --portal-nav-handle-hover: #82674d;
-  --portal-nav-collapse-outline: color-mix(in srgb, #82674d 40%, transparent);
-  --portal-nav-collapse-tint: color-mix(in srgb, #82674d 10%, transparent);
-  --portal-sidebar-hover: #dcd0bc;
-  --portal-sidebar-row-selected: #d5c7b2;
-  --portal-sidebar-action: #ede4d6;
-  --portal-sidebar-action-key: #e2d5c2;
-  --portal-sidebar-action-rim: color-mix(in srgb, var(--ui-base) 18%, transparent);
-  --portal-sidebar-machine-fill: #dfd3c0;
-  --portal-sidebar-card: #ece2d4;
-  --portal-panel-action: #eae0d1;
-  --portal-panel-action-hover: #e0d3c0;
-  --portal-settings-link: #e4d8c6;
-  --portal-settings-divider: color-mix(in srgb, var(--ui-base) 14%, transparent);
-  --portal-settings-section-ink: color-mix(in srgb, var(--ui-base) 86%, transparent);
-  --portal-sidebar-agent-fill: #f2ebe0;
-  --portal-sidebar-agent-fill-open: #d8c9b4;
-  --portal-sidebar-agent-rule: color-mix(in srgb, var(--ui-base) 14%, transparent);
-  --portal-sidebar-agent-rule-open: color-mix(in srgb, var(--ui-base) 26%, transparent);
-  --portal-sidebar-count-fill: color-mix(in srgb, #82674d 18%, #e5dac9);
-  /* Unified warm-brown brand, focus, tabs, badges & status (zero cold blue/neon clash) */
-  --portal-surface-brand: #82674d;
-  --portal-surface-brand-hover: #6e563f;
-  --portal-surface-brand-pressed: #5e4833;
-  --portal-surface-brand-tile-hover: #6e563f;
-  --portal-surface-brand-tile-pressed: #5e4833;
-  --portal-surface-brand-chip-hover: #6e563f;
+  --portal-settings-card: #f2ece3;
+  --portal-surface-collection: #f2ece3;
+  --portal-surface-card-inline: #f2ece3;
+  --portal-surface-chrome: #f0e9de;
+  --portal-surface-chrome-hover: #e7decb;
+  --portal-surface-chrome-pressed: #dfd2bd;
+  --portal-status-chip-fill: #fcfaf8;
+  --portal-surface-control: #efe8dc;
+  --portal-surface-control-hover: #e6dccb;
+  --portal-surface-control-pressed: #ddd0ba;
+  --portal-surface-field: #fcfaf8;
+  --portal-surface-select: #efe8dc;
+  --portal-surface-row-hover: #ece3d4;
+  --portal-surface-selected: #e1d4bf;
+  --portal-surface-floating-hover: #ebe2d3;
+  --portal-rail-fill-hover: #f2ece3;
+  --portal-rail-fill-selected: #fcfaf8;
+  --portal-rail-ink-selected: #22729b;
+  --portal-nav-brand-ink: #432e14;
+  --portal-nav-ink-active: #432e14;
+  /* Crisp warm-cream hover & selection visible on both stage (#f8f5f1) and sidebar (#eee7dd) */
+  --portal-nav-fill-hover: #ebe2d3;
+  --portal-nav-fill-selected: #e4d7c3;
+  --portal-nav-handle-hover: #22729b;
+  --portal-nav-collapse-outline: color-mix(in srgb, #22729b 40%, transparent);
+  --portal-nav-collapse-tint: color-mix(in srgb, #22729b 10%, transparent);
+  --portal-sidebar-hover: #dfd2be;
+  --portal-sidebar-row-selected: #d2c0a4;
+  --portal-sidebar-action: #f5f0e8;
+  --portal-sidebar-action-key: #ebe3d6;
+  --portal-sidebar-action-rim: #dfd1bc;
+  --portal-sidebar-machine-fill: #ebe3d6;
+  --portal-sidebar-card: #f5f0e8;
+  --portal-panel-action: #f2ece3;
+  --portal-panel-action-hover: #e2d6c3;
+  --portal-settings-link: #f2ece3;
+  --portal-settings-divider: #e4d7c3;
+  --portal-settings-section-ink: #655134;
+  --portal-sidebar-agent-fill: #f6f1ea;
+  --portal-sidebar-agent-fill-open: #fcfaf8;
+  --portal-sidebar-agent-rule: #e4d7c3;
+  --portal-sidebar-agent-rule-open: #cfb696;
+  --portal-sidebar-count-fill: #e4d7c3;
+  /* Primary Bauhaus Cerulean Blue interactive brand (l-blue-30 #22729b / l-blue-40 #0a4976) */
+  --portal-surface-brand: #22729b;
+  --portal-surface-brand-hover: #185e82;
+  --portal-surface-brand-pressed: #0a4976;
+  --portal-surface-brand-tile-hover: #185e82;
+  --portal-surface-brand-tile-pressed: #0a4976;
+  --portal-surface-brand-chip-hover: #185e82;
   --portal-text-on-brand: #fcfaf8;
-  --portal-text-brand: #73563a;
-  --portal-surface-brand-selected: color-mix(in srgb, #82674d 16%, #f3ede3);
-  --portal-raw-brand-60: color-mix(in srgb, #82674d 60%, transparent);
-  --portal-surface-brand-card: color-mix(in srgb, #82674d 10%, #f3ede3);
-  --portal-surface-control-toggled: color-mix(in srgb, #82674d 18%, #f3ede3);
-  --portal-focus-ring-color: #82674d;
-  --portal-spectrum-red: #9c5a3c;
-  --portal-spectrum-yellow: #c99b4a;
-  --portal-stroke-hairline: color-mix(in srgb, var(--ui-base) 14%, transparent);
-  --portal-stroke-divider: color-mix(in srgb, var(--ui-base) 14%, transparent);
-  --portal-stroke-edge: color-mix(in srgb, var(--ui-base) 18%, transparent);
-  --portal-stroke-control: color-mix(in srgb, var(--ui-base) 24%, transparent);
-  --portal-stroke-field: color-mix(in srgb, var(--ui-base) 30%, transparent);
-  --portal-stroke-strong: color-mix(in srgb, var(--ui-base) 36%, transparent);
-  --portal-stroke-floating: color-mix(in srgb, var(--ui-base) 22%, transparent);
-  --portal-stroke-selected: color-mix(in srgb, #82674d 40%, transparent);
-  --portal-surface-scrim: rgb(42 28 16 / 0.36);
-  --ui-sidebar-surface-background: #e5dac9;
-  --ui-chat-surface-background: #f3ede3;
-  --ui-editor-surface-background: #f3ede3;
-  --ui-green: #245e3c;
-  /* Warm brown ink (#4f351c) AA contrast floor (≥ 4.5:1 across all lifted & deeper surfaces). */
-  --portal-text-secondary: color-mix(in srgb, var(--ui-base) 88%, transparent);
-  --portal-text-tertiary: color-mix(in srgb, var(--ui-base) 84%, transparent);
-  --portal-text-quaternary: color-mix(in srgb, var(--ui-base) 82%, transparent);
-  --portal-nav-ink: color-mix(in srgb, var(--ui-base) 84%, transparent);
-  --portal-nav-count-ink: color-mix(in srgb, var(--ui-base) 82%, transparent);
-  --portal-breadcrumb-ink: color-mix(in srgb, var(--ui-base) 82%, transparent);
-  --portal-breadcrumb-link-ink: #4f351c;
-  --portal-page-description-ink: color-mix(in srgb, var(--ui-base) 84%, transparent);
-  --portal-tab-ink: color-mix(in srgb, var(--ui-base) 84%, transparent);
-  --portal-tab-ink-active: #4f351c;
-  --portal-tab-count-ink: color-mix(in srgb, var(--ui-base) 82%, transparent);
-  --portal-tab-underline-hover: color-mix(in srgb, #82674d 35%, transparent);
-  --portal-tab-underline-active: #82674d;
-  --portal-text-chrome: color-mix(in srgb, var(--ui-base) 82%, transparent);
-  --portal-rail-ink: color-mix(in srgb, var(--ui-base) 82%, transparent);
-  --portal-text-quiet-opacity: 0.78;
-  --portal-composer-prompt-ink: var(--portal-text-tertiary);
-  --portal-surface-danger-solid: #a83228;
+  --portal-text-brand: #1c6287;
+  --portal-surface-brand-selected: #f2ece3;
+  --portal-raw-brand-60: color-mix(in srgb, #22729b 50%, transparent);
+  --portal-surface-brand-card: #f2ece3;
+  --portal-surface-control-toggled: #e8f1f6;
+  --portal-focus-ring-color: #22729b;
+  /* Primary Bauhaus Red & Yellow spectrum */
+  --portal-spectrum-red: #bf3f36;
+  --portal-spectrum-yellow: #ecb936;
+  /* Authentic Primary warm-cream borders (l-gray-60 #e4d7c3 & l-gray-70 #cfb696) */
+  --portal-stroke-hairline: color-mix(in srgb, #cfb696 46%, transparent);
+  --portal-stroke-divider: color-mix(in srgb, #cfb696 48%, transparent);
+  --portal-stroke-edge: #dfd1bc;
+  --portal-stroke-control: #d9c8b0;
+  --portal-stroke-field: #cfb696;
+  --portal-stroke-strong: #b79d7b;
+  --portal-stroke-floating: #dfd1bc;
+  --portal-stroke-selected: color-mix(in srgb, #22729b 42%, transparent);
+  --portal-surface-scrim: rgb(67 46 20 / 0.28);
+  --ui-sidebar-surface-background: #eee7dd;
+  --ui-chat-surface-background: #f8f5f1;
+  --ui-editor-surface-background: #f8f5f1;
+  --ui-green: #1a7a4f;
+  /* Authentic Primary warm chestnut ink ladder: l-gray-140 (#432e14) -> l-gray-120 (#655134) -> l-gray-110 (#7b6242) */
+  --portal-text-secondary: #655134;
+  --portal-text-tertiary: #7b6242;
+  --portal-text-quaternary: #7f6645;
+  --portal-nav-ink: #655134;
+  --portal-nav-count-ink: #7b6242;
+  --portal-breadcrumb-ink: #7b6242;
+  --portal-breadcrumb-link-ink: #432e14;
+  --portal-page-description-ink: #655134;
+  --portal-tab-ink: #655134;
+  --portal-tab-ink-active: #432e14;
+  --portal-tab-count-ink: #7b6242;
+  --portal-tab-underline-hover: color-mix(in srgb, #22729b 35%, transparent);
+  --portal-tab-underline-active: #22729b;
+  --portal-text-chrome: #655134;
+  --portal-rail-ink: #655134;
+  --portal-text-quiet-opacity: 0.72;
+  --portal-composer-prompt-ink: #7b6242;
+  /* Authentic Primary Bauhaus semantic palette (l-red / l-green / l-yellow / l-orange / l-blue) */
+  --portal-surface-danger-solid: #bf3f36;
   --portal-text-on-danger: #fcfaf8;
-  --portal-text-danger: #9c2b22;
-  --portal-surface-danger: #f3e1dc;
-  --portal-surface-danger-hover: #ecd4cc;
-  --portal-surface-danger-pressed: #e4c5bb;
-  --portal-stroke-danger: color-mix(in srgb, #9c2b22 45%, transparent);
-  --portal-status-online: #245e3c;
-  --portal-status-pending: #8c4b14;
-  --portal-status-attention: #7d4d07;
-  --portal-status-error-ink: #9c2b22;
-  --portal-badge-ok-fill: #e2ebdf;
-  --portal-badge-ok-ink: #245e3c;
-  --portal-badge-error-fill: #f3e1dc;
-  --portal-badge-error-ink: #9c2b22;
-  --portal-badge-warn-fill: #f3e8d0;
-  --portal-badge-warn-ink: #7d4d07;
-  --portal-badge-neutral-fill: #e3d6c4;
-  --portal-badge-neutral-ink: #4f351c;
-  --msg-chip-good-fill: #e2ebdf;
-  --msg-chip-good-ink: #245e3c;
-  --msg-chip-warn-fill: #f3e8d0;
-  --msg-chip-warn-ink: #7d4d07;
-  --msg-chip-attention-fill: #f3e8d0;
-  --msg-chip-attention-ink: #7d4d07;
-  --msg-chip-danger-fill: #f3e1dc;
-  --msg-chip-danger-ink: #9c2b22;
-  --msg-chip-neutral-fill: #e3d6c4;
-  --msg-chip-neutral-ink: #4f351c;
-  --msg-chip-brand-fill: color-mix(in srgb, #82674d 16%, #f3ede3);
-  --msg-chip-brand-ink: #73563a;
+  --portal-text-danger: #9a2219;
+  --portal-surface-danger: #f7e4e2;
+  --portal-surface-danger-hover: #f1d5d2;
+  --portal-surface-danger-pressed: #eac5c1;
+  --portal-stroke-danger: color-mix(in srgb, #bf3f36 42%, transparent);
+  --portal-status-online: #1a7a4f;
+  --portal-status-pending: #af3704;
+  --portal-status-attention: #8c5d00;
+  --portal-status-error-ink: #9a2219;
+  --portal-badge-ok-fill: #e3f1e9;
+  --portal-badge-ok-ink: #1a7a4f;
+  --portal-badge-error-fill: #f7e4e2;
+  --portal-badge-error-ink: #9a2219;
+  --portal-badge-warn-fill: #faf0d4;
+  --portal-badge-warn-ink: #8c5d00;
+  --portal-badge-neutral-fill: #ebe3d6;
+  --portal-badge-neutral-ink: #432e14;
+  --msg-chip-good-fill: #e3f1e9;
+  --msg-chip-good-ink: #1a7a4f;
+  --msg-chip-warn-fill: #faf0d4;
+  --msg-chip-warn-ink: #8c5d00;
+  --msg-chip-attention-fill: #faf0d4;
+  --msg-chip-attention-ink: #8c5d00;
+  --msg-chip-danger-fill: #f7e4e2;
+  --msg-chip-danger-ink: #9a2219;
+  --msg-chip-neutral-fill: #ebe3d6;
+  --msg-chip-neutral-ink: #432e14;
+  --msg-chip-brand-fill: #e6f1f7;
+  --msg-chip-brand-ink: #0a4976;
 }
 
 :root.dark[data-shell="portal"][data-custom-skin][data-hermes-theme="binshao"] {
-  /* Distinct espresso-walnut ladder: window (#14100d) < sidebar (#1e1914) < stage (#2a221c)
-     < card (#362d25) < composer/elevated (#3b3128) < bubble (#43372c), status chips (#2e261f). */
-  --portal-skin-window: #14100d;
-  --portal-sidebar-background: #1e1914;
-  --portal-page-sidebar-background: #1e1914;
-  --portal-sidebar-panel-background: #1e1914;
-  --portal-surface-stage: #2a221c;
-  --portal-page-background: #2a221c;
-  --portal-surface-stage-veil: #2a221c;
-  --portal-surface-stage-veil-conversation: #2a221c;
-  --portal-composer-fill: #3b3128;
-  --portal-surface-elevated: #3b3128;
-  --portal-surface-card: #362d25;
+  /* Authentic Primary 2.11 dark chocolate ladder with crisper stage (#312820) vs card (#3c3228):
+     window (#1f1a14) < sidebar (#29221c) < stage (#312820) < card (#3c3228) < composer (#43372c) < bubble (#4d3e30). */
+  --portal-skin-window: #1f1a14;
+  --portal-sidebar-background: #29221c;
+  --portal-page-sidebar-background: #29221c;
+  --portal-sidebar-panel-background: #29221c;
+  --portal-surface-stage: #312820;
+  --portal-page-background: #312820;
+  --portal-surface-stage-veil: #312820;
+  --portal-surface-stage-veil-conversation: #312820;
+  --portal-composer-fill: #43372c;
+  --portal-surface-elevated: #43372c;
+  --portal-surface-card: #3c3228;
   --portal-surface-alert: var(--portal-surface-card);
   --portal-stroke-alert: var(--portal-stroke-edge);
   --portal-surface-keycap: var(--portal-surface-control);
@@ -2362,131 +2367,132 @@ const USER_THEMES =
   --portal-stroke-floating-menu: var(--portal-stroke-edge);
   --portal-surface-canvas: var(--portal-surface-stage);
   --portal-surface-floating: var(--portal-surface-elevated);
-  --portal-text-primary: var(--ui-base);
+  --portal-text-primary: #f0e4d5;
   --portal-composer-cta-fill: var(--portal-surface-brand);
   --portal-composer-cta-ink: var(--portal-text-on-brand);
   --portal-pr-open-ink: var(--portal-status-online);
   --portal-pr-closed-ink: var(--portal-text-danger);
-  --portal-settings-card: #362d25;
-  --portal-surface-collection: #332a22;
-  --portal-welcome-card: #382f26;
-  --portal-surface-card-inline: #362d25;
-  --portal-surface-chrome: #2e261f;
-  --portal-surface-chrome-hover: #3a3027;
-  --portal-surface-chrome-pressed: #45392f;
-  --portal-status-chip-fill: #2e261f;
-  --portal-surface-control: #382f26;
-  --portal-surface-control-hover: #44392e;
-  --portal-surface-control-pressed: #504336;
-  --portal-surface-field: #3b3128;
-  --portal-surface-select: #382f26;
-  --portal-surface-row-hover: #382f27;
-  --portal-surface-selected: #44392f;
-  --portal-surface-floating-hover: #463b30;
-  --portal-rail-fill-hover: #261f19;
-  --portal-rail-fill-selected: #332a22;
-  --portal-rail-ink-selected: #f3e6d4;
-  --portal-nav-brand-ink: #f3e6d4;
-  --portal-nav-ink-active: #f3e6d4;
-  --portal-nav-fill-hover: #2c251e;
-  --portal-nav-fill-selected: #382f26;
-  --portal-nav-handle-hover: #e0b56a;
-  --portal-nav-collapse-outline: color-mix(in srgb, #e0b56a 40%, transparent);
-  --portal-nav-collapse-tint: color-mix(in srgb, #e0b56a 10%, transparent);
-  --portal-sidebar-hover: #2c251e;
-  --portal-sidebar-row-selected: #382f26;
-  --portal-sidebar-action: #2b241d;
-  --portal-sidebar-action-key: #362d24;
-  --portal-sidebar-action-rim: color-mix(in srgb, var(--ui-base) 18%, transparent);
-  --portal-sidebar-machine-fill: #26201a;
-  --portal-sidebar-card: #2c241d;
-  --portal-panel-action: #332a22;
-  --portal-panel-action-hover: #3e3329;
-  --portal-settings-link: #362d25;
-  --portal-settings-divider: color-mix(in srgb, var(--ui-base) 14%, transparent);
-  --portal-settings-section-ink: color-mix(in srgb, var(--ui-base) 84%, transparent);
-  --portal-sidebar-agent-fill: #2b241d;
-  --portal-sidebar-agent-fill-open: #3c3228;
-  --portal-sidebar-agent-rule: color-mix(in srgb, var(--ui-base) 14%, transparent);
-  --portal-sidebar-agent-rule-open: color-mix(in srgb, var(--ui-base) 26%, transparent);
-  --portal-sidebar-count-fill: color-mix(in srgb, #e0b56a 20%, #1e1914);
-  /* Unified warm-gold brand, focus, tabs, badges & status on dark espresso */
-  --portal-surface-brand: #e0b56a;
-  --portal-surface-brand-hover: #ebc684;
-  --portal-surface-brand-pressed: #cca054;
-  --portal-surface-brand-tile-hover: #ebc684;
-  --portal-surface-brand-tile-pressed: #cca054;
-  --portal-surface-brand-chip-hover: #ebc684;
-  --portal-text-on-brand: #1c1814;
-  --portal-text-brand: #e5be78;
-  --portal-surface-brand-selected: color-mix(in srgb, #e0b56a 20%, #2a221c);
-  --portal-raw-brand-60: color-mix(in srgb, #e0b56a 60%, transparent);
-  --portal-surface-brand-card: color-mix(in srgb, #e0b56a 12%, #2a221c);
-  --portal-surface-control-toggled: color-mix(in srgb, #e0b56a 20%, #2a221c);
-  --portal-focus-ring-color: #e0b56a;
-  --portal-spectrum-red: #c96c50;
-  --portal-spectrum-yellow: #e0b56a;
-  --portal-stroke-hairline: color-mix(in srgb, var(--ui-base) 14%, transparent);
-  --portal-stroke-divider: color-mix(in srgb, var(--ui-base) 14%, transparent);
-  --portal-stroke-edge: color-mix(in srgb, var(--ui-base) 18%, transparent);
-  --portal-stroke-control: color-mix(in srgb, var(--ui-base) 24%, transparent);
-  --portal-stroke-field: color-mix(in srgb, var(--ui-base) 30%, transparent);
-  --portal-stroke-strong: color-mix(in srgb, var(--ui-base) 34%, transparent);
-  --portal-stroke-floating: color-mix(in srgb, var(--ui-base) 20%, transparent);
-  --portal-stroke-selected: color-mix(in srgb, #e0b56a 38%, transparent);
-  --portal-surface-scrim: rgb(10 7 5 / 0.62);
-  --ui-sidebar-surface-background: #1e1914;
-  --ui-chat-surface-background: #2a221c;
-  --ui-editor-surface-background: #2a221c;
-  --ui-green: #6ec492;
-  --portal-text-secondary: color-mix(in srgb, var(--ui-base) 78%, transparent);
-  --portal-text-tertiary: color-mix(in srgb, var(--ui-base) 70%, transparent);
-  --portal-text-quaternary: color-mix(in srgb, var(--ui-base) 64%, transparent);
-  --portal-nav-ink: color-mix(in srgb, var(--ui-base) 76%, transparent);
-  --portal-nav-count-ink: color-mix(in srgb, var(--ui-base) 66%, transparent);
-  --portal-breadcrumb-ink: color-mix(in srgb, var(--ui-base) 66%, transparent);
-  --portal-breadcrumb-link-ink: #f3e6d4;
-  --portal-page-description-ink: color-mix(in srgb, var(--ui-base) 78%, transparent);
-  --portal-tab-ink: color-mix(in srgb, var(--ui-base) 76%, transparent);
-  --portal-tab-ink-active: #f3e6d4;
-  --portal-tab-count-ink: color-mix(in srgb, var(--ui-base) 66%, transparent);
-  --portal-tab-underline-hover: color-mix(in srgb, #e0b56a 38%, transparent);
-  --portal-tab-underline-active: #e0b56a;
-  --portal-text-chrome: color-mix(in srgb, var(--ui-base) 68%, transparent);
-  --portal-rail-ink: color-mix(in srgb, var(--ui-base) 68%, transparent);
-  --portal-text-quiet-opacity: 0.66;
-  --portal-composer-prompt-ink: var(--portal-text-tertiary);
-  --portal-surface-danger-solid: #992922;
+  --portal-settings-card: #3c3228;
+  --portal-surface-collection: #3a3026;
+  --portal-welcome-card: #3e342a;
+  --portal-surface-card-inline: #3c3228;
+  --portal-surface-chrome: #2f2720;
+  --portal-surface-chrome-hover: #3c3228;
+  --portal-surface-chrome-pressed: #483c30;
+  --portal-status-chip-fill: #332a22;
+  --portal-surface-control: #3e3429;
+  --portal-surface-control-hover: #493d30;
+  --portal-surface-control-pressed: #544536;
+  --portal-surface-field: #43372c;
+  --portal-surface-select: #3e3429;
+  --portal-surface-row-hover: #3e3329;
+  --portal-surface-selected: #4b3e31;
+  --portal-surface-floating-hover: #524436;
+  --portal-rail-fill-hover: #2f2720;
+  --portal-rail-fill-selected: #3c3228;
+  --portal-rail-ink-selected: #4db2d1;
+  --portal-nav-brand-ink: #f0e4d5;
+  --portal-nav-ink-active: #f0e4d5;
+  --portal-nav-fill-hover: #3f342a;
+  --portal-nav-fill-selected: #4b3e31;
+  --portal-nav-handle-hover: #4db2d1;
+  --portal-nav-collapse-outline: color-mix(in srgb, #4db2d1 42%, transparent);
+  --portal-nav-collapse-tint: color-mix(in srgb, #4db2d1 12%, transparent);
+  --portal-sidebar-hover: #3c3228;
+  --portal-sidebar-row-selected: #493c2f;
+  --portal-sidebar-action: #322a22;
+  --portal-sidebar-action-key: #3e3429;
+  --portal-sidebar-action-rim: #51402f;
+  --portal-sidebar-machine-fill: #2f2720;
+  --portal-sidebar-card: #322a22;
+  --portal-panel-action: #3a3026;
+  --portal-panel-action-hover: #45392d;
+  --portal-settings-link: #3c3228;
+  --portal-settings-divider: #483b2e;
+  --portal-settings-section-ink: #ddcab1;
+  --portal-sidebar-agent-fill: #322a22;
+  --portal-sidebar-agent-fill-open: #41352a;
+  --portal-sidebar-agent-rule: #483b2e;
+  --portal-sidebar-agent-rule-open: #6b563d;
+  --portal-sidebar-count-fill: #3e3429;
+  /* Primary Dark Bauhaus Sky-Blue interactive brand (d-blue-20 #4db2d1) */
+  --portal-surface-brand: #4db2d1;
+  --portal-surface-brand-hover: #69c3de;
+  --portal-surface-brand-pressed: #3b9cb9;
+  --portal-surface-brand-tile-hover: #69c3de;
+  --portal-surface-brand-tile-pressed: #3b9cb9;
+  --portal-surface-brand-chip-hover: #69c3de;
+  --portal-text-on-brand: #1f1a14;
+  --portal-text-brand: #69c3de;
+  --portal-surface-brand-selected: #3e3429;
+  --portal-raw-brand-60: color-mix(in srgb, #4db2d1 55%, transparent);
+  --portal-surface-brand-card: #3c3228;
+  --portal-surface-control-toggled: #2a3f4a;
+  --portal-focus-ring-color: #4db2d1;
+  --portal-spectrum-red: #f7685e;
+  --portal-spectrum-yellow: #e5aa1f;
+  --portal-stroke-hairline: color-mix(in srgb, #ddcab1 11%, transparent);
+  --portal-stroke-divider: color-mix(in srgb, #ddcab1 11%, transparent);
+  --portal-stroke-edge: color-mix(in srgb, #ddcab1 15%, transparent);
+  --portal-stroke-control: #51402f;
+  --portal-stroke-field: #6b563d;
+  --portal-stroke-strong: #856d50;
+  --portal-stroke-floating: #51402f;
+  --portal-stroke-selected: color-mix(in srgb, #4db2d1 40%, transparent);
+  --portal-surface-scrim: rgb(16 12 8 / 0.62);
+  --ui-sidebar-surface-background: #29221c;
+  --ui-chat-surface-background: #312820;
+  --ui-editor-surface-background: #312820;
+  --ui-green: #2ea873;
+  /* Authentic Primary dark cream ink ladder: d-gray-10 (#f0e4d5) -> d-gray-20 (#ddcab1) -> d-gray-30 (#c7b194) */
+  --portal-text-secondary: #ddcab1;
+  --portal-text-tertiary: #c7b194;
+  --portal-text-quaternary: #b59d7e;
+  --portal-nav-ink: #ddcab1;
+  --portal-nav-count-ink: #c7b194;
+  --portal-breadcrumb-ink: #c7b194;
+  --portal-breadcrumb-link-ink: #f0e4d5;
+  --portal-page-description-ink: #ddcab1;
+  --portal-tab-ink: #ddcab1;
+  --portal-tab-ink-active: #f0e4d5;
+  --portal-tab-count-ink: #c7b194;
+  --portal-tab-underline-hover: color-mix(in srgb, #4db2d1 38%, transparent);
+  --portal-tab-underline-active: #4db2d1;
+  --portal-text-chrome: #c7b194;
+  --portal-rail-ink: #c7b194;
+  --portal-text-quiet-opacity: 0.72;
+  --portal-composer-prompt-ink: #c7b194;
+  --portal-surface-danger-solid: #b8332a;
   --portal-text-on-danger: #fcfaf8;
-  --portal-text-danger: #f2867a;
-  --portal-surface-danger: color-mix(in srgb, #d94a3f 14%, #2a221c);
-  --portal-surface-danger-hover: color-mix(in srgb, #d94a3f 22%, #2a221c);
-  --portal-surface-danger-pressed: color-mix(in srgb, #d94a3f 28%, #2a221c);
-  --portal-stroke-danger: color-mix(in srgb, #f2867a 45%, transparent);
-  --portal-status-online: #6ec492;
-  --portal-status-pending: #e89b54;
-  --portal-status-attention: #e8bf5a;
-  --portal-status-error-ink: #f2867a;
-  --portal-badge-ok-fill: #26573b;
-  --portal-badge-ok-ink: #f3e6d4;
+  --portal-text-danger: #f7877e;
+  --portal-surface-danger: color-mix(in srgb, #f54e42 14%, #312820);
+  --portal-surface-danger-hover: color-mix(in srgb, #f54e42 22%, #312820);
+  --portal-surface-danger-pressed: color-mix(in srgb, #f54e42 28%, #312820);
+  --portal-stroke-danger: color-mix(in srgb, #f7877e 42%, transparent);
+  --portal-status-online: #54c995;
+  --portal-status-pending: #eea359;
+  --portal-status-attention: #e5aa1f;
+  --portal-status-error-ink: #f7877e;
+  --portal-badge-ok-fill: #24573d;
+  --portal-badge-ok-ink: #f0e4d5;
   --portal-badge-error-fill: #992922;
   --portal-badge-error-ink: #fcfaf8;
-  --portal-badge-warn-fill: #593d12;
+  --portal-badge-warn-fill: #5c4012;
   --portal-badge-warn-ink: #f5d37f;
-  --portal-badge-neutral-fill: #3d3228;
-  --portal-badge-neutral-ink: #f3e6d4;
-  --msg-chip-good-fill: #26573b;
-  --msg-chip-good-ink: #f3e6d4;
-  --msg-chip-warn-fill: #593d12;
+  --portal-badge-neutral-fill: #45382c;
+  --portal-badge-neutral-ink: #f0e4d5;
+  --msg-chip-good-fill: #24573d;
+  --msg-chip-good-ink: #f0e4d5;
+  --msg-chip-warn-fill: #5c4012;
   --msg-chip-warn-ink: #f5d37f;
-  --msg-chip-attention-fill: #593d12;
+  --msg-chip-attention-fill: #5c4012;
   --msg-chip-attention-ink: #f5d37f;
   --msg-chip-danger-fill: #992922;
   --msg-chip-danger-ink: #fcfaf8;
-  --msg-chip-neutral-fill: #3d3228;
-  --msg-chip-neutral-ink: #f3e6d4;
-  --msg-chip-brand-fill: #e0b56a;
-  --msg-chip-brand-ink: #1c1814;
+  --msg-chip-neutral-fill: #45382c;
+  --msg-chip-neutral-ink: #f0e4d5;
+  --msg-chip-brand-fill: #4db2d1;
+  --msg-chip-brand-ink: #1f1a14;
 }
 
 /* Keep composer dock curtain & sticky-prompt edge pixel-identical to stage (no darker canvas bleed block). */
@@ -2496,20 +2502,52 @@ const USER_THEMES =
   background-color: var(--portal-surface-stage);
 }
 
-/* Soften Portal light composer's 60% ink ring to match the refined control hairline. */
+/* Soften Portal light composer's 60% ink ring to match Primary's warm l-gray-60/70 hairline. */
 :root[data-shell="portal"][data-custom-skin][data-hermes-theme="binshao"]:not(.dark)
   [data-redesigned-composer] [data-slot="composer-surface"] {
   box-shadow: 0 0 0 1px var(--portal-stroke-control), 0 1px 2px var(--portal-raw-shadow-4);
 }
 
 :root[data-shell="portal"][data-custom-skin][data-hermes-theme="binshao"] :is([data-slot="aui_thread-content"], [data-room-transcript]) {
-  --portal-conversation-fill: #e3d5c0;
+  --portal-conversation-fill: #ebe3d6;
   --portal-conversation-done: var(--portal-status-online);
 }
 
 :root.dark[data-shell="portal"][data-custom-skin][data-hermes-theme="binshao"] :is([data-slot="aui_thread-content"], [data-room-transcript]) {
-  --portal-conversation-fill: #43372c;
+  --portal-conversation-fill: #4d3e30;
   --portal-conversation-done: var(--portal-status-online);
+}
+
+/* Primary 2.11 signature emerald-green enabled switches & checkboxes */
+:root[data-hermes-theme="binshao"]:not(.dark) :is([data-slot="switch"][data-state="checked"], button[role="switch"][aria-checked="true"]) {
+  background-color: #329562;
+}
+:root.dark[data-hermes-theme="binshao"] :is([data-slot="switch"][data-state="checked"], button[role="switch"][aria-checked="true"]) {
+  background-color: #108454;
+}
+
+/* Primary 2.11 editorial Markdown typography tuned for AI chat:
+   bold -> deep warm chestnut/cream (avoiding red overload), italic -> cerulean blue,
+   blockquote -> lifted paper card with warm left rule. */
+:root[data-hermes-theme="binshao"]:not(.dark) :is([data-slot="aui_thread-content"], [data-room-transcript]) strong {
+  color: #432e14;
+}
+:root.dark[data-hermes-theme="binshao"] :is([data-slot="aui_thread-content"], [data-room-transcript]) strong {
+  color: #faf2e6;
+}
+:root[data-hermes-theme="binshao"]:not(.dark) :is([data-slot="aui_thread-content"], [data-room-transcript]) em {
+  color: #22729b;
+}
+:root.dark[data-hermes-theme="binshao"] :is([data-slot="aui_thread-content"], [data-room-transcript]) em {
+  color: #4db2d1;
+}
+:root[data-hermes-theme="binshao"]:not(.dark) :is([data-slot="aui_thread-content"], [data-room-transcript]) blockquote {
+  background-color: #fcfaf8;
+  border-left-color: #cfb696;
+}
+:root.dark[data-hermes-theme="binshao"] :is([data-slot="aui_thread-content"], [data-room-transcript]) blockquote {
+  background-color: #29221c;
+  border-left-color: #6b563d;
 }
 
 /* Right-sidebar toggles: pin the open highlight to this theme — the host ring reads
@@ -2530,37 +2568,37 @@ const USER_THEMES =
    standard scrollbar-color channel, which the Portal editor's scrollbar-width makes
    Chromium prefer over ::-webkit-scrollbar. Width/geometry untouched. */
 :root[data-shell="portal"][data-custom-skin][data-hermes-theme="binshao"]:not(.dark) [data-slot="composer-rich-input"] {
-  scrollbar-color: color-mix(in srgb, #82674d 38%, transparent) transparent;
+  scrollbar-color: color-mix(in srgb, #7b6242 36%, transparent) transparent;
 }
 :root.dark[data-shell="portal"][data-custom-skin][data-hermes-theme="binshao"] [data-slot="composer-rich-input"] {
-  scrollbar-color: color-mix(in srgb, #e0b56a 38%, transparent) transparent;
+  scrollbar-color: color-mix(in srgb, #c7b194 36%, transparent) transparent;
 }
 :root[data-shell="portal"][data-custom-skin][data-hermes-theme="binshao"]:not(.dark) [data-slot="composer-rich-input"]::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, #82674d 38%, transparent);
+  background: color-mix(in srgb, #7b6242 36%, transparent);
   background-clip: padding-box;
   border-radius: 9999rem;
 }
 :root.dark[data-shell="portal"][data-custom-skin][data-hermes-theme="binshao"] [data-slot="composer-rich-input"]::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, #e0b56a 38%, transparent);
+  background: color-mix(in srgb, #c7b194 36%, transparent);
   background-clip: padding-box;
   border-radius: 9999rem;
 }
 `
   }
 }
-// 层2配色补丁：选中黄/输入框底/行内代码（applyTheme 管道外的硬编码色），
+// 层2配色补丁：选中黄/输入框底/行内代码（Primary 2.11 标志性红字白底行内代码与荧光黄选中），
 // 作用域锁 [data-hermes-theme="binshao"]，不泄漏其他主题。
 const BINSHAO_PATCH_CSS = `[data-hermes-theme="binshao"] {
-  --ui-selection-background: rgba(248, 197, 46, 0.2);
-  --ui-bg-input: #fcfaf6;
-  --ui-inline-code-background: color-mix(in srgb, #5e544b 22%, transparent);
-  --ui-inline-code-foreground: #4f351c;
+  --ui-selection-background: rgba(248, 197, 46, 0.28);
+  --ui-bg-input: #fcfaf8;
+  --ui-inline-code-background: #fcfaf8;
+  --ui-inline-code-foreground: #bf3f36;
 }
 [data-hermes-theme="binshao"].dark {
-  --ui-selection-background: rgba(249, 207, 81, 0.2);
-  --ui-bg-input: #3b3128;
-  --ui-inline-code-background: color-mix(in srgb, #f3e6d4 10%, transparent);
-  --ui-inline-code-foreground: #f3e6d4;
+  --ui-selection-background: rgba(249, 207, 81, 0.24);
+  --ui-bg-input: #41352a;
+  --ui-inline-code-background: #231e1a;
+  --ui-inline-code-foreground: #f7685e;
 }
 `
 
@@ -2679,7 +2717,7 @@ const INK_PAPER_THEME = {
     "brightCyan": "#b2cfcf",
     "brightWhite": "#ffffff"
   },
-  "customCSS": "\n/* ── Ink & Paper tokens ─────────────────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] {\n  --hc-surface: #fcfcfd;\n  --hc-surface-muted: #e6e9ec;\n  --hc-surface-inset: #f1f3f6;\n  --hc-surface-overlay: #ffffff;\n  --hc-surface-emphasis: #1c1f23;\n  --hc-card-surface: #ffffff;\n  --hc-bubble: #f1f3f6;\n  --hc-line: #3d4249;\n  --hc-fg: #141619;\n  --hc-fg-muted: #3d4249;\n  --hc-fg-subtle: #50565e;\n  --hc-fg-quaternary: #50565e;\n  --hc-accent: #1c1f23;\n  --hc-accent-strong: #0b0d0f;\n  --hc-on-accent: #ffffff;\n  --hc-accent-soft: #e6e9ec;\n  --hc-primary: #1c1f23;\n  --hc-primary-text: #1c1f23;\n  --hc-primary-border: #0b0d0f;\n  --hc-primary-foreground: #ffffff;\n  --hc-danger: #9e2b25;\n  --hc-danger-fg: #8a1f1a;\n  --hc-danger-soft: #f5e7e5;\n  --hc-success: #4f6354;\n  --hc-success-fg: #3f5144;\n  --hc-success-soft: #e8eee8;\n  --hc-success-dot: #4f6354;\n  --hc-attention: #7a5a00;\n  --hc-attention-fg: #6b4e00;\n  --hc-attention-soft: #f5edd8;\n  --hc-done: #5b4a6a;\n  --hc-done-fg: #4c3d5a;\n  --hc-done-soft: #efeaf4;\n  --hc-control: #e2e6ea;\n  --hc-control-hover: #d6dbe0;\n  --hc-control-active: #cbd1d7;\n  --hc-row-hover: #dae0e7;\n  --hc-row-active: #ced4da;\n  --hc-selection-fg: #141619;\n  --hc-shadow: 0 1px 2px color-mix(in srgb, #141619 8%, transparent), 0 10px 28px -14px color-mix(in srgb, #141619 26%, transparent);\n  --hc-tooltip-line: color-mix(in srgb, var(--hc-line) 70%, transparent);\n  --hc-menu-border: color-mix(in srgb, var(--hc-line) 58%, transparent);\n  --hc-switch-thumb: #ffffff;\n  --hc-switch-thumb-checked: #ffffff;\n  --hc-chip-sent: #ffffff;\n  --hc-chip-sent-line: color-mix(in srgb, var(--hc-line) 30%, transparent);\n  --hc-chip-input-line: color-mix(in srgb, var(--hc-line) 22%, transparent);\n\n  /* surfaces */\n  --ui-base: var(--hc-fg);\n  --ui-bg-chrome: var(--hc-surface);\n  --ui-bg-sidebar: var(--hc-surface-muted);\n  --ui-bg-editor: var(--hc-card-surface);\n  --ui-bg-elevated: var(--hc-surface-overlay);\n  --ui-bg-input: var(--hc-card-surface);\n  --ui-bg-card: var(--hc-surface-inset);\n  --ui-bg-primary: var(--hc-control-hover);\n  --ui-bg-secondary: var(--hc-control);\n  --ui-bg-tertiary: var(--hc-surface-muted);\n  --ui-bg-quaternary: var(--hc-control);\n  --ui-bg-quinary: var(--hc-card-surface);\n  --ui-row-hover-background: var(--hc-row-hover);\n  --ui-row-active-background: var(--hc-row-active);\n  --ui-row-open-background: var(--hc-row-active);\n  --ui-control-hover-background: var(--hc-control-hover);\n  --ui-control-active-background: var(--hc-control-active);\n  --ui-surface-background: var(--hc-surface);\n  --ui-sidebar-surface-background: var(--hc-surface-muted);\n  --ui-chat-surface-background: var(--hc-surface);\n  --ui-editor-surface-background: var(--hc-card-surface);\n  --ui-terminal-surface-background: var(--hc-surface);\n  --ui-widget-surface-background: var(--hc-surface-inset);\n  --ui-chat-bubble-background: var(--hc-card-surface);\n  --ui-chat-bubble-opaque-background: var(--hc-card-surface);\n  --ui-inline-code-background: var(--hc-control);\n  --ui-inline-code-foreground: var(--hc-fg);\n  --composer-fill: var(--hc-card-surface);\n\n  /* text */\n  --ui-text-primary: var(--hc-fg);\n  --ui-text-secondary: var(--hc-fg-muted);\n  --ui-text-tertiary: var(--hc-fg-subtle);\n  --ui-text-quaternary: var(--hc-fg-quaternary);\n  --conversation-scaffold-text: var(--hc-fg-muted);\n  --conversation-scaffold-meta: var(--hc-fg-subtle);\n\n  /* lines */\n  --ui-stroke-primary: var(--hc-line);\n  --ui-stroke-secondary: var(--hc-line);\n  --ui-stroke-tertiary: color-mix(in srgb, var(--hc-line) 65%, transparent);\n  --ui-stroke-quaternary: color-mix(in srgb, var(--hc-line) 40%, transparent);\n  --ui-sash-hover-border: var(--hc-accent);\n  --ui-sash-hover-background: color-mix(in srgb, var(--hc-accent) 10%, transparent);\n  --sidebar-edge-border: var(--hc-line);\n  --stroke-nous: var(--hc-line);\n  --dt-border: var(--hc-line) !important;\n  --dt-input: var(--hc-line) !important;\n  --dt-ring: var(--hc-accent) !important;\n  --dt-sidebar-border: var(--hc-line) !important;\n  --dt-user-bubble-border: var(--hc-line) !important;\n  --dt-composer-ring: var(--hc-accent) !important;\n  --dt-card: var(--hc-card-surface);\n  --dt-popover: var(--hc-surface-overlay);\n  --dt-background: var(--hc-surface);\n  --dt-foreground: var(--hc-fg);\n  --dt-card-foreground: var(--hc-fg);\n  --dt-popover-foreground: var(--hc-fg);\n  --dt-muted: var(--hc-control) !important;\n  --dt-muted-foreground: var(--hc-fg-muted);\n  --dt-primary: var(--hc-primary);\n  --dt-primary-foreground: var(--hc-primary-foreground) !important;\n  --dt-primary-solid: var(--hc-primary) !important;\n  --dt-primary-solid-foreground: var(--hc-primary-foreground) !important;\n  --dt-secondary: var(--hc-control);\n  --dt-secondary-foreground: var(--hc-fg) !important;\n  --dt-accent: var(--hc-accent-soft);\n  --dt-accent-foreground: var(--hc-fg) !important;\n  --dt-destructive: var(--hc-danger) !important;\n  --dt-destructive-foreground: #ffffff !important;\n  --dt-user-bubble: color-mix(in srgb, var(--hc-bubble) var(--user-bubble-keep, 100%), transparent);\n  --dt-input-border: 100%;\n  --dt-input-bg: 100%;\n  --dt-input-inset: none;\n\n  /* semantic + chrome */\n  --ui-accent: var(--hc-accent);\n  --ui-accent-secondary: var(--hc-accent);\n  --ui-warm: var(--hc-fg-muted);\n  /* Ink text and ink fill are separate roles; no hue is used for either. */\n  --theme-primary: var(--hc-primary-text) !important;\n  --ui-red: var(--hc-danger-fg);\n  --ui-green: var(--hc-success-fg);\n  --ui-blue: #3d4249;\n  --ui-yellow: var(--hc-attention-fg);\n  --ui-orange: color-mix(in srgb, var(--hc-attention-fg) 55%, var(--hc-danger-fg));\n  --ui-purple: var(--hc-done-fg);\n  --ui-cyan: #4f6b6b;\n  --ui-success: var(--hc-success-dot) !important;\n  --ui-diff-add-border: var(--hc-success-fg);\n  --ui-diff-add-background: var(--hc-success-soft);\n  --ui-diff-add-foreground: var(--hc-success-fg);\n  --ui-diff-remove-border: var(--hc-danger-fg);\n  --ui-diff-remove-background: var(--hc-danger-soft);\n  --ui-diff-remove-foreground: var(--hc-danger-fg);\n  --ui-tab-hover-darken: 4%;\n  --pane-tab-active-accent: var(--hc-accent);\n  --shadow-xs: none;\n  --shadow-sm: none;\n  --shadow-md: var(--hc-shadow);\n  --shadow-lg: var(--hc-shadow);\n  --shadow-nous: var(--hc-shadow);\n  --shadow-composer: none;\n  --noise-opacity-mul: 0 !important;\n}\n\nhtml.dark[data-hermes-theme=\"ink-paper\"] {\n  --hc-surface: #1c1e21;\n  --hc-surface-muted: #22252a;\n  --hc-surface-inset: #15171a;\n  --hc-surface-overlay: #26292e;\n  --hc-surface-emphasis: #e8eaed;\n  --hc-card-surface: #26292e;\n  --hc-bubble: #2d3136;\n  --hc-line: #aeb4bd;\n  --hc-fg: #f2f4f7;\n  --hc-fg-muted: #c5cbd3;\n  --hc-fg-subtle: #b0b6bf;\n  --hc-fg-quaternary: #b0b6bf;\n  --hc-accent: #d8dce2;\n  --hc-accent-strong: #eef0f3;\n  --hc-on-accent: #141619;\n  --hc-accent-soft: #2d3136;\n  --hc-primary: #e8eaed;\n  --hc-primary-text: #e8eaed;\n  --hc-primary-border: #c3c8cf;\n  --hc-primary-foreground: #141619;\n  --hc-danger: #7a2520;\n  --hc-danger-fg: #f0a8a2;\n  --hc-danger-soft: #3a2321;\n  --hc-success: #3f4f43;\n  --hc-success-fg: #a7b8a8;\n  --hc-success-soft: #24322a;\n  --hc-success-dot: #a7b8a8;\n  --hc-attention: #6b4e00;\n  --hc-attention-fg: #d6a45a;\n  --hc-attention-soft: #3a3020;\n  --hc-done: #4c3d5a;\n  --hc-done-fg: #c3b2d4;\n  --hc-done-soft: #2e2738;\n  --hc-control: #2d3136;\n  --hc-control-hover: #34383e;\n  --hc-control-active: #3d4249;\n  --hc-row-hover: #34383e;\n  --hc-row-active: #3a3f46;\n  --hc-selection-fg: #f2f4f7;\n  --hc-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 12px 32px -14px rgb(0 0 0 / 0.8);\n  --hc-tooltip-line: color-mix(in srgb, var(--hc-line) 60%, transparent);\n  --hc-menu-border: color-mix(in srgb, var(--hc-line) 58%, transparent);\n  --hc-switch-thumb: #e8eaed;\n  --hc-switch-thumb-checked: #141619;\n  --hc-chip-sent: #34383e;\n  --ui-blue: #c3c9d1;\n  --ui-cyan: #8fb3b3;\n  --ui-tab-hover-darken: 10%;\n}\n\n/* Keep the app's Mono-style yellow selection band. Force the foreground:\n   gradient titles set color: transparent important, which otherwise leaves\n   selected text as a bare colored bar. */\nhtml[data-hermes-theme=\"ink-paper\"] ::selection {\n  color: var(--hc-selection-fg) !important;\n}\n\n/* Form fields ship selection:bg-primary, so their band is ink while the rule\n   above forces ink selection text — selected text vanishes. Keep the app's\n   yellow band inside inputs and textareas too. */\nhtml[data-hermes-theme=\"ink-paper\"] :is(input, textarea)::selection {\n  background-color: var(--ui-selection-background) !important;\n  color: var(--hc-selection-fg) !important;\n}\n\n/* Links are ink with an underline; no hue is needed to identify them. */\nhtml[data-hermes-theme=\"ink-paper\"] .aui-md a {\n  text-decoration: underline;\n  text-decoration-thickness: 1px;\n  text-underline-offset: 2px;\n  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);\n}\n\n/* ── L0: window regions ─────────────────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"statusbar\"],\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"sidebar-footer\"] {\n  box-shadow: inset 0 1px 0 var(--hc-line);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"statusbar\"] {\n  color: var(--ui-text-secondary);\n}\n\n/* A status item's hover fill paints over the bar's inset top line. Repaint the\n   line on the item so the bar edge survives hover and open menus. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"statusbar\"]\n  [class*=\"hover:bg-(--chrome-action-hover)\"]:is(:hover, [data-state=\"open\"]) {\n  box-shadow: inset 0 1px 0 var(--hc-line);\n}\n\n/* Approval mode \"off\" ships a persistent full-height hover fill. Keep the\n   filled icon + label as the off signal, not a permanent chrome slab. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"statusbar\"]\n  [class~=\"bg-(--chrome-action-hover)\"]:not(:hover):not([data-state=\"open\"]) {\n  background-color: transparent;\n}\n\n/* Without a hue, the local-setup action needs the link underline. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"model-menu-local-setup\"] [class*=\"text-(--ui-accent)\"] {\n  text-decoration: underline;\n  text-decoration-thickness: 1px;\n  text-underline-offset: 2px;\n  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [role=\"separator\"][data-sash-overlap=\"trailing\"] > span[class*=\"ui-stroke-secondary\"] {\n  opacity: 1 !important;\n}\n\n/* text-primary is a text role; the action fill uses --hc-primary. */\nhtml[data-hermes-theme=\"ink-paper\"] .text-primary {\n  color: var(--hc-primary-text);\n}\n\n/* Sidebar meta text sits on several active/hover bands whose exact\n   utility class varies (row-active, control-active, open). One step\n   more ink keeps every one of those combinations above 4.5:1. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"sidebar\"]\n  [class*=\"text-(--ui-text-tertiary)\"]:not(button):not([data-slot=\"button\"]) {\n  color: var(--ui-text-secondary);\n}\n\n/* Hover-revealed row actions are chrome, not resting content. A 20px kebab\n   should not inherit the full control-active fill or the text lift. */\nhtml[data-hermes-theme=\"ink-paper\"] :is([data-slot=\"sidebar\"], [data-panel-row])\n  [data-slot=\"button\"][data-variant=\"ghost\"]:not(:focus-visible):hover {\n  background-color: color-mix(in srgb, var(--hc-control-active) 45%, transparent);\n}\n\n/* ── L1: containers without a native border ─────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"code-card\"],\n  [data-slot=\"aui_artifact-card\"],\n  [data-slot=\"aui_embed-card\"],\n  [data-slot=\"aui_listing-card\"],\n  [data-slot=\"connector-card\"],\n  [data-slot=\"clarify-inline\"],\n  [data-slot=\"tooltip-content\"]\n) {\n  box-shadow: inset 0 0 0 1px var(--hc-line);\n}\n\n/* The card stack already ships a real 1px border; only recolor it. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"card-stack-surface\"] {\n  border-color: var(--hc-line);\n  box-shadow: var(--hc-shadow);\n}\n\n/* Floating surfaces are solid ink-on-paper, not glass. */\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"dropdown-menu-content\"],\n  [data-slot=\"dropdown-menu-sub-content\"],\n  [data-slot=\"context-menu-content\"],\n  [data-slot=\"context-menu-sub-content\"],\n  [data-slot=\"select-content\"],\n  [data-slot=\"popover-content\"],\n  [data-slot=\"command\"],\n  [data-slot=\"dialog-content\"],\n  [data-slot=\"sheet-content\"]\n) {\n  background-color: var(--hc-surface-overlay);\n  border-color: var(--hc-line);\n  box-shadow: var(--hc-shadow);\n  backdrop-filter: none;\n  -webkit-backdrop-filter: none;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-glass-raised]:not([data-page-surface] *) {\n  box-shadow: var(--hc-shadow);\n}\n\n/* ── L3: menu rows — neutral fill + 1px ink border ──────────────── */\n/* Menu hover is a neutral band with a border, not an accent wash.\n   Focus rings, links and text selection use ink; a hovered row never\n   recolors its children. Sub-triggers and custom row slots are included:\n   the model rows are SubTriggers and the local-setup row replaces\n   data-slot with model-menu-local-setup. */\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"dropdown-menu-item\"]:not([data-variant=\"destructive\"]):not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"dropdown-menu-checkbox-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"dropdown-menu-radio-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"dropdown-menu-sub-trigger\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-item\"]:not([data-variant=\"destructive\"]):not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-checkbox-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-sub-trigger\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"select-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"command-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"model-menu-local-setup\"]:not([data-variant=\"destructive\"]):not([data-disabled=\"true\"]):not([data-disabled=\"\"])\n):is(:hover, :focus, :focus-visible, [data-highlighted], [data-state=\"open\"], [data-kb-active], [data-selected=\"true\"], [aria-selected=\"true\"]) {\n  background-color: var(--hc-row-hover);\n  box-shadow: inset 0 0 0 1px var(--hc-menu-border);\n  color: var(--hc-fg);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"dropdown-menu-item\"][data-variant=\"destructive\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-item\"][data-variant=\"destructive\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"])\n):is(:hover, :focus, :focus-visible, [data-highlighted], [data-state=\"open\"], [data-kb-active], [data-selected=\"true\"], [aria-selected=\"true\"]) {\n  background-color: color-mix(in srgb, var(--hc-danger) 8%, var(--hc-surface-overlay));\n  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hc-danger-fg) 55%, transparent);\n  color: var(--hc-danger-fg);\n}\n\n/* Provider group headers force bg-transparent even on focus, which left\n   them with only a border while every other row got the neutral band.\n   The same band belongs here too. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"dropdown-menu-item\"][class*=\"!bg-transparent\"]:not([data-variant=\"destructive\"]):not([data-disabled=\"true\"]):not([data-disabled=\"\"]):is(:hover, :focus, :focus-visible, [data-highlighted], [data-kb-active]) {\n  box-shadow: inset 0 0 0 100vmax var(--hc-row-hover), inset 0 0 0 1px var(--hc-menu-border);\n}\n\n/* Active rows keep their own colors; lift only the meta tier so it\n   clears AA on the neutral band. Accent actions (\"设置\") stay accent. */\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"dropdown-menu-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"dropdown-menu-checkbox-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"dropdown-menu-radio-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"dropdown-menu-sub-trigger\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-checkbox-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-sub-trigger\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"select-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"command-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"model-menu-local-setup\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"])\n):is(:hover, :focus, :focus-visible, [data-highlighted], [data-state=\"open\"], [data-kb-active], [data-selected=\"true\"], [aria-selected=\"true\"])\n  :is([class*=\"text-(--ui-text-tertiary)\"], [class*=\"text-(--ui-text-quaternary)\"]) {\n  color: var(--ui-text-secondary);\n}\n\n/* Destructive rows keep their red semantics. */\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"dropdown-menu-item\"][data-variant=\"destructive\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-item\"][data-variant=\"destructive\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"])\n):is(:hover, :focus, :focus-visible, [data-highlighted], [data-kb-active])\n  :is(span, svg, button) {\n  color: var(--hc-danger-fg);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"dropdown-menu-item\"][data-variant=\"destructive\"],\n  [data-slot=\"context-menu-item\"][data-variant=\"destructive\"]\n):is(:hover, :focus, :focus-visible, [data-highlighted], [data-kb-active])\n  svg {\n  color: var(--hc-danger-fg) !important;\n}\n\n/* The full model picker repeats the same neutral row language. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"dialog-content\"]\n  :is(label, button)[class*=\"hover:bg-(--ui-control-active-background)\"]:is(:hover, :focus-visible, :focus-within) {\n  background-color: var(--hc-row-hover);\n  box-shadow: inset 0 0 0 1px var(--hc-menu-border);\n  color: var(--hc-fg);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"dialog-content\"]\n  :is(label, button)[class*=\"hover:bg-(--ui-control-active-background)\"]:is(:hover, :focus-visible, :focus-within)\n  :is([class*=\"text-(--ui-text-tertiary)\"], [class*=\"text-(--ui-text-quaternary)\"]) {\n  color: var(--ui-text-secondary);\n}\n\n/* ── L2: controls ───────────────────────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"button\"][data-variant=\"secondary\"]:not(:focus-visible),\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"button\"][data-variant=\"chip\"]:not(:focus-visible) {\n  box-shadow: inset 0 0 0 1px var(--hc-line);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"button\"][data-variant=\"outline\"]:not(:focus-visible) {\n  box-shadow: inset 0 0 0 1px var(--hc-line);\n}\n\n/* A few outline buttons (language trigger) also carry a real border;\n   keep that one line instead of stacking an inset ring on top. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"button\"][data-variant=\"outline\"][class*=\"border-(--ui-stroke-tertiary)\"]:not(:focus-visible) {\n  box-shadow: none;\n  border-color: var(--hc-line);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"button\"][data-variant=\"default\"]:not(:focus-visible) {\n  box-shadow: inset 0 0 0 1px var(--hc-primary-border);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"button\"][data-variant=\"destructive\"]:not(:focus-visible) {\n  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hc-danger) 72%, #000);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] .desktop-input-chrome {\n  border-color: var(--hc-line);\n  background-color: var(--hc-card-surface);\n  box-shadow: none;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] .desktop-input-chrome:hover {\n  border-color: var(--hc-fg-muted);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] .desktop-input-chrome:focus,\nhtml[data-hermes-theme=\"ink-paper\"] .desktop-input-chrome:focus-within,\nhtml[data-hermes-theme=\"ink-paper\"] .desktop-input-chrome[data-state=\"open\"] {\n  border-color: var(--hc-accent);\n  box-shadow: 0 0 0 1px var(--hc-accent);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] .desktop-input-chrome[aria-invalid=\"true\"] {\n  border-color: var(--hc-danger-fg);\n  box-shadow: 0 0 0 1px var(--hc-danger-fg);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"switch\"]:not(:focus-visible) {\n  background-color: var(--hc-control);\n  border-color: var(--hc-line);\n  box-shadow: none;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"switch\"][data-state=\"checked\"]:not(:focus-visible) {\n  background-color: var(--hc-primary);\n  border-color: var(--hc-line);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"switch-thumb\"] {\n  background-color: var(--hc-switch-thumb);\n  box-shadow: inset 0 0 0 1px var(--hc-menu-border);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"switch\"][data-state=\"checked\"] [data-slot=\"switch-thumb\"] {\n  background-color: var(--hc-switch-thumb-checked);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"checkbox\"]:not(:focus-visible),\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"checkbox-mark\"] {\n  border-color: var(--hc-line);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"slider\"] {\n  background-color: var(--hc-control);\n  box-shadow: inset 0 0 0 1px var(--hc-line);\n}\n\n/* Portal mirrors: upstream portal rules go borderless/shadowless on these, keep Ink hairlines. */\n:root[data-shell=\"portal\"][data-custom-skin][data-hermes-theme=\"ink-paper\"] [data-slot=\"switch-thumb\"] {\n  box-shadow: inset 0 0 0 1px var(--hc-menu-border);\n}\n:root[data-shell=\"portal\"][data-custom-skin][data-hermes-theme=\"ink-paper\"] [data-slot=\"card-stack-surface\"] {\n  border-color: var(--hc-line);\n  box-shadow: var(--hc-shadow);\n}\n:root[data-shell=\"portal\"][data-custom-skin][data-hermes-theme=\"ink-paper\"] :is([data-slot=\"aui_artifact-card\"], [data-slot=\"clarify-inline\"]) {\n  box-shadow: inset 0 0 0 1px var(--hc-line);\n}\n\n/* Segmented controls: one box around the group, one around the chosen\n   segment — the tab/segmented shape rather than a bare fill. */\nhtml[data-hermes-theme=\"ink-paper\"] [class*=\"grid-flow-col\"][class*=\"bg-(--ui-bg-tertiary)\"] {\n  box-shadow: inset 0 0 0 1px var(--hc-menu-border);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [class*=\"grid-flow-col\"][class*=\"bg-(--ui-bg-tertiary)\"]\n  button[aria-pressed=\"true\"]:not(:focus-visible) {\n  box-shadow: inset 0 0 0 1px var(--hc-line);\n}\n\n/* The search field inside a menu is a boxed control, not an underline. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"dropdown-menu-search\"] {\n  box-shadow: inset 0 0 0 1px var(--hc-menu-border);\n  background-color: var(--hc-surface-overlay);\n}\n\n/* Language / searchable-select popovers use CommandInput instead of\n   DropdownMenuSearch; give their search the same box. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"popover-content\"] [data-slot=\"command-input-wrapper\"] {\n  box-shadow: inset 0 0 0 1px var(--hc-menu-border);\n  background-color: var(--hc-surface-overlay);\n  border-bottom-color: transparent;\n}\n\n/* The kbd already carries a real border; an inset ring would double it. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"kbd\"] {\n  border-color: var(--hc-line);\n  box-shadow: none;\n}\n\n/* The card's own 1px border is the selection edge; drop the app's 2px ring\n   instead of stacking an inset ring on top of it. */\nhtml[data-hermes-theme=\"ink-paper\"] button[class~=\"ring-2\"][class*=\"border-primary\"] {\n  border-color: var(--hc-line);\n  background-color: var(--hc-row-hover);\n  box-shadow: none;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] button[class~=\"ring-2\"][class*=\"border-primary\"]:focus-visible {\n  outline: 2px solid var(--hc-accent);\n  outline-offset: 2px;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] button[class~=\"ring-2\"][class*=\"border-primary\"]\n  [class*=\"text-(--ui-text-tertiary)\"] {\n  color: var(--ui-text-secondary);\n}\n\n/* ── Composer ───────────────────────────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"composer-root\"],\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"composer-surface\"] {\n  --composer-fill: var(--hc-card-surface);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"composer-surface\"] {\n  border-color: var(--hc-line);\n  background-color: var(--hc-card-surface);\n  box-shadow: none;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"composer-dock\"]:not([data-redesigned-composer]),\n  [data-slot=\"composer-status-stack\"],\n  [data-slot=\"composer-completion-drawer\"]\n) {\n  border-color: var(--hc-line);\n  background-color: var(--hc-card-surface);\n  backdrop-filter: none;\n  -webkit-backdrop-filter: none;\n}\n\n/* Portal redesigned composer dock is a transparent fade wrapper (stage.css),\n   not the card itself. Keep the wrapper transparent and paint its top fade\n   in Ink & Paper's exact stage surface so there is no hard gradient block. */\nhtml[data-hermes-theme=\"ink-paper\"][data-shell=\"portal\"] [data-slot=\"composer-dock\"][data-redesigned-composer]:not([data-popped-out]) {\n  background-color: transparent;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"][data-shell=\"portal\"] :is([data-slot=\"composer-dock\"][data-redesigned-composer]:not([data-popped-out])::before, [data-slot=\"aui_sticky-prompt-edge\"]) {\n  background: var(--portal-surface-stage);\n  background-color: var(--portal-surface-stage);\n}\n\n:root[data-shell=\"portal\"][data-custom-skin][data-hermes-theme=\"ink-paper\"]:not(.dark) [data-redesigned-composer] [data-slot=\"composer-surface\"] {\n  box-shadow: 0 0 0 1px var(--portal-stroke-control), 0 1px 2px var(--portal-raw-shadow-4);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"composer-attachments\"] {\n  border-color: var(--hc-line);\n  background-color: var(--hc-card-surface);\n  backdrop-filter: none;\n  -webkit-backdrop-filter: none;\n}\n\n/* Sent slash-skill chips sit on the gray user bubble; invert them to a raised\n   paper tag with a hairline edge so the token survives without a hue. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"aui_slash-chip\"][data-ref=\"skill\"] {\n  background-color: var(--hc-chip-sent);\n  border-radius: 4px;\n  margin-inline: 0.25em;\n  padding: 0.08em 0.4em;\n  box-shadow: inset 0 0 0 1px var(--hc-chip-sent-line);\n  color: var(--hc-fg);\n}\n\n/* ── Chat surfaces ──────────────────────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"code-card\"] {\n  background-color: var(--hc-surface-inset);\n  --expandable-fade-from: var(--hc-surface-inset);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"aui_user-message-root\"] .composer-human-message {\n  border-color: var(--hc-line);\n  background-color: var(--dt-user-bubble);\n}\n\n/* Translucent --dt-border utilities (border-border/40-70, divide-border/40) wash\n   the ink out; the theme language is solid lines. Upstream has no hover-only\n   variants of these, so blanket matches are safe. */\nhtml[data-hermes-theme=\"ink-paper\"]:not([data-shell=\"portal\"]) [class*=\"border-border/\"] {\n  border-color: var(--hc-line);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"][data-shell=\"portal\"] [class*=\"border-border/\"] {\n  border-color: var(--portal-stroke-hairline);\n}\n\n\n/* The docked status/queue card (composerDockCard) is an mx-2-inset floating\n   hairline card; the blanket border-border/ rule paints it at full ink\n   strength, which reads harsh over the stage. Keep its edge at the theme's\n   hairline level and give it the opaque paper fill directly. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"composer-status-stack\"] > div[class*=\"border-b-transparent\"] {\n  border-color: color-mix(in srgb, var(--hc-line) 18%, transparent);\n  background-color: color-mix(in srgb, var(--hc-card-surface) 90%, var(--hc-surface));\n  backdrop-filter: none;\n  -webkit-backdrop-filter: none;\n}\n\n/* The status-stack slot is an invisible flex wrapper in the current DOM; the\n   composer rule above paints it opaque, which peeks out around the inset card.\n   Keep the wrapper bare in the portal shell. */\nhtml[data-hermes-theme=\"ink-paper\"][data-shell=\"portal\"] [data-slot=\"composer-status-stack\"] {\n  background-color: transparent;\n  border-color: transparent;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"]:not([data-shell=\"portal\"]) [class*=\"divide-border/\"] > * + * {\n  border-color: var(--hc-line);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"][data-shell=\"portal\"] [class*=\"divide-border/\"] > * + * {\n  border-color: var(--portal-stroke-divider);\n}\n\n/* ── Tooltip ────────────────────────────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"tooltip-content\"] {\n  box-shadow: inset 0 0 0 1px var(--hc-tooltip-line);\n}\n\n/* ── Modal scrim: dim, never blur ───────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"dialog-overlay\"] {\n  background-color: #393f4666;\n  backdrop-filter: none;\n  -webkit-backdrop-filter: none;\n}\n\nhtml.dark[data-hermes-theme=\"ink-paper\"] [data-slot=\"dialog-overlay\"] {\n  background-color: rgb(0 0 0 / 0.56);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-overlay-surface]:not([data-page-surface]) {\n  background-color: #393f4666;\n  backdrop-filter: none;\n  -webkit-backdrop-filter: none;\n}\n\nhtml.dark[data-hermes-theme=\"ink-paper\"] [data-overlay-surface]:not([data-page-surface]) {\n  background-color: rgb(0 0 0 / 0.56);\n}\n\n/* ── Portal redesigned shell alignment (light + dark) ───────────── */\n:root[data-shell=\"portal\"][data-custom-skin][data-hermes-theme=\"ink-paper\"] {\n  --portal-skin-window: #d8dde3;\n  --portal-sidebar-background: var(--hc-surface-muted);\n  --portal-page-sidebar-background: var(--hc-surface-muted);\n  --portal-sidebar-panel-background: var(--hc-surface-muted);\n  --portal-surface-stage: var(--hc-surface);\n  --portal-page-background: var(--hc-surface);\n  --portal-surface-stage-veil: var(--hc-surface);\n  --portal-surface-stage-veil-conversation: var(--hc-surface);\n  --portal-composer-fill: var(--hc-card-surface);\n  --portal-composer-cta-fill: var(--hc-primary);\n  --portal-composer-cta-ink: var(--hc-primary-foreground);\n  --portal-surface-elevated: var(--hc-surface-overlay);\n  --portal-surface-card: #eceff3;\n  --portal-surface-alert: var(--portal-surface-card);\n  --portal-stroke-alert: var(--portal-stroke-edge);\n  --portal-surface-keycap: var(--portal-surface-control);\n  --portal-stroke-keycap: var(--hc-line);\n  --portal-stroke-floating-menu: var(--portal-stroke-edge);\n  --portal-surface-canvas: var(--portal-surface-stage);\n  --portal-surface-floating: var(--portal-surface-elevated);\n  --portal-pr-open-ink: var(--portal-status-online);\n  --portal-pr-merged-ink: var(--portal-status-pending);\n  --portal-pr-closed-ink: var(--portal-text-danger);\n  --portal-settings-card: #eceff3;\n  --portal-surface-collection: #eceff3;\n  --portal-welcome-card: var(--hc-card-surface);\n  --portal-surface-card-inline: #eceff3;\n  /* Off-white (#f0f2f5) instead of pure #ffffff so portal-sidebar.css CRT color-dodge texture stays visible */\n  --portal-sidebar-agent-fill: #f0f2f5;\n  --portal-sidebar-agent-fill-open: #cfd5dc;\n  --portal-sidebar-agent-rule: var(--hc-menu-border);\n  --portal-sidebar-agent-rule-open: var(--hc-line);\n  --portal-sidebar-hover: var(--hc-row-hover);\n  --portal-sidebar-row-selected: var(--hc-row-active);\n  --portal-sidebar-action: var(--hc-control);\n  --portal-sidebar-action-key: var(--hc-control-hover);\n  --portal-sidebar-action-rim: var(--hc-menu-border);\n  --portal-sidebar-machine-fill: #dce1e7;\n  --portal-sidebar-card: #eceff3;\n  --portal-panel-action: var(--hc-control);\n  --portal-panel-action-hover: var(--hc-control-hover);\n  --portal-settings-link: var(--hc-control);\n  --portal-settings-divider: var(--portal-stroke-divider);\n  --portal-settings-section-ink: var(--hc-fg);\n  --portal-surface-control: var(--hc-control);\n  --portal-surface-control-hover: var(--hc-control-hover);\n  --portal-surface-control-pressed: var(--hc-control-active);\n  --portal-surface-field: var(--hc-card-surface);\n  --portal-surface-select: var(--hc-control);\n  --portal-surface-row-hover: var(--hc-row-hover);\n  --portal-surface-selected: var(--hc-row-active);\n  --portal-surface-floating-hover: var(--hc-row-hover);\n  --portal-surface-chrome: #f7f8fa;\n  --portal-surface-chrome-hover: #ffffff;\n  --portal-surface-chrome-pressed: #e2e6ea;\n  --portal-text-chrome: var(--hc-fg-muted);\n  --portal-status-chip-fill: #f7f8fa;\n  --portal-rail-fill-hover: var(--hc-row-hover);\n  --portal-rail-fill-selected: var(--hc-row-active);\n  --portal-rail-ink: var(--hc-fg-muted);\n  --portal-rail-ink-selected: var(--hc-fg);\n  --portal-nav-ink: var(--hc-fg-muted);\n  --portal-nav-ink-active: var(--hc-fg);\n  --portal-nav-count-ink: var(--hc-fg-subtle);\n  --portal-nav-fill-hover: var(--hc-row-hover);\n  --portal-nav-fill-selected: var(--hc-row-active);\n  --portal-text-primary: var(--hc-fg);\n  --portal-text-secondary: var(--hc-fg-muted);\n  --portal-text-tertiary: var(--hc-fg-subtle);\n  --portal-text-quaternary: var(--hc-fg-quaternary);\n  --portal-breadcrumb-ink: var(--hc-fg-subtle);\n  --portal-breadcrumb-link-ink: var(--hc-fg);\n  --portal-page-description-ink: var(--hc-fg-muted);\n  --portal-composer-prompt-ink: var(--hc-fg-subtle);\n  --portal-stroke-strong: var(--hc-line);\n  --portal-stroke-field: var(--hc-line);\n  --portal-stroke-control: var(--hc-menu-border);\n  --portal-stroke-floating: var(--hc-line);\n  --portal-stroke-edge: var(--hc-menu-border);\n  --portal-stroke-hairline: color-mix(in srgb, var(--hc-line) 35%, transparent);\n  --portal-stroke-divider: color-mix(in srgb, var(--hc-line) 35%, transparent);\n  --portal-stroke-selected: var(--hc-menu-border);\n  /* Pure monochrome grayscale brand, focus, tabs, badges & status in Portal */\n  --portal-surface-brand: var(--hc-primary);\n  --portal-surface-brand-hover: var(--hc-accent-strong);\n  --portal-surface-brand-pressed: var(--hc-accent-strong);\n  --portal-surface-brand-tile-hover: var(--hc-accent-strong);\n  --portal-surface-brand-tile-pressed: var(--hc-accent-strong);\n  --portal-surface-brand-chip-hover: var(--hc-accent-strong);\n  --portal-text-on-brand: var(--hc-primary-foreground);\n  --portal-text-brand: var(--hc-fg);\n  --portal-surface-brand-selected: var(--hc-row-active);\n  --portal-raw-brand-60: color-mix(in srgb, var(--hc-accent) 60%, transparent);\n  --portal-surface-brand-card: var(--hc-surface-inset);\n  --portal-surface-control-toggled: var(--hc-row-active);\n  --portal-focus-ring-color: var(--hc-accent);\n  --portal-sidebar-count-fill: var(--hc-control);\n  --portal-nav-brand-ink: var(--hc-fg);\n  --portal-nav-handle-hover: var(--hc-line);\n  --portal-nav-collapse-outline: var(--hc-menu-border);\n  --portal-nav-collapse-tint: var(--hc-row-hover);\n  --portal-tab-ink: var(--hc-fg-muted);\n  --portal-tab-ink-active: var(--hc-fg);\n  --portal-tab-count-ink: var(--hc-fg-subtle);\n  --portal-tab-underline-hover: var(--hc-menu-border);\n  --portal-tab-underline-active: var(--hc-fg);\n  --portal-text-quiet-opacity: 0.72;\n  --portal-badge-ok-fill: var(--hc-control);\n  --portal-badge-ok-ink: var(--hc-fg);\n  --portal-badge-warn-fill: var(--hc-control);\n  --portal-badge-warn-ink: var(--hc-fg);\n  --portal-badge-error-fill: var(--hc-primary);\n  --portal-badge-error-ink: var(--hc-primary-foreground);\n  --portal-badge-neutral-fill: var(--hc-control);\n  --portal-badge-neutral-ink: var(--hc-fg);\n  --msg-chip-good-fill: var(--hc-control);\n  --msg-chip-good-ink: var(--hc-fg);\n  --msg-chip-warn-fill: var(--hc-control);\n  --msg-chip-warn-ink: var(--hc-fg);\n  --msg-chip-attention-fill: var(--hc-control);\n  --msg-chip-attention-ink: var(--hc-fg);\n  --msg-chip-danger-fill: var(--hc-primary);\n  --msg-chip-danger-ink: var(--hc-primary-foreground);\n  --msg-chip-neutral-fill: var(--hc-control);\n  --msg-chip-neutral-ink: var(--hc-fg);\n  --msg-chip-brand-fill: var(--hc-primary);\n  --msg-chip-brand-ink: var(--hc-primary-foreground);\n  --portal-spectrum-red: var(--hc-fg-muted);\n  --portal-spectrum-yellow: var(--hc-line);\n  --portal-surface-danger-solid: var(--hc-danger);\n  --portal-text-on-danger: #ffffff;\n  --portal-text-danger: var(--hc-danger-fg);\n  --portal-surface-danger: var(--hc-danger-soft);\n  --portal-surface-danger-hover: color-mix(in srgb, var(--hc-danger) 14%, var(--hc-surface));\n  --portal-surface-danger-pressed: color-mix(in srgb, var(--hc-danger) 22%, var(--hc-surface));\n  --portal-stroke-danger: color-mix(in srgb, var(--hc-danger-fg) 55%, transparent);\n  --portal-status-online: var(--hc-fg);\n  --portal-status-pending: var(--hc-fg-muted);\n  --portal-status-attention: var(--hc-fg-muted);\n  --portal-status-error-ink: var(--hc-fg);\n  --portal-surface-scrim: #393f4666;\n  /* Re-assert Ink & Paper's UI bridge tokens above bridge.css (:root[data-shell='portal']). */\n  --ui-text-primary: var(--hc-fg);\n  --ui-text-secondary: var(--hc-fg-muted);\n  --ui-text-tertiary: var(--hc-fg-subtle);\n  --ui-text-quaternary: var(--hc-fg-quaternary);\n  --ui-bg-card: var(--portal-surface-card);\n  --ui-stroke-primary: var(--hc-line);\n  --ui-stroke-secondary: var(--hc-line);\n  --ui-stroke-tertiary: color-mix(in srgb, var(--hc-line) 65%, transparent);\n  --ui-stroke-quaternary: color-mix(in srgb, var(--hc-line) 40%, transparent);\n  --sidebar-edge-border: var(--hc-menu-border);\n  --ui-sidebar-surface-background: var(--hc-surface-muted);\n  --ui-chat-surface-background: var(--hc-surface);\n  --ui-editor-surface-background: var(--hc-surface);\n  --ui-green: var(--hc-success-fg);\n}\n\n:root.dark[data-shell=\"portal\"][data-custom-skin][data-hermes-theme=\"ink-paper\"] {\n  --portal-skin-window: #101215;\n  --portal-sidebar-background: #181b1f;\n  --portal-page-sidebar-background: #181b1f;\n  --portal-sidebar-panel-background: #181b1f;\n  --portal-surface-stage: #202328;\n  --portal-page-background: #202328;\n  --portal-surface-stage-veil: #202328;\n  --portal-surface-stage-veil-conversation: #202328;\n  --portal-composer-fill: #2e333b;\n  --portal-surface-elevated: #2e333b;\n  --portal-welcome-card: #2c3139;\n  --portal-surface-card: #2a2e35;\n  --portal-surface-alert: var(--portal-surface-card);\n  --portal-stroke-alert: var(--portal-stroke-edge);\n  --portal-surface-keycap: var(--portal-surface-control);\n  --portal-stroke-keycap: var(--hc-line);\n  --portal-stroke-floating-menu: var(--portal-stroke-edge);\n  --portal-surface-canvas: var(--portal-surface-stage);\n  --portal-surface-floating: var(--portal-surface-elevated);\n  --portal-pr-open-ink: var(--portal-status-online);\n  --portal-pr-merged-ink: var(--portal-status-pending);\n  --portal-pr-closed-ink: var(--portal-text-danger);\n  --portal-settings-card: #2a2e35;\n  --portal-surface-collection: #282c33;\n  --portal-surface-card-inline: #2a2e35;\n  --portal-surface-chrome: #282c33;\n  --portal-surface-chrome-hover: #323740;\n  --portal-surface-chrome-pressed: #3b414c;\n  --portal-status-chip-fill: #282c33;\n  --portal-sidebar-machine-fill: #1f2329;\n  --portal-sidebar-card: #24282f;\n  --portal-sidebar-agent-fill: #24282f;\n  --portal-sidebar-agent-fill-open: #363c46;\n  --portal-sidebar-agent-texture-opacity: 0.08;\n  --ui-sidebar-surface-background: #181b1f;\n  --ui-chat-surface-background: #202328;\n  --ui-editor-surface-background: #202328;\n  --portal-surface-scrim: rgb(0 0 0 / 0.56);\n}\n\n/* Status-bar chips & toggle wear a crisp hairline edge so they pop cleanly off the window frame. */\n:root[data-shell=\"portal\"][data-custom-skin][data-hermes-theme=\"ink-paper\"]\n  :is([data-slot=\"portal-status-bar-chip\"] > *, [data-slot=\"portal-status-bar-toggle\"]) {\n  box-shadow: inset 0 0 0 1px var(--portal-stroke-edge);\n}\n\n:root[data-shell=\"portal\"][data-custom-skin][data-hermes-theme=\"ink-paper\"] :is([data-slot=\"aui_thread-content\"], [data-room-transcript]) {\n  --portal-conversation-fill: #e4e8ee;\n  --portal-conversation-done: var(--hc-fg-muted);\n}\n\n:root.dark[data-shell=\"portal\"][data-custom-skin][data-hermes-theme=\"ink-paper\"] :is([data-slot=\"aui_thread-content\"], [data-room-transcript]) {\n  --portal-conversation-fill: #353b44;\n  --portal-conversation-done: var(--hc-fg-muted);\n}\n\n\n/* Right-sidebar toggles + composer scrollbar: pin to Ink & Paper (no portal accent). The host toggle ring reads --portal-raw-brand-60, taken over in the portal root block above. */\n:root[data-shell=\"portal\"][data-custom-skin][data-hermes-theme=\"ink-paper\"] [data-slot=\"portal-side-panel-toggle\"]:is([aria-pressed=\"true\"]) {\n  background-color: var(--portal-surface-brand-selected);\n  box-shadow: inset 0 0 0 1px var(--portal-raw-brand-60);\n  color: var(--ui-text-primary);\n}\n:root[data-shell=\"portal\"][data-custom-skin][data-hermes-theme=\"ink-paper\"] .portal-simple-panel-toggle[data-active=\"true\"] {\n  border-color: var(--portal-focus-ring-color);\n  background-color: var(--portal-surface-brand-selected);\n  color: var(--portal-text-brand);\n}\n:root[data-shell=\"portal\"][data-custom-skin][data-hermes-theme=\"ink-paper\"] [data-slot=\"composer-rich-input\"] {\n  scrollbar-color: color-mix(in srgb, var(--hc-line) 45%, transparent) transparent;\n}\n:root[data-shell=\"portal\"][data-custom-skin][data-hermes-theme=\"ink-paper\"] [data-slot=\"composer-rich-input\"]::-webkit-scrollbar-thumb {\n  background: color-mix(in srgb, var(--hc-line) 45%, transparent);\n  background-clip: padding-box;\n  border-radius: 9999rem;\n}\n"
+  "customCSS": "\n/* ── Ink & Paper tokens ─────────────────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] {\n  --hc-surface: #fcfcfd;\n  --hc-surface-muted: #e6e9ec;\n  --hc-surface-inset: #f1f3f6;\n  --hc-surface-overlay: #ffffff;\n  --hc-surface-emphasis: #1c1f23;\n  --hc-card-surface: #ffffff;\n  --hc-bubble: #f1f3f6;\n  --hc-line: #3d4249;\n  --hc-fg: #141619;\n  --hc-fg-muted: #3d4249;\n  --hc-fg-subtle: #50565e;\n  --hc-fg-quaternary: #50565e;\n  --hc-accent: #1c1f23;\n  --hc-accent-strong: #0b0d0f;\n  --hc-on-accent: #ffffff;\n  --hc-accent-soft: #e6e9ec;\n  --hc-primary: #1c1f23;\n  --hc-primary-text: #1c1f23;\n  --hc-primary-border: #0b0d0f;\n  --hc-primary-foreground: #ffffff;\n  --hc-danger: #9e2b25;\n  --hc-danger-fg: #8a1f1a;\n  --hc-danger-soft: #f5e7e5;\n  --hc-success: #4f6354;\n  --hc-success-fg: #3f5144;\n  --hc-success-soft: #e8eee8;\n  --hc-success-dot: #4f6354;\n  --hc-attention: #7a5a00;\n  --hc-attention-fg: #6b4e00;\n  --hc-attention-soft: #f5edd8;\n  --hc-done: #5b4a6a;\n  --hc-done-fg: #4c3d5a;\n  --hc-done-soft: #efeaf4;\n  --hc-control: #e2e6ea;\n  --hc-control-hover: #d6dbe0;\n  --hc-control-active: #cbd1d7;\n  --hc-row-hover: #dae0e7;\n  --hc-row-active: #ced4da;\n  --hc-selection-fg: #141619;\n  --hc-shadow: 0 1px 2px color-mix(in srgb, #141619 8%, transparent), 0 10px 28px -14px color-mix(in srgb, #141619 26%, transparent);\n  --hc-tooltip-line: color-mix(in srgb, var(--hc-line) 70%, transparent);\n  --hc-menu-border: color-mix(in srgb, var(--hc-line) 58%, transparent);\n  --hc-switch-thumb: #ffffff;\n  --hc-switch-thumb-checked: #ffffff;\n  --hc-chip-sent: #ffffff;\n  --hc-chip-sent-line: color-mix(in srgb, var(--hc-line) 30%, transparent);\n  --hc-chip-input-line: color-mix(in srgb, var(--hc-line) 22%, transparent);\n\n  /* surfaces */\n  --ui-base: var(--hc-fg);\n  --ui-bg-chrome: var(--hc-surface);\n  --ui-bg-sidebar: var(--hc-surface-muted);\n  --ui-bg-editor: var(--hc-card-surface);\n  --ui-bg-elevated: var(--hc-surface-overlay);\n  --ui-bg-input: var(--hc-card-surface);\n  --ui-bg-card: var(--hc-surface-inset);\n  --ui-bg-primary: var(--hc-control-hover);\n  --ui-bg-secondary: var(--hc-control);\n  --ui-bg-tertiary: var(--hc-surface-muted);\n  --ui-bg-quaternary: var(--hc-control);\n  --ui-bg-quinary: var(--hc-card-surface);\n  --ui-row-hover-background: var(--hc-row-hover);\n  --ui-row-active-background: var(--hc-row-active);\n  --ui-row-open-background: var(--hc-row-active);\n  --ui-control-hover-background: var(--hc-control-hover);\n  --ui-control-active-background: var(--hc-control-active);\n  --ui-surface-background: var(--hc-surface);\n  --ui-sidebar-surface-background: var(--hc-surface-muted);\n  --ui-chat-surface-background: var(--hc-surface);\n  --ui-editor-surface-background: var(--hc-card-surface);\n  --ui-terminal-surface-background: var(--hc-surface);\n  --ui-widget-surface-background: var(--hc-surface-inset);\n  --ui-chat-bubble-background: var(--hc-card-surface);\n  --ui-chat-bubble-opaque-background: var(--hc-card-surface);\n  --ui-inline-code-background: var(--hc-control);\n  --ui-inline-code-foreground: var(--hc-fg);\n  --composer-fill: var(--hc-card-surface);\n\n  /* text */\n  --ui-text-primary: var(--hc-fg);\n  --ui-text-secondary: var(--hc-fg-muted);\n  --ui-text-tertiary: var(--hc-fg-subtle);\n  --ui-text-quaternary: var(--hc-fg-quaternary);\n  --conversation-scaffold-text: var(--hc-fg-muted);\n  --conversation-scaffold-meta: var(--hc-fg-subtle);\n\n  /* lines */\n  --ui-stroke-primary: var(--hc-line);\n  --ui-stroke-secondary: var(--hc-line);\n  --ui-stroke-tertiary: color-mix(in srgb, var(--hc-line) 65%, transparent);\n  --ui-stroke-quaternary: color-mix(in srgb, var(--hc-line) 40%, transparent);\n  --ui-sash-hover-border: var(--hc-accent);\n  --ui-sash-hover-background: color-mix(in srgb, var(--hc-accent) 10%, transparent);\n  --sidebar-edge-border: var(--hc-line);\n  --stroke-nous: var(--hc-line);\n  --dt-border: var(--hc-line) !important;\n  --dt-input: var(--hc-line) !important;\n  --dt-ring: var(--hc-accent) !important;\n  --dt-sidebar-border: var(--hc-line) !important;\n  --dt-user-bubble-border: var(--hc-line) !important;\n  --dt-composer-ring: var(--hc-accent) !important;\n  --dt-card: var(--hc-card-surface);\n  --dt-popover: var(--hc-surface-overlay);\n  --dt-background: var(--hc-surface);\n  --dt-foreground: var(--hc-fg);\n  --dt-card-foreground: var(--hc-fg);\n  --dt-popover-foreground: var(--hc-fg);\n  --dt-muted: var(--hc-control) !important;\n  --dt-muted-foreground: var(--hc-fg-muted);\n  --dt-primary: var(--hc-primary);\n  --dt-primary-foreground: var(--hc-primary-foreground) !important;\n  --dt-primary-solid: var(--hc-primary) !important;\n  --dt-primary-solid-foreground: var(--hc-primary-foreground) !important;\n  --dt-secondary: var(--hc-control);\n  --dt-secondary-foreground: var(--hc-fg) !important;\n  --dt-accent: var(--hc-accent-soft);\n  --dt-accent-foreground: var(--hc-fg) !important;\n  --dt-destructive: var(--hc-danger) !important;\n  --dt-destructive-foreground: #ffffff !important;\n  --dt-user-bubble: color-mix(in srgb, var(--hc-bubble) var(--user-bubble-keep, 100%), transparent);\n  --dt-input-border: 100%;\n  --dt-input-bg: 100%;\n  --dt-input-inset: none;\n\n  /* semantic + chrome */\n  --ui-accent: var(--hc-accent);\n  --ui-accent-secondary: var(--hc-accent);\n  --ui-warm: var(--hc-fg-muted);\n  /* Ink text and ink fill are separate roles; no hue is used for either. */\n  --theme-primary: var(--hc-primary-text) !important;\n  --ui-red: var(--hc-danger-fg);\n  --ui-green: var(--hc-success-fg);\n  --ui-blue: #3d4249;\n  --ui-yellow: var(--hc-attention-fg);\n  --ui-orange: color-mix(in srgb, var(--hc-attention-fg) 55%, var(--hc-danger-fg));\n  --ui-purple: var(--hc-done-fg);\n  --ui-cyan: #4f6b6b;\n  --ui-success: var(--hc-success-dot) !important;\n  --ui-diff-add-border: var(--hc-success-fg);\n  --ui-diff-add-background: var(--hc-success-soft);\n  --ui-diff-add-foreground: var(--hc-success-fg);\n  --ui-diff-remove-border: var(--hc-danger-fg);\n  --ui-diff-remove-background: var(--hc-danger-soft);\n  --ui-diff-remove-foreground: var(--hc-danger-fg);\n  --ui-tab-hover-darken: 4%;\n  --pane-tab-active-accent: var(--hc-accent);\n  --shadow-xs: none;\n  --shadow-sm: none;\n  --shadow-md: var(--hc-shadow);\n  --shadow-lg: var(--hc-shadow);\n  --shadow-nous: var(--hc-shadow);\n  --shadow-composer: none;\n  --noise-opacity-mul: 0 !important;\n}\n\nhtml.dark[data-hermes-theme=\"ink-paper\"] {\n  --hc-surface: #1c1e21;\n  --hc-surface-muted: #22252a;\n  --hc-surface-inset: #15171a;\n  --hc-surface-overlay: #26292e;\n  --hc-surface-emphasis: #e8eaed;\n  --hc-card-surface: #26292e;\n  --hc-bubble: #2d3136;\n  --hc-line: #aeb4bd;\n  --hc-fg: #f2f4f7;\n  --hc-fg-muted: #c5cbd3;\n  --hc-fg-subtle: #b0b6bf;\n  --hc-fg-quaternary: #b0b6bf;\n  --hc-accent: #d8dce2;\n  --hc-accent-strong: #eef0f3;\n  --hc-on-accent: #141619;\n  --hc-accent-soft: #2d3136;\n  --hc-primary: #e8eaed;\n  --hc-primary-text: #e8eaed;\n  --hc-primary-border: #c3c8cf;\n  --hc-primary-foreground: #141619;\n  --hc-danger: #7a2520;\n  --hc-danger-fg: #f0a8a2;\n  --hc-danger-soft: #3a2321;\n  --hc-success: #3f4f43;\n  --hc-success-fg: #a7b8a8;\n  --hc-success-soft: #24322a;\n  --hc-success-dot: #a7b8a8;\n  --hc-attention: #6b4e00;\n  --hc-attention-fg: #d6a45a;\n  --hc-attention-soft: #3a3020;\n  --hc-done: #4c3d5a;\n  --hc-done-fg: #c3b2d4;\n  --hc-done-soft: #2e2738;\n  --hc-control: #2d3136;\n  --hc-control-hover: #34383e;\n  --hc-control-active: #3d4249;\n  --hc-row-hover: #34383e;\n  --hc-row-active: #3a3f46;\n  --hc-selection-fg: #f2f4f7;\n  --hc-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 12px 32px -14px rgb(0 0 0 / 0.8);\n  --hc-tooltip-line: color-mix(in srgb, var(--hc-line) 60%, transparent);\n  --hc-menu-border: color-mix(in srgb, var(--hc-line) 58%, transparent);\n  --hc-switch-thumb: #e8eaed;\n  --hc-switch-thumb-checked: #141619;\n  --hc-chip-sent: #34383e;\n  --ui-blue: #c3c9d1;\n  --ui-cyan: #8fb3b3;\n  --ui-tab-hover-darken: 10%;\n}\n\n/* Keep the app's Mono-style yellow selection band. Force the foreground:\n   gradient titles set color: transparent important, which otherwise leaves\n   selected text as a bare colored bar. */\nhtml[data-hermes-theme=\"ink-paper\"] ::selection {\n  color: var(--hc-selection-fg) !important;\n}\n\n/* Form fields ship selection:bg-primary, so their band is ink while the rule\n   above forces ink selection text — selected text vanishes. Keep the app's\n   yellow band inside inputs and textareas too. */\nhtml[data-hermes-theme=\"ink-paper\"] :is(input, textarea)::selection {\n  background-color: var(--ui-selection-background) !important;\n  color: var(--hc-selection-fg) !important;\n}\n\n/* Links are ink with an underline; no hue is needed to identify them. */\nhtml[data-hermes-theme=\"ink-paper\"] .aui-md a {\n  text-decoration: underline;\n  text-decoration-thickness: 1px;\n  text-underline-offset: 2px;\n  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);\n}\n\n/* ── L0: window regions ─────────────────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"statusbar\"],\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"sidebar-footer\"] {\n  box-shadow: inset 0 1px 0 var(--hc-line);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"statusbar\"] {\n  color: var(--ui-text-secondary);\n}\n\n/* A status item's hover fill paints over the bar's inset top line. Repaint the\n   line on the item so the bar edge survives hover and open menus. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"statusbar\"]\n  [class*=\"hover:bg-(--chrome-action-hover)\"]:is(:hover, [data-state=\"open\"]) {\n  box-shadow: inset 0 1px 0 var(--hc-line);\n}\n\n/* Approval mode \"off\" ships a persistent full-height hover fill. Keep the\n   filled icon + label as the off signal, not a permanent chrome slab. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"statusbar\"]\n  [class~=\"bg-(--chrome-action-hover)\"]:not(:hover):not([data-state=\"open\"]) {\n  background-color: transparent;\n}\n\n/* Without a hue, the local-setup action needs the link underline. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"model-menu-local-setup\"] [class*=\"text-(--ui-accent)\"] {\n  text-decoration: underline;\n  text-decoration-thickness: 1px;\n  text-underline-offset: 2px;\n  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [role=\"separator\"][data-sash-overlap=\"trailing\"] > span[class*=\"ui-stroke-secondary\"] {\n  opacity: 1 !important;\n}\n\n/* text-primary is a text role; the action fill uses --hc-primary. */\nhtml[data-hermes-theme=\"ink-paper\"] .text-primary {\n  color: var(--hc-primary-text);\n}\n\n/* Sidebar meta text sits on several active/hover bands whose exact\n   utility class varies (row-active, control-active, open). One step\n   more ink keeps every one of those combinations above 4.5:1. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"sidebar\"]\n  [class*=\"text-(--ui-text-tertiary)\"]:not(button):not([data-slot=\"button\"]) {\n  color: var(--ui-text-secondary);\n}\n\n/* Hover-revealed row actions are chrome, not resting content. A 20px kebab\n   should not inherit the full control-active fill or the text lift. */\nhtml[data-hermes-theme=\"ink-paper\"] :is([data-slot=\"sidebar\"], [data-panel-row])\n  [data-slot=\"button\"][data-variant=\"ghost\"]:not(:focus-visible):hover {\n  background-color: color-mix(in srgb, var(--hc-control-active) 45%, transparent);\n}\n\n/* ── L1: containers without a native border ─────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"code-card\"],\n  [data-slot=\"aui_artifact-card\"],\n  [data-slot=\"aui_embed-card\"],\n  [data-slot=\"aui_listing-card\"],\n  [data-slot=\"connector-card\"],\n  [data-slot=\"clarify-inline\"],\n  [data-slot=\"tooltip-content\"]\n) {\n  box-shadow: inset 0 0 0 1px var(--hc-line);\n}\n\n/* The card stack already ships a real 1px border; only recolor it. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"card-stack-surface\"] {\n  border-color: var(--hc-line);\n  box-shadow: var(--hc-shadow);\n}\n\n/* Floating surfaces are solid ink-on-paper, not glass. */\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"dropdown-menu-content\"],\n  [data-slot=\"dropdown-menu-sub-content\"],\n  [data-slot=\"context-menu-content\"],\n  [data-slot=\"context-menu-sub-content\"],\n  [data-slot=\"select-content\"],\n  [data-slot=\"popover-content\"],\n  [data-slot=\"command\"],\n  [data-slot=\"dialog-content\"],\n  [data-slot=\"sheet-content\"]\n) {\n  background-color: var(--hc-surface-overlay);\n  border-color: var(--hc-line);\n  box-shadow: var(--hc-shadow);\n  backdrop-filter: none;\n  -webkit-backdrop-filter: none;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-glass-raised]:not([data-page-surface] *) {\n  box-shadow: var(--hc-shadow);\n}\n\n/* ── L3: menu rows — neutral fill + 1px ink border ──────────────── */\n/* Menu hover is a neutral band with a border, not an accent wash.\n   Focus rings, links and text selection use ink; a hovered row never\n   recolors its children. Sub-triggers and custom row slots are included:\n   the model rows are SubTriggers and the local-setup row replaces\n   data-slot with model-menu-local-setup. */\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"dropdown-menu-item\"]:not([data-variant=\"destructive\"]):not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"dropdown-menu-checkbox-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"dropdown-menu-radio-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"dropdown-menu-sub-trigger\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-item\"]:not([data-variant=\"destructive\"]):not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-checkbox-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-sub-trigger\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"select-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"command-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"model-menu-local-setup\"]:not([data-variant=\"destructive\"]):not([data-disabled=\"true\"]):not([data-disabled=\"\"])\n):is(:hover, :focus, :focus-visible, [data-highlighted], [data-state=\"open\"], [data-kb-active], [data-selected=\"true\"], [aria-selected=\"true\"]) {\n  background-color: var(--hc-row-hover);\n  box-shadow: inset 0 0 0 1px var(--hc-menu-border);\n  color: var(--hc-fg);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"dropdown-menu-item\"][data-variant=\"destructive\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-item\"][data-variant=\"destructive\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"])\n):is(:hover, :focus, :focus-visible, [data-highlighted], [data-state=\"open\"], [data-kb-active], [data-selected=\"true\"], [aria-selected=\"true\"]) {\n  background-color: color-mix(in srgb, var(--hc-danger) 8%, var(--hc-surface-overlay));\n  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hc-danger-fg) 55%, transparent);\n  color: var(--hc-danger-fg);\n}\n\n/* Provider group headers force bg-transparent even on focus, which left\n   them with only a border while every other row got the neutral band.\n   The same band belongs here too. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"dropdown-menu-item\"][class*=\"!bg-transparent\"]:not([data-variant=\"destructive\"]):not([data-disabled=\"true\"]):not([data-disabled=\"\"]):is(:hover, :focus, :focus-visible, [data-highlighted], [data-kb-active]) {\n  box-shadow: inset 0 0 0 100vmax var(--hc-row-hover), inset 0 0 0 1px var(--hc-menu-border);\n}\n\n/* Active rows keep their own colors; lift only the meta tier so it\n   clears AA on the neutral band. Accent actions (\"设置\") stay accent. */\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"dropdown-menu-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"dropdown-menu-checkbox-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"dropdown-menu-radio-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"dropdown-menu-sub-trigger\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-checkbox-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-sub-trigger\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"select-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"command-item\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"model-menu-local-setup\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"])\n):is(:hover, :focus, :focus-visible, [data-highlighted], [data-state=\"open\"], [data-kb-active], [data-selected=\"true\"], [aria-selected=\"true\"])\n  :is([class*=\"text-(--ui-text-tertiary)\"], [class*=\"text-(--ui-text-quaternary)\"]) {\n  color: var(--ui-text-secondary);\n}\n\n/* Destructive rows keep their red semantics. */\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"dropdown-menu-item\"][data-variant=\"destructive\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"]),\n  [data-slot=\"context-menu-item\"][data-variant=\"destructive\"]:not([data-disabled=\"true\"]):not([data-disabled=\"\"])\n):is(:hover, :focus, :focus-visible, [data-highlighted], [data-kb-active])\n  :is(span, svg, button) {\n  color: var(--hc-danger-fg);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"dropdown-menu-item\"][data-variant=\"destructive\"],\n  [data-slot=\"context-menu-item\"][data-variant=\"destructive\"]\n):is(:hover, :focus, :focus-visible, [data-highlighted], [data-kb-active])\n  svg {\n  color: var(--hc-danger-fg) !important;\n}\n\n/* The full model picker repeats the same neutral row language. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"dialog-content\"]\n  :is(label, button)[class*=\"hover:bg-(--ui-control-active-background)\"]:is(:hover, :focus-visible, :focus-within) {\n  background-color: var(--hc-row-hover);\n  box-shadow: inset 0 0 0 1px var(--hc-menu-border);\n  color: var(--hc-fg);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"dialog-content\"]\n  :is(label, button)[class*=\"hover:bg-(--ui-control-active-background)\"]:is(:hover, :focus-visible, :focus-within)\n  :is([class*=\"text-(--ui-text-tertiary)\"], [class*=\"text-(--ui-text-quaternary)\"]) {\n  color: var(--ui-text-secondary);\n}\n\n/* ── L2: controls ───────────────────────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"button\"][data-variant=\"secondary\"]:not(:focus-visible),\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"button\"][data-variant=\"chip\"]:not(:focus-visible) {\n  box-shadow: inset 0 0 0 1px var(--hc-line);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"button\"][data-variant=\"outline\"]:not(:focus-visible) {\n  box-shadow: inset 0 0 0 1px var(--hc-line);\n}\n\n/* A few outline buttons (language trigger) also carry a real border;\n   keep that one line instead of stacking an inset ring on top. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"button\"][data-variant=\"outline\"][class*=\"border-(--ui-stroke-tertiary)\"]:not(:focus-visible) {\n  box-shadow: none;\n  border-color: var(--hc-line);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"button\"][data-variant=\"default\"]:not(:focus-visible) {\n  box-shadow: inset 0 0 0 1px var(--hc-primary-border);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"button\"][data-variant=\"destructive\"]:not(:focus-visible) {\n  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hc-danger) 72%, #000);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] .desktop-input-chrome {\n  border-color: var(--hc-line);\n  background-color: var(--hc-card-surface);\n  box-shadow: none;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] .desktop-input-chrome:hover {\n  border-color: var(--hc-fg-muted);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] .desktop-input-chrome:focus,\nhtml[data-hermes-theme=\"ink-paper\"] .desktop-input-chrome:focus-within,\nhtml[data-hermes-theme=\"ink-paper\"] .desktop-input-chrome[data-state=\"open\"] {\n  border-color: var(--hc-accent);\n  box-shadow: 0 0 0 1px var(--hc-accent);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] .desktop-input-chrome[aria-invalid=\"true\"] {\n  border-color: var(--hc-danger-fg);\n  box-shadow: 0 0 0 1px var(--hc-danger-fg);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"switch\"]:not(:focus-visible) {\n  background-color: var(--hc-control);\n  border-color: var(--hc-line);\n  box-shadow: none;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"switch\"][data-state=\"checked\"]:not(:focus-visible) {\n  background-color: var(--hc-primary);\n  border-color: var(--hc-line);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"switch-thumb\"] {\n  background-color: var(--hc-switch-thumb);\n  box-shadow: inset 0 0 0 1px var(--hc-menu-border);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"switch\"][data-state=\"checked\"] [data-slot=\"switch-thumb\"] {\n  background-color: var(--hc-switch-thumb-checked);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"checkbox\"]:not(:focus-visible),\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"checkbox-mark\"] {\n  border-color: var(--hc-line);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"slider\"] {\n  background-color: var(--hc-control);\n  box-shadow: inset 0 0 0 1px var(--hc-line);\n}\n\n/* Portal mirrors: upstream portal rules go borderless/shadowless on these, keep Ink hairlines. */\n:root[data-shell=\"portal\"][data-custom-skin][data-hermes-theme=\"ink-paper\"] [data-slot=\"switch-thumb\"] {\n  box-shadow: inset 0 0 0 1px var(--hc-menu-border);\n}\n:root[data-shell=\"portal\"][data-custom-skin][data-hermes-theme=\"ink-paper\"] [data-slot=\"card-stack-surface\"] {\n  border-color: var(--hc-line);\n  box-shadow: var(--hc-shadow);\n}\n:root[data-shell=\"portal\"][data-custom-skin][data-hermes-theme=\"ink-paper\"] :is([data-slot=\"aui_artifact-card\"], [data-slot=\"clarify-inline\"]) {\n  box-shadow: inset 0 0 0 1px var(--hc-line);\n}\n\n/* Segmented controls: one box around the group, one around the chosen\n   segment — the tab/segmented shape rather than a bare fill. */\nhtml[data-hermes-theme=\"ink-paper\"] [class*=\"grid-flow-col\"][class*=\"bg-(--ui-bg-tertiary)\"] {\n  box-shadow: inset 0 0 0 1px var(--hc-menu-border);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [class*=\"grid-flow-col\"][class*=\"bg-(--ui-bg-tertiary)\"]\n  button[aria-pressed=\"true\"]:not(:focus-visible) {\n  box-shadow: inset 0 0 0 1px var(--hc-line);\n}\n\n/* The search field inside a menu is a boxed control, not an underline. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"dropdown-menu-search\"] {\n  box-shadow: inset 0 0 0 1px var(--hc-menu-border);\n  background-color: var(--hc-surface-overlay);\n}\n\n/* Language / searchable-select popovers use CommandInput instead of\n   DropdownMenuSearch; give their search the same box. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"popover-content\"] [data-slot=\"command-input-wrapper\"] {\n  box-shadow: inset 0 0 0 1px var(--hc-menu-border);\n  background-color: var(--hc-surface-overlay);\n  border-bottom-color: transparent;\n}\n\n/* The kbd already carries a real border; an inset ring would double it. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"kbd\"] {\n  border-color: var(--hc-line);\n  box-shadow: none;\n}\n\n/* The card's own 1px border is the selection edge; drop the app's 2px ring\n   instead of stacking an inset ring on top of it. */\nhtml[data-hermes-theme=\"ink-paper\"] button[class~=\"ring-2\"][class*=\"border-primary\"] {\n  border-color: var(--hc-line);\n  background-color: var(--hc-row-hover);\n  box-shadow: none;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] button[class~=\"ring-2\"][class*=\"border-primary\"]:focus-visible {\n  outline: 2px solid var(--hc-accent);\n  outline-offset: 2px;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] button[class~=\"ring-2\"][class*=\"border-primary\"]\n  [class*=\"text-(--ui-text-tertiary)\"] {\n  color: var(--ui-text-secondary);\n}\n\n/* ── Composer ───────────────────────────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"composer-root\"],\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"composer-surface\"] {\n  --composer-fill: var(--hc-card-surface);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"composer-surface\"] {\n  border-color: var(--hc-line);\n  background-color: var(--hc-card-surface);\n  box-shadow: none;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] :is(\n  [data-slot=\"composer-dock\"]:not([data-redesigned-composer]),\n  [data-slot=\"composer-status-stack\"],\n  [data-slot=\"composer-completion-drawer\"]\n) {\n  border-color: var(--hc-line);\n  background-color: var(--hc-card-surface);\n  backdrop-filter: none;\n  -webkit-backdrop-filter: none;\n}\n\n/* Portal redesigned composer dock is a transparent fade wrapper (stage.css),\n   not the card itself. Keep the wrapper transparent and paint its top fade\n   in Ink & Paper's exact stage surface so there is no hard gradient block. */\nhtml[data-hermes-theme=\"ink-paper\"][data-shell=\"portal\"] [data-slot=\"composer-dock\"][data-redesigned-composer]:not([data-popped-out]) {\n  background-color: transparent;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"][data-shell=\"portal\"] :is([data-slot=\"composer-dock\"][data-redesigned-composer]:not([data-popped-out])::before, [data-slot=\"aui_sticky-prompt-edge\"]) {\n  background: var(--portal-surface-stage);\n  background-color: var(--portal-surface-stage);\n}\n\n:root[data-shell=\"portal\"][data-custom-skin][data-hermes-theme=\"ink-paper\"]:not(.dark) [data-redesigned-composer] [data-slot=\"composer-surface\"] {\n  box-shadow: 0 0 0 1px var(--portal-stroke-control), 0 1px 2px var(--portal-raw-shadow-4);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"composer-attachments\"] {\n  border-color: var(--hc-line);\n  background-color: var(--hc-card-surface);\n  backdrop-filter: none;\n  -webkit-backdrop-filter: none;\n}\n\n/* Sent slash-skill chips sit on the gray user bubble; invert them to a raised\n   paper tag with a hairline edge so the token survives without a hue. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"aui_slash-chip\"][data-ref=\"skill\"] {\n  background-color: var(--hc-chip-sent);\n  border-radius: 4px;\n  margin-inline: 0.25em;\n  padding: 0.08em 0.4em;\n  box-shadow: inset 0 0 0 1px var(--hc-chip-sent-line);\n  color: var(--hc-fg);\n}\n\n/* ── Chat surfaces ──────────────────────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"code-card\"] {\n  background-color: var(--hc-surface-inset);\n  --expandable-fade-from: var(--hc-surface-inset);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"aui_user-message-root\"] .composer-human-message {\n  border-color: var(--hc-line);\n  background-color: var(--dt-user-bubble);\n}\n\n/* Translucent --dt-border utilities (border-border/40-70, divide-border/40) wash\n   the ink out; the theme language is solid lines. Upstream has no hover-only\n   variants of these, so blanket matches are safe. */\nhtml[data-hermes-theme=\"ink-paper\"]:not([data-shell=\"portal\"]) [class*=\"border-border/\"] {\n  border-color: var(--hc-line);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"][data-shell=\"portal\"] [class*=\"border-border/\"] {\n  border-color: var(--portal-stroke-hairline);\n}\n\n\n/* The docked status/queue card (composerDockCard) is an mx-2-inset floating\n   hairline card; the blanket border-border/ rule paints it at full ink\n   strength, which reads harsh over the stage. Keep its edge at the theme's\n   hairline level and give it the opaque paper fill directly. */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"composer-status-stack\"] > div[class*=\"border-b-transparent\"] {\n  border-color: color-mix(in srgb, var(--hc-line) 18%, transparent);\n  background-color: color-mix(in srgb, var(--hc-card-surface) 90%, var(--hc-surface));\n  backdrop-filter: none;\n  -webkit-backdrop-filter: none;\n}\n\n/* The status-stack slot is an invisible flex wrapper in the current DOM; the\n   composer rule above paints it opaque, which peeks out around the inset card.\n   Keep the wrapper bare in the portal shell. */\nhtml[data-hermes-theme=\"ink-paper\"][data-shell=\"portal\"] [data-slot=\"composer-status-stack\"] {\n  background-color: transparent;\n  border-color: transparent;\n}\n\nhtml[data-hermes-theme=\"ink-paper\"]:not([data-shell=\"portal\"]) [class*=\"divide-border/\"] > * + * {\n  border-color: var(--hc-line);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"][data-shell=\"portal\"] [class*=\"divide-border/\"] > * + * {\n  border-color: var(--portal-stroke-divider);\n}\n\n/* ── Tooltip ────────────────────────────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"tooltip-content\"] {\n  box-shadow: inset 0 0 0 1px var(--hc-tooltip-line);\n}\n\n/* ── Modal scrim: dim, never blur ───────────────────────────────── */\nhtml[data-hermes-theme=\"ink-paper\"] [data-slot=\"dialog-overlay\"] {\n  background-color: #393f4666;\n  backdrop-filter: none;\n  -webkit-backdrop-filter: none;\n}\n\nhtml.dark[data-hermes-theme=\"ink-paper\"] [data-slot=\"dialog-overlay\"] {\n  background-color: rgb(0 0 0 / 0.56);\n}\n\nhtml[data-hermes-theme=\"ink-paper\"] [data-overlay-surface]:not([data-page-surface]) {\n  background-color: #393f4666;\n  backdrop-filter: none;\n  -webkit-backdrop-filter: none;\n}\n\nhtml.dark[data-hermes-theme=\"ink-paper\"] [data-overlay-surface]:not([data-page-surface]) {\n  background-color: rgb(0 0 0 / 0.56);\n}\n\n/* ── Portal redesigned shell alignment (light + dark) ───────────── */\n:root[data-shell=\"portal\"][data-custom-skin][data-hermes-theme=\"ink-paper\"] {\n  --portal-skin-window: #d8dde3;\n  --portal-sidebar-background: var(--hc-surface-muted);\n  --portal-page-sidebar-background: var(--hc-surface-muted);\n  --portal-sidebar-panel-background: var(--hc-surface-muted);\n  --portal-surface-stage: var(--hc-surface);\n  --portal-page-background: var(--hc-surface);\n  --portal-surface-stage-veil: var(--hc-surface);\n  --portal-surface-stage-veil-conversation: var(--hc-surface);\n  --portal-composer-fill: var(--hc-card-surface);\n  --portal-composer-cta-fill: var(--hc-primary);\n  --portal-composer-cta-ink: var(--hc-primary-foreground);\n  --portal-surface-elevated: var(--hc-surface-overlay);\n  --portal-surface-card: #eceff3;\n  --portal-surface-alert: var(--portal-surface-card);\n  --portal-stroke-alert: var(--portal-stroke-edge);\n  --portal-surface-keycap: var(--portal-surface-control);\n  --portal-stroke-keycap: var(--hc-line);\n  --portal-stroke-floating-menu: var(--portal-stroke-edge);\n  --portal-surface-canvas: var(--portal-surface-stage);\n  --portal-surface-floating: var(--portal-surface-elevated);\n  --portal-pr-open-ink: var(--portal-status-online);\n  --portal-pr-merged-ink: var(--portal-status-pending);\n  --portal-pr-closed-ink: var(--portal-text-danger);\n  --portal-settings-card: #eceff3;\n  --portal-surface-collection: #eceff3;\n  --portal-welcome-card: var(--hc-card-surface);\n  --portal-surface-card-inline: #eceff3;\n  /* Off-white (#f0f2f5) instead of pure #ffffff so portal-sidebar.css CRT color-dodge texture stays visible */\n  --portal-sidebar-agent-fill: #f0f2f5;\n  --portal-sidebar-agent-fill-open: #cfd5dc;\n  --portal-sidebar-agent-rule: var(--hc-menu-border);\n  --portal-sidebar-agent-rule-open: var(--hc-line);\n  --portal-sidebar-hover: #cdd4dc;\n  --portal-sidebar-row-selected: #bfc7d1;\n  --portal-sidebar-action: var(--hc-control);\n  --portal-sidebar-action-key: var(--hc-control-hover);\n  --portal-sidebar-action-rim: var(--hc-menu-border);\n  --portal-sidebar-machine-fill: #dce1e7;\n  --portal-sidebar-card: #eceff3;\n  --portal-panel-action: var(--hc-control);\n  --portal-panel-action-hover: var(--hc-control-hover);\n  --portal-settings-link: var(--hc-control);\n  --portal-settings-divider: var(--portal-stroke-divider);\n  --portal-settings-section-ink: var(--hc-fg);\n  --portal-surface-control: var(--hc-control);\n  --portal-surface-control-hover: var(--hc-control-hover);\n  --portal-surface-control-pressed: var(--hc-control-active);\n  --portal-surface-field: var(--hc-card-surface);\n  --portal-surface-select: var(--hc-control);\n  --portal-surface-row-hover: var(--hc-row-hover);\n  --portal-surface-selected: var(--hc-row-active);\n  --portal-surface-floating-hover: var(--hc-row-hover);\n  --portal-surface-chrome: #f7f8fa;\n  --portal-surface-chrome-hover: #ffffff;\n  --portal-surface-chrome-pressed: #e2e6ea;\n  --portal-text-chrome: var(--hc-fg-muted);\n  --portal-status-chip-fill: #f7f8fa;\n  --portal-rail-fill-hover: var(--hc-row-hover);\n  --portal-rail-fill-selected: var(--hc-row-active);\n  --portal-rail-ink: var(--hc-fg-muted);\n  --portal-rail-ink-selected: var(--hc-fg);\n  --portal-nav-ink: var(--hc-fg-muted);\n  --portal-nav-ink-active: var(--hc-fg);\n  --portal-nav-count-ink: var(--hc-fg-subtle);\n  --portal-nav-fill-hover: var(--hc-row-hover);\n  --portal-nav-fill-selected: var(--hc-row-active);\n  --portal-text-primary: var(--hc-fg);\n  --portal-text-secondary: var(--hc-fg-muted);\n  --portal-text-tertiary: var(--hc-fg-subtle);\n  --portal-text-quaternary: var(--hc-fg-quaternary);\n  --portal-breadcrumb-ink: var(--hc-fg-subtle);\n  --portal-breadcrumb-link-ink: var(--hc-fg);\n  --portal-page-description-ink: var(--hc-fg-muted);\n  --portal-composer-prompt-ink: var(--hc-fg-subtle);\n  --portal-stroke-strong: var(--hc-line);\n  --portal-stroke-field: var(--hc-line);\n  --portal-stroke-control: var(--hc-menu-border);\n  --portal-stroke-floating: var(--hc-line);\n  --portal-stroke-edge: var(--hc-menu-border);\n  --portal-stroke-hairline: color-mix(in srgb, var(--hc-line) 35%, transparent);\n  --portal-stroke-divider: color-mix(in srgb, var(--hc-line) 35%, transparent);\n  --portal-stroke-selected: var(--hc-menu-border);\n  /* Pure monochrome grayscale brand, focus, tabs, badges & status in Portal */\n  --portal-surface-brand: var(--hc-primary);\n  --portal-surface-brand-hover: var(--hc-accent-strong);\n  --portal-surface-brand-pressed: var(--hc-accent-strong);\n  --portal-surface-brand-tile-hover: var(--hc-accent-strong);\n  --portal-surface-brand-tile-pressed: var(--hc-accent-strong);\n  --portal-surface-brand-chip-hover: var(--hc-accent-strong);\n  --portal-text-on-brand: var(--hc-primary-foreground);\n  --portal-text-brand: var(--hc-fg);\n  --portal-surface-brand-selected: var(--hc-row-active);\n  --portal-raw-brand-60: color-mix(in srgb, var(--hc-accent) 60%, transparent);\n  --portal-surface-brand-card: var(--hc-surface-inset);\n  --portal-surface-control-toggled: var(--hc-row-active);\n  --portal-focus-ring-color: var(--hc-accent);\n  --portal-sidebar-count-fill: var(--hc-control);\n  --portal-nav-brand-ink: var(--hc-fg);\n  --portal-nav-handle-hover: var(--hc-line);\n  --portal-nav-collapse-outline: var(--hc-menu-border);\n  --portal-nav-collapse-tint: var(--hc-row-hover);\n  --portal-tab-ink: var(--hc-fg-muted);\n  --portal-tab-ink-active: var(--hc-fg);\n  --portal-tab-count-ink: var(--hc-fg-subtle);\n  --portal-tab-underline-hover: var(--hc-menu-border);\n  --portal-tab-underline-active: var(--hc-fg);\n  --portal-text-quiet-opacity: 0.72;\n  --portal-badge-ok-fill: var(--hc-control);\n  --portal-badge-ok-ink: var(--hc-fg);\n  --portal-badge-warn-fill: var(--hc-control);\n  --portal-badge-warn-ink: var(--hc-fg);\n  --portal-badge-error-fill: var(--hc-primary);\n  --portal-badge-error-ink: var(--hc-primary-foreground);\n  --portal-badge-neutral-fill: var(--hc-control);\n  --portal-badge-neutral-ink: var(--hc-fg);\n  --msg-chip-good-fill: var(--hc-control);\n  --msg-chip-good-ink: var(--hc-fg);\n  --msg-chip-warn-fill: var(--hc-control);\n  --msg-chip-warn-ink: var(--hc-fg);\n  --msg-chip-attention-fill: var(--hc-control);\n  --msg-chip-attention-ink: var(--hc-fg);\n  --msg-chip-danger-fill: var(--hc-primary);\n  --msg-chip-danger-ink: var(--hc-primary-foreground);\n  --msg-chip-neutral-fill: var(--hc-control);\n  --msg-chip-neutral-ink: var(--hc-fg);\n  --msg-chip-brand-fill: var(--hc-primary);\n  --msg-chip-brand-ink: var(--hc-primary-foreground);\n  --portal-spectrum-red: var(--hc-fg-muted);\n  --portal-spectrum-yellow: var(--hc-line);\n  --portal-surface-danger-solid: var(--hc-danger);\n  --portal-text-on-danger: #ffffff;\n  --portal-text-danger: var(--hc-danger-fg);\n  --portal-surface-danger: var(--hc-danger-soft);\n  --portal-surface-danger-hover: color-mix(in srgb, var(--hc-danger) 14%, var(--hc-surface));\n  --portal-surface-danger-pressed: color-mix(in srgb, var(--hc-danger) 22%, var(--hc-surface));\n  --portal-stroke-danger: color-mix(in srgb, var(--hc-danger-fg) 55%, transparent);\n  --portal-status-online: var(--hc-fg);\n  --portal-status-pending: var(--hc-fg-muted);\n  --portal-status-attention: var(--hc-fg-muted);\n  --portal-status-error-ink: var(--hc-fg);\n  --portal-surface-scrim: #393f4666;\n  /* Re-assert Ink & Paper's UI bridge tokens above bridge.css (:root[data-shell='portal']). */\n  --ui-text-primary: var(--hc-fg);\n  --ui-text-secondary: var(--hc-fg-muted);\n  --ui-text-tertiary: var(--hc-fg-subtle);\n  --ui-text-quaternary: var(--hc-fg-quaternary);\n  --ui-bg-card: var(--portal-surface-card);\n  --ui-stroke-primary: var(--hc-line);\n  --ui-stroke-secondary: var(--hc-line);\n  --ui-stroke-tertiary: color-mix(in srgb, var(--hc-line) 65%, transparent);\n  --ui-stroke-quaternary: color-mix(in srgb, var(--hc-line) 40%, transparent);\n  --sidebar-edge-border: var(--hc-menu-border);\n  --ui-sidebar-surface-background: var(--hc-surface-muted);\n  --ui-chat-surface-background: var(--hc-surface);\n  --ui-editor-surface-background: var(--hc-surface);\n  --ui-green: var(--hc-success-fg);\n}\n\n:root.dark[data-shell=\"portal\"][data-custom-skin][data-hermes-theme=\"ink-paper\"] {\n  --portal-skin-window: #101215;\n  --portal-sidebar-background: #181b1f;\n  --portal-page-sidebar-background: #181b1f;\n  --portal-sidebar-panel-background: #181b1f;\n  --portal-surface-stage: #202328;\n  --portal-page-background: #202328;\n  --portal-surface-stage-veil: #202328;\n  --portal-surface-stage-veil-conversation: #202328;\n  --portal-composer-fill: #2e333b;\n  --portal-surface-elevated: #2e333b;\n  --portal-welcome-card: #2c3139;\n  --portal-surface-card: #2a2e35;\n  --portal-surface-alert: var(--portal-surface-card);\n  --portal-stroke-alert: var(--portal-stroke-edge);\n  --portal-surface-keycap: var(--portal-surface-control);\n  --portal-stroke-keycap: var(--hc-line);\n  --portal-stroke-floating-menu: var(--portal-stroke-edge);\n  --portal-surface-canvas: var(--portal-surface-stage);\n  --portal-surface-floating: var(--portal-surface-elevated);\n  --portal-pr-open-ink: var(--portal-status-online);\n  --portal-pr-merged-ink: var(--portal-status-pending);\n  --portal-pr-closed-ink: var(--portal-text-danger);\n  --portal-settings-card: #2a2e35;\n  --portal-surface-collection: #282c33;\n  --portal-surface-card-inline: #2a2e35;\n  --portal-surface-chrome: #282c33;\n  --portal-surface-chrome-hover: #323740;\n  --portal-surface-chrome-pressed: #3b414c;\n  --portal-status-chip-fill: #282c33;\n  --portal-sidebar-machine-fill: #1f2329;\n  --portal-sidebar-card: #24282f;\n  --portal-sidebar-agent-fill: #24282f;\n  --portal-sidebar-agent-fill-open: #363c46;\n  --portal-sidebar-hover: var(--hc-row-hover);\n  --portal-sidebar-row-selected: var(--hc-row-active);\n  --portal-sidebar-agent-texture-opacity: 0.08;\n  --ui-sidebar-surface-background: #181b1f;\n  --ui-chat-surface-background: #202328;\n  --ui-editor-surface-background: #202328;\n  --portal-surface-scrim: rgb(0 0 0 / 0.56);\n}\n\n/* Status-bar chips & toggle wear a crisp hairline edge so they pop cleanly off the window frame. */\n:root[data-shell=\"portal\"][data-custom-skin][data-hermes-theme=\"ink-paper\"]\n  :is([data-slot=\"portal-status-bar-chip\"] > *, [data-slot=\"portal-status-bar-toggle\"]) {\n  box-shadow: inset 0 0 0 1px var(--portal-stroke-edge);\n}\n\n:root[data-shell=\"portal\"][data-custom-skin][data-hermes-theme=\"ink-paper\"] :is([data-slot=\"aui_thread-content\"], [data-room-transcript]) {\n  --portal-conversation-fill: #e4e8ee;\n  --portal-conversation-done: var(--hc-fg-muted);\n}\n\n:root.dark[data-shell=\"portal\"][data-custom-skin][data-hermes-theme=\"ink-paper\"] :is([data-slot=\"aui_thread-content\"], [data-room-transcript]) {\n  --portal-conversation-fill: #353b44;\n  --portal-conversation-done: var(--hc-fg-muted);\n}\n\n\n/* Right-sidebar toggles + composer scrollbar: pin to Ink & Paper (no portal accent). The host toggle ring reads --portal-raw-brand-60, taken over in the portal root block above. */\n:root[data-shell=\"portal\"][data-custom-skin][data-hermes-theme=\"ink-paper\"] [data-slot=\"portal-side-panel-toggle\"]:is([aria-pressed=\"true\"]) {\n  background-color: var(--portal-surface-brand-selected);\n  box-shadow: inset 0 0 0 1px var(--portal-raw-brand-60);\n  color: var(--ui-text-primary);\n}\n:root[data-shell=\"portal\"][data-custom-skin][data-hermes-theme=\"ink-paper\"] .portal-simple-panel-toggle[data-active=\"true\"] {\n  border-color: var(--portal-focus-ring-color);\n  background-color: var(--portal-surface-brand-selected);\n  color: var(--portal-text-brand);\n}\n:root[data-shell=\"portal\"][data-custom-skin][data-hermes-theme=\"ink-paper\"] [data-slot=\"composer-rich-input\"] {\n  scrollbar-color: color-mix(in srgb, var(--hc-line) 45%, transparent) transparent;\n}\n:root[data-shell=\"portal\"][data-custom-skin][data-hermes-theme=\"ink-paper\"] [data-slot=\"composer-rich-input\"]::-webkit-scrollbar-thumb {\n  background: color-mix(in srgb, var(--hc-line) 45%, transparent);\n  background-clip: padding-box;\n  border-radius: 9999rem;\n}\n"
 }
 
 // 皮肤清单/读写全部交给官方 ThemeProvider（useTheme 的 availableThemes /
