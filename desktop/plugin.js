@@ -2489,12 +2489,6 @@ const USER_THEMES =
   --msg-chip-brand-ink: #1c1814;
 }
 
-/* Status-bar chips & toggle get a crisp hairline rim so they read cleanly on the window frame. */
-:root[data-shell="portal"][data-custom-skin][data-hermes-theme="binshao"]
-  :is([data-slot="portal-status-bar-chip"] > *, [data-slot="portal-status-bar-toggle"]) {
-  box-shadow: inset 0 0 0 1px var(--portal-stroke-edge);
-}
-
 /* Keep composer dock curtain & sticky-prompt edge pixel-identical to stage (no darker canvas bleed block). */
 :root[data-shell="portal"][data-custom-skin][data-hermes-theme="binshao"]
   :is([data-slot="composer-dock"][data-redesigned-composer]:not([data-popped-out])::before, [data-slot="aui_sticky-prompt-edge"]) {
