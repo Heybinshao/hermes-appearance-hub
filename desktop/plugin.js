@@ -3960,6 +3960,70 @@ export default {
       // Ink & Paper 与 Binshao 都是本插件自带主题；sortedThemes 把两者钉在末尾，Ink & Paper 在前。
       ctx.register({ id: 'theme-ink-paper', area: THEMES_AREA, data: INK_PAPER_THEME })
       ctx.register({ id: 'theme-binshao', area: THEMES_AREA, data: BINSHAO_THEME })
+      // 首帧防闪（临时方案，宿主修好启动动画预涂后退役）：启动动画 overlay 首帧
+      // 只能解析到宿主默认主题——贡献主题要等运行时加载器 blob import + register
+      // 完成才进注册表（实测 renderer.boot 后 ~400-500ms），这段画的是默认色。
+      // 宿主 $userThemes 在模块初始化同步读 hermes-desktop-user-themes-v1（先于
+      // React 首帧），且 resolveTheme 用户主题优先于贡献主题，首帧即命中。
+      // ⚠️ 该 key 是机器级共享偏好（#145213）：每次启动 ui-preferences 注水会
+      // 先把 localStorage 洗成机器存储的旧值再加载 app（boot.ts 先于模块图），
+      // 裸写 localStorage 活不过一次冷启动（v3.9.1 踩过）。必须走 preload 官方
+      // 写通道 hermesDesktop.uiPreferences.write（与设置 UI 同一条 IPC）进机器
+      // 存储，注水才会把主题带回首帧。代价：会话内 atom 不回读，主题改版要
+      // 重启一次收敛；卸载本插件后机器存储里的快照残留（可在外观设置移除）。
+      // ⚠️ 对账基准是机器存储而非 localStorage：注水只在冷启动洗 localStorage，
+      // 会话内热重载时 localStorage 可能仍是本会话早前写的（无法反映存储实况）。
+      // 主题一致性以 bridge.read() 回读的 store 值为准，不一致才写。
+      try {
+        const KEY = 'hermes-desktop-user-themes-v1'
+        const bootSeeds = [INK_PAPER_THEME, BINSHAO_THEME]
+        const bridge = window.hermesDesktop && window.hermesDesktop.uiPreferences
+        const useStore = Boolean(bridge && typeof bridge.read === 'function' && typeof bridge.write === 'function')
+        const localRaw = localStorage.getItem(KEY)
+        const stored = JSON.parse(localRaw && localRaw.trim().startsWith('{') ? localRaw : '{}')
+        const seeded = []
+        for (const theme of bootSeeds) {
+          if (JSON.stringify(stored[theme.name]) !== JSON.stringify(theme)) {
+            stored[theme.name] = theme
+            seeded.push(theme.name)
+          }
+        }
+        if (seeded.length) {
+          const record = JSON.stringify(stored)
+          localStorage.setItem(KEY, record)
+          if (useStore) {
+            if (record.length <= 200 * 1024) {
+              Promise.resolve(bridge.write({ values: { [KEY]: record } }))
+                .then(() => console.error('[appearance-hub] boot theme preseed → machine store: ' + seeded.join(', ')))
+                .catch(err => console.error('[appearance-hub] boot theme preseed store write failed:', err))
+            } else {
+              console.error('[appearance-hub] boot theme preseed skipped: record too large for machine store (' + record.length + ' chars)')
+            }
+          } else {
+            console.error('[appearance-hub] boot theme preseed (localStorage only) → ' + seeded.join(', '))
+          }
+        } else if (useStore) {
+          // localStorage 已一致（本会话早前写过、或注水已带回）：仍要核对机器存储
+          // 实况——不一致就补写，否则下次冷启动注水又把旧值洗回来。
+          Promise.resolve(bridge.read())
+            .then(snap => {
+              const current = snap && snap.values && typeof snap.values === 'object' ? snap.values[KEY] : undefined
+              if (current === undefined || current === null) {
+                return bridge.write({ values: { [KEY]: JSON.stringify(stored) } })
+                  .then(() => console.error('[appearance-hub] boot theme preseed → machine store (was missing): ' + bootSeeds.map(t => t.name).join(', ')))
+              }
+              const rec = JSON.parse(current)
+              const stale = bootSeeds.some(t => JSON.stringify(rec[t.name]) !== JSON.stringify(t))
+              if (stale) {
+                return bridge.write({ values: { [KEY]: localStorage.getItem(KEY) } })
+                  .then(() => console.error('[appearance-hub] boot theme preseed → machine store (stale): ' + bootSeeds.map(t => t.name).join(', ')))
+              }
+            })
+            .catch(err => console.error('[appearance-hub] boot theme preseed store check failed:', err))
+        }
+      } catch (err) {
+        console.error('[appearance-hub] boot theme preseed failed:', err)
+      }
       migrateRetiredThemeChoice()
       injectBinshaoPatchCss()
       // 开场标识：先与原生键对账，再按最终状态恢复注入
