@@ -1,4 +1,4 @@
-# Hermes Appearance Hub — Hermes 桌面端外观整合面板 ![版本](https://img.shields.io/badge/版本-v3.9.2-blue)
+# Hermes Appearance Hub — Hermes 桌面端外观整合面板 ![版本](https://img.shields.io/badge/版本-v3.10.0-blue)
 
 把散落在 Hermes 桌面端设置页各处的外观和对话开关，连同**霞鹜文楷全局字体、细颗粒纸纹、两款原创主题、自定义欢迎界面**这些独有玩法，全部收进状态栏一个小浮窗里——不用一层层翻设置页，鼠标移上去就有说明，点完立刻看到效果。
 
