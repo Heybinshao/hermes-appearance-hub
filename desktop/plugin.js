@@ -52,6 +52,7 @@ export const LOCALES = {
       colors: { blue: 'Blue', violet: 'Violet', pink: 'Pink', red: 'Red', orange: 'Orange', yellow: 'Yellow', green: 'Green', cyan: 'Cyan' }
     },
     spacing: { title: 'Spacing', desc: 'How much room rows take in lists and the sidebar.', comfortable: 'Comfortable', compact: 'Compact' },
+    sidebarView: { title: 'Sidebar view', desc: 'How agent cards appear in the chat sidebar.', cards: 'Default', slim: 'Compact', rows: 'Extra compact' },
     readingWidth: { title: 'Reading Width', desc: 'How wide chat messages and the composer stretch on large monitors.', comfortable: 'Normal', wide: 'Wide', full: 'Full' },
     interfaceMode: { title: 'Interface Mode', desc: 'Simple keeps only the conversation; Developer shows full panels and tools.', simple: 'Simple', advanced: 'Developer' },
     composerWidth: {
@@ -139,6 +140,7 @@ export const LOCALES = {
       colors: { blue: '蓝', violet: '紫', pink: '粉', red: '红', orange: '橙', yellow: '黄', green: '绿', cyan: '青' }
     },
     spacing: { title: '间距', desc: '列表和侧边栏中每行占用的空间。', comfortable: '舒适', compact: '紧凑' },
+    sidebarView: { title: '侧边栏视图', desc: '聊天侧栏的形态：双行卡片或更高密度的单行列表。', cards: '默认', slim: '紧凑', rows: '超紧凑' },
     readingWidth: { title: '阅读宽度', desc: '在大屏幕上对话消息与输入框可展开的宽度。', comfortable: '舒适', wide: '宽屏', full: '全宽' },
     interfaceMode: { title: '界面模式', desc: '简洁模式专注对话，隐藏状态栏与开发工具；开发者模式保留全部面板与控制。', simple: '简洁', advanced: '开发者' },
     composerWidth: {
@@ -232,6 +234,7 @@ export const LOCALES = {
       colors: { blue: '藍', violet: '紫', pink: '粉', red: '紅', orange: '橙', yellow: '黃', green: '綠', cyan: '青' }
     },
     spacing: { title: '間距', desc: '清單和側邊欄中每列佔用的空間。', comfortable: '舒適', compact: '緊湊' },
+    sidebarView: { title: '側邊欄檢視', desc: '聊天側欄的形態：雙行卡片或更高密度的單行列表。', cards: '預設', slim: '緊湊', rows: '超緊湊' },
     readingWidth: { title: '閱讀寬度', desc: '在大螢幕上對話訊息與輸入框可展開的寬度。', comfortable: '舒適', wide: '寬螢幕', full: '全寬' },
     interfaceMode: { title: '介面模式', desc: '簡潔模式專注對話，隱藏狀態列與開發工具；開發者模式保留全部面板與控制。', simple: '簡潔', advanced: '開發者' },
     composerWidth: {
@@ -402,6 +405,13 @@ const PORTAL_DENSITY_OPTIONS = [
   { id: 'comfortable', labelKey: 'spacing.comfortable' },
   { id: 'compact', labelKey: 'spacing.compact' }
 ]
+// 官方 portal-sidebar-style.ts：cards 缺省（data-portal-sidebar 缺省时删除该属性）
+const PORTAL_SIDEBAR_KEY = 'hermes.desktop.portalSidebarStyle.v1'
+const PORTAL_SIDEBAR_OPTIONS = [
+  { id: 'cards', labelKey: 'sidebarView.cards' },
+  { id: 'slim', labelKey: 'sidebarView.slim' },
+  { id: 'rows', labelKey: 'sidebarView.rows' }
+]
 const PORTAL_WIDTH_KEY = 'hermes.desktop.portalReadingWidth.v1'
 const PORTAL_WIDTH_OPTIONS = [
   { id: 'comfortable', labelKey: 'readingWidth.comfortable' },
@@ -559,7 +569,7 @@ function subscribeOfficial(key, cb) {
 
 // 机器级共享偏好桥（官方 lib/ui-preferences/keys.ts 的 SHARED_KEYS）：
 // 写入后主进程落盘并广播全窗口 + 补发 storage 事件，官方所有 persistentAtom
-// （agentShell / portalAccent / portalDensity / portalReadingWidth / portalArtwork /
+// （agentShell / portalAccent / portalDensity / portalReadingWidth / portalSidebarStyle / portalArtwork /
 //  interfaceMode / titlebarAppActions / translucency）都会即时响应、跨窗口同步、重启不丢。
 function sharedPrefBridge() {
   const b = typeof window !== 'undefined' && window.hermesDesktop && window.hermesDesktop.uiPreferences
@@ -1842,6 +1852,8 @@ const readPortalAccent = () => readEnumShared(PORTAL_ACCENT_KEY, 'blue', PORTAL_
 const writePortalAccent = (v) => writeEnumShared(PORTAL_ACCENT_KEY, v, 'blue')
 const readPortalDensity = () => readEnumShared(PORTAL_DENSITY_KEY, 'comfortable', ['compact'])
 const writePortalDensity = (v) => writeEnumShared(PORTAL_DENSITY_KEY, v, 'comfortable')
+const readPortalSidebarStyle = () => readEnumShared(PORTAL_SIDEBAR_KEY, 'cards', ['slim', 'rows'])
+const writePortalSidebarStyle = (v) => writeEnumShared(PORTAL_SIDEBAR_KEY, v, 'cards')
 const readPortalWidth = () => readEnumShared(PORTAL_WIDTH_KEY, 'comfortable', ['wide', 'full'])
 const writePortalWidth = (v) => writeEnumShared(PORTAL_WIDTH_KEY, v, 'comfortable')
 const readInterfaceMode = () => readEnumShared(INTERFACE_MODE_KEY, 'advanced', ['simple'])
@@ -2863,6 +2875,7 @@ function AppearancePanel() {
   }
   const [portalAccent, setPortalAccentState] = useState(() => readPortalAccent())
   const [portalDensity, setPortalDensityState] = useState(() => readPortalDensity())
+  const [portalSidebarStyle, setPortalSidebarStyleState] = useState(() => readPortalSidebarStyle())
   const [portalWidth, setPortalWidthState] = useState(() => readPortalWidth())
   const [portalArtworkChoice, setPortalArtworkChoiceState] = useState(() => readPortalArtworkChoice())
   const portalArtworkOn = portalArtworkChoice !== 'none'
@@ -2934,6 +2947,7 @@ function AppearancePanel() {
   const changeAppActions = tap(setAppActionsState, (id) => writeSimpleKey(APP_ACTIONS_KEY, id))
   const changePortalAccent = tap(setPortalAccentState, (a) => { void writePortalAccent(a) })
   const changePortalDensity = tap(setPortalDensityState, (id) => { void writePortalDensity(id) })
+  const changePortalSidebarStyle = tap(setPortalSidebarStyleState, (id) => { void writePortalSidebarStyle(id) })
   const changePortalWidth = tap(setPortalWidthState, (id) => { void writePortalWidth(id) })
   const togglePortalArtwork = (on) => {
     const saved = ctxRef ? ctxRef.storage.get(PORTAL_ARTWORK_LAST_KEY, '') : ''
@@ -3095,6 +3109,7 @@ function AppearancePanel() {
       if (e.key === SHELL_KEY) setShellPortalState(readShellPortal())
       else if (e.key === PORTAL_ACCENT_KEY) setPortalAccentState(readPortalAccent())
       else if (e.key === PORTAL_DENSITY_KEY) setPortalDensityState(readPortalDensity())
+      else if (e.key === PORTAL_SIDEBAR_KEY) setPortalSidebarStyleState(readPortalSidebarStyle())
       else if (e.key === PORTAL_WIDTH_KEY) setPortalWidthState(readPortalWidth())
       else if (e.key === PORTAL_ARTWORK_KEY) setPortalArtworkChoiceState(readPortalArtworkChoice())
       else if (e.key === INTERFACE_MODE_KEY) setInterfaceModeState(readInterfaceMode())
@@ -3463,6 +3478,7 @@ function AppearancePanel() {
   })
 
   // Portal 布局项
+  const secPortalSidebarView = segRow(t('sidebarView.title'), PORTAL_SIDEBAR_OPTIONS, portalSidebarStyle, changePortalSidebarStyle, 'sidebarView.desc')
   const secPortalSpacing = segRow(t('spacing.title'), PORTAL_DENSITY_OPTIONS, portalDensity, changePortalDensity, 'spacing.desc')
   const secReadingWidth = segRow(t('readingWidth.title'), PORTAL_WIDTH_OPTIONS, portalWidth, changePortalWidth, 'readingWidth.desc')
 
@@ -3848,7 +3864,7 @@ function AppearancePanel() {
               shellPortal && secAccent,
               jsx(SectionDivider, {}),
               ...(shellPortal
-                ? [secPortalSpacing, secReadingWidth, secInterfaceMode, secPopout]
+                ? [secPortalSidebarView, secPortalSpacing, secReadingWidth, secInterfaceMode, secPopout]
                 : [secInterfaceMode, secAppActions, secPopout, secTabStrip, secDensity]),
               secTextDirection,
               secEmbeds,
