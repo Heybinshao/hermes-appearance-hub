@@ -89,6 +89,8 @@ export const LOCALES = {
       vibeHearts: 'Vibe hearts', vibeHeartsDesc: 'Floating hearts when you say thanks.',
       classicVibeHearts: 'Vibe Hearts',
       popout: 'Floating Composer', popoutDesc: 'Allow dragging the composer out of its dock. Off locks it at the bottom.',
+      autopredict: 'Composer autopredict', autopredictDesc: 'Show inline ghost-text completions from past prompts and next-message suggestions while typing.',
+      edgeReveal: 'Reveal Hidden Sidebars on Edge Hover', edgeRevealDesc: 'Pressing the pointer against a window edge slides in a hidden sidebar or files pane. Off keeps them closed until you use its toggle or shortcut.',
       appActions: 'App Actions', appActionsDesc: 'Where Settings, Layout, and HUD sit in the titlebar. Right leaves room for tabs.', left: 'Left', right: 'Right'
     },
     textDirection: {
@@ -181,6 +183,8 @@ export const LOCALES = {
       classicVibeHearts: '心情爱心',
           classicVibeHeartsDesc: '当你说谢谢、爱你、good bot 或发送爱心时飘出的爱心。与上方的消息回应是两回事。',
       popout: '悬浮输入框', popoutDesc: '允许将输入框拖出底部停靠区。关闭后，输入框会锁定在底部。',
+      autopredict: '输入框自动预测', autopredictDesc: '输入时以内联幽灵文字显示来自历史提示的补全和下一条消息建议。',
+      edgeReveal: '悬停窗口边缘时展开隐藏侧边栏', edgeRevealDesc: '将指针移到窗口边缘时会滑出隐藏的侧边栏或文件面板。关闭后，只有使用切换按钮或快捷键才会打开。',
       appActions: '应用操作', appActionsDesc: '设置、布局和 HUD 放在标题栏左侧还是右侧。选右侧可给标签留出左边空间。', left: '左侧', right: '右侧'
     },
     textDirection: {
@@ -272,6 +276,8 @@ export const LOCALES = {
       vibeHearts: '愛心特效', vibeHeartsDesc: '道謝時飄出浮空愛心。',
       classicVibeHearts: '心情愛心',
       popout: '懸浮輸入框', popoutDesc: '允許將輸入框拖出底部停靠區。關閉後，輸入框會鎖定在底部。',
+      autopredict: '輸入框自動預測', autopredictDesc: '輸入時以內聯幽靈文字顯示來自歷史提示的補全與下一則訊息建議。',
+      edgeReveal: '游標停在視窗邊緣時展開隱藏側邊欄', edgeRevealDesc: '將指標移到視窗邊緣時會滑出隱藏的側邊欄或檔案面板。關閉後，只有使用切換按鈕或快速鍵才會開啟。',
       appActions: '應用操作', appActionsDesc: '設定、版面與 HUD 放在標題列左側或右側。選右側可把左側留給分頁。', left: '左側', right: '右側'
     },
     textDirection: {
@@ -474,6 +480,8 @@ const REASONING_KEY = 'hermes.desktop.reasoning.collapsedByDefault'
 const HIDE_TIMELINE_KEY = 'hermes.desktop.hideThreadTimeline'
 const EMBED_MODE_KEY = 'hermes.desktop.embed-mode'
 const POPOUT_KEY = 'hermes.desktop.composerPopout.gesturesEnabled'
+const COMPOSER_AUTOPREDICT_KEY = 'hermes.desktop.composerAutopredict.v1'
+const EDGE_HOVER_REVEAL_KEY = 'hermes.desktop.edgeHoverReveal.v1'
 const APP_ACTIONS_KEY = 'hermes.desktop.titlebarAppActions'
 const CHAT_SCALE_KEY = 'hermes.desktop.chat-text-scale.v1'
 
@@ -2897,6 +2905,8 @@ function AppearancePanel() {
   const [toursEnabled, setToursEnabledState] = useState(() => readBoolShared(TOURS_KEY, true))
   const [keepAwakeMode, setKeepAwakeModeState] = useState(() => readKeepAwakeMode())
   const [popoutEnabled, setPopoutState] = useState(() => readBoolKey(POPOUT_KEY, true))
+  const [composerAutopredict, setComposerAutopredictState] = useState(() => readBoolShared(COMPOSER_AUTOPREDICT_KEY, true))
+  const [edgeHoverReveal, setEdgeHoverRevealState] = useState(() => readBoolShared(EDGE_HOVER_REVEAL_KEY, true))
   const [appActionsSide, setAppActionsState] = useState(() =>
     readSimpleKey(APP_ACTIONS_KEY, 'right', ['left', 'right']))
   // 桌面宠物（走 host.request 网关 RPC）
@@ -2944,6 +2954,8 @@ function AppearancePanel() {
   const changeKeepAwake = tap(setKeepAwakeModeState, writeKeepAwakeMode)
   const changeTextDirection = tap(setTextDirectionState, (dir) => { void writeTextDirection(dir) })
   const changePopout = tap(setPopoutState, (on) => writeBoolKey(POPOUT_KEY, on))
+  const changeComposerAutopredict = tap(setComposerAutopredictState, (on) => { void writeBoolShared(COMPOSER_AUTOPREDICT_KEY, on) })
+  const changeEdgeHoverReveal = tap(setEdgeHoverRevealState, (on) => { void writeBoolShared(EDGE_HOVER_REVEAL_KEY, on) })
   const changeAppActions = tap(setAppActionsState, (id) => writeSimpleKey(APP_ACTIONS_KEY, id))
   const changePortalAccent = tap(setPortalAccentState, (a) => { void writePortalAccent(a) })
   const changePortalDensity = tap(setPortalDensityState, (id) => { void writePortalDensity(id) })
@@ -3118,6 +3130,8 @@ function AppearancePanel() {
       else if (e.key === TOURS_KEY) setToursEnabledState(readBoolShared(TOURS_KEY, true))
       else if (e.key === KEEP_AWAKE_KEY) setKeepAwakeModeState(readKeepAwakeMode())
       else if (e.key === APP_ACTIONS_KEY) setAppActionsState(readSimpleKey(APP_ACTIONS_KEY, 'right', ['left', 'right']))
+      else if (e.key === COMPOSER_AUTOPREDICT_KEY) setComposerAutopredictState(readBoolShared(COMPOSER_AUTOPREDICT_KEY, true))
+      else if (e.key === EDGE_HOVER_REVEAL_KEY) setEdgeHoverRevealState(readBoolShared(EDGE_HOVER_REVEAL_KEY, true))
       else if (e.key === TRANSLUCENCY_KEY) syncTranslucency()
     }
     window.addEventListener('storage', onStorage)
@@ -3562,6 +3576,8 @@ function AppearancePanel() {
   })
   const secDensity = segRow(t('density.title'), DENSITY_OPTIONS, density, setDensity, 'density.desc', locale === 'en')
   const secPopout = onOffRow(t('behavior.popout'), popoutEnabled, changePopout, 'behavior.popoutDesc')
+  const secComposerAutopredict = onOffRow(t('behavior.autopredict'), composerAutopredict, changeComposerAutopredict, 'behavior.autopredictDesc')
+  const secEdgeReveal = onOffRow(t('behavior.edgeReveal'), edgeHoverReveal, changeEdgeHoverReveal, 'behavior.edgeRevealDesc')
 
   // 对话显示（双壳通用）
   const secToolView = jsx(BehaviorRow, {
@@ -3864,8 +3880,8 @@ function AppearancePanel() {
               shellPortal && secAccent,
               jsx(SectionDivider, {}),
               ...(shellPortal
-                ? [secPortalSidebarView, secPortalSpacing, secReadingWidth, secInterfaceMode, secPopout]
-                : [secInterfaceMode, secAppActions, secPopout, secTabStrip, secDensity]),
+                ? [secPortalSidebarView, secPortalSpacing, secReadingWidth, secInterfaceMode, secPopout, secEdgeReveal]
+                : [secInterfaceMode, secAppActions, secPopout, secEdgeReveal, secTabStrip, secDensity]),
               secTextDirection,
               secEmbeds,
               jsx(SectionDivider, {}),
@@ -3873,6 +3889,7 @@ function AppearancePanel() {
               secHideDiffs,
               secReasoning,
               secTimeline,
+              secComposerAutopredict,
               secReactions,
               !shellPortal && secVibeHearts,
               jsx(SectionDivider, {}),
